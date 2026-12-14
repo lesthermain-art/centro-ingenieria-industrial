@@ -106,11 +106,12 @@
     var i = EP.FLC.hp.indexOf(EP.next(hp, EP.FLC.hp));
     if (fases === 1) {
       if (i > 8) return NaN;
-      return V <= 130 ? EP.FLC.m115[i] : EP.FLC.m230[i] * 230 / V;
+      return V <= 130 ? EP.FLC.m115[i] : EP.FLC.m230[i] * (V < 220 ? 230 / V : 1);
     }
-    if (V <= 215) return EP.FLC.v208[i] * 208 / V;
-    if (V <= 300) return EP.FLC.v230[i] * 230 / V;
-    return EP.FLC.v460[i] * 460 / V;
+    // NEC 430.6(A)(1): se usa la columna de tabla del rango de tensión (200–208, 220–240, 440–480 V)
+    if (V <= 215) return EP.FLC.v208[i] * (V < 200 ? 208 / V : 1);
+    if (V <= 300) return EP.FLC.v230[i] * (V < 220 ? 230 / V : 1);
+    return EP.FLC.v460[i] * (V < 440 ? 460 / V : 1);
   };
 
   /** Tabla 430.52: % de FLC para la protección del circuito derivado del motor. */

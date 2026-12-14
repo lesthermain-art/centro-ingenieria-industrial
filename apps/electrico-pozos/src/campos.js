@@ -130,7 +130,7 @@
     ] },
     { id: 'K', t: 'Puesta a tierra', mod: TODOS, img: 'varilla_tierra', campos: [
       N('rho', 'Resistividad del terreno', 'Ω·m', 'Medida con el método de Wenner (EL-18). Arcilla húmeda 20–100; arena seca 500–2 000.', 100, { min: 1, max: 20000 }),
-      N('nv', 'Cantidad de varillas de tierra en línea', 'n.º', 'Guía 1 a 6; empiece con 3 en el tablero de un pozo.', 3, { min: 1, max: 24, int: true }),
+      N('nv', 'Cantidad de varillas de tierra en línea', 'n.º', 'Guía 1 a 6; empiece con 3 y suba hasta cumplir la resistencia exigida.', 5, { min: 1, max: 24, int: true }),
       N('Lv', 'Longitud de cada varilla', 'm', '2.44 m (8 ft) o 3.05 m (10 ft).', 2.44, { min: 0.3, max: 6, opt: true, dflt: 2.44 }),
       N('dv', 'Diámetro de la varilla', 'mm', '15.9 mm (5/8 in) o 19.1 mm (3/4 in).', 15.9, { min: 5, max: 30, opt: true, dflt: 15.9 }),
       N('sv', 'Separación entre varillas', 'm', 'Al menos la longitud de la varilla; ideal 2 L.', 5, { min: 0.5, max: 50, opt: true, dflt: 5 }),
