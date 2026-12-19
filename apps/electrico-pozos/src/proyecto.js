@@ -12,6 +12,7 @@
     Object.keys(campos).forEach(function (id) {
       var c = campos[id];
       if (soloVacios && proy.datos[id] !== undefined && proy.datos[id] !== '') return;
+      if (c.t === 'txt' && c.opt) return;   // cliente, lugar, responsable: los escribe el usuario
       var g = EP.guia(c, proy.tipo);
       proy.datos[id] = c.t === 'num' ? String(g) : g;
     });

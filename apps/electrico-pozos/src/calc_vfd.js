@@ -19,6 +19,39 @@
     return null;
   };
 
+  /** Valores derivados de la programación (reglas Franklin AIM y Libro 6). filt: 1 ninguno, 2 dV/dt, 3 senoidal. */
+  EP.vfdDerivados = function (o) {
+    var sub = o.sub, pid = o.pid, fn = o.fn || 60, LL = sub ? 30 : 25;
+    var fsl = pid ? (o.trab === 5 ? LL : Math.max(LL + 5, 40)) : 0, fwk = Math.min(fn, fsl + 5);
+    var tacc = sub ? Math.floor(fn / 30 * 10) / 10 : (pid ? 5 : 10), tdec = sub ? tacc : (pid ? 5 : 20);
+    var khz = o.filt === 3 ? 5 : (sub ? (o.filt === 1 ? 2 : 2.5) : (o.filt === 1 ? 4 : 2.5));
+    var Ip = sub ? Math.min(1.15 * o.In, o.Isf) : o.In;
+    return { LL: LL, fsl: fsl, fwk: fwk, tacc: tacc, tdec: tdec, khz: khz, Ip: Ip };
+  };
+
+  /** Sección «Parámetros del variador» de una marca, con los valores ya sustituidos. */
+  EP.paramSec = function (x) {
+    var marca = x.marca, Vm = x.Vm, In = x.In, nm = x.nm, LL = x.LL, tacc = x.tacc, tdec = x.tdec, khz = x.khz, Ip = x.Ip, Psp = x.Psp, Ptr = x.Ptr,
+      trab = x.trab, pid = x.pid, sub = x.sub, fsl = x.fsl, fwk = x.fwk, fn = x.fn, P = { mot: x.mot };
+    var pm = new EP.Sec('param', 'Parámetros del variador · ' + EP.FUENTE.MARCAS[marca], 'vfd');
+    var PH = { '{V}': EP.fmt(Vm, 0), '{A}': EP.fmt(In, 1), '{KW}': EP.fmt(P.mot * 0.7457, 2), '{HP}': EP.fmt(P.mot, 1), '{HZ}': '60.00', '{RPM}': String(nm),
+      '{FMAX}': '60.00', '{FINF}': EP.fmt(LL, 2), '{FSET}': '60.0', '{TA}': EP.fmt(tacc, 1), '{TD}': EP.fmt(tdec, 1), '{KHZ}': EP.fmt(khz, 1),
+      '{IP}': EP.fmt(Ip, 1), '{IPCT}': EP.fmt(100 * Ip / In, 0), '{G}': EP.fmt(Ip / In, 2), '{UL}': '50', '{SP}': EP.fmt(100 * Psp / Ptr, 1),
+      '{SPU}': trab === 5 ? EP.fmt(Psp * 0.70307, 2) + ' m' : EP.fmt(Psp, 1) + ' psi', '{RNG}': String(Ptr), '{TI}': EP.fmt(TI[trab] || 1, 2),
+      '{FSL}': EP.fmt(fsl, 2), '{FWK}': EP.fmt(fwk, 2), '{FSLP}': EP.fmt(100 * fsl / fn, 1), '{WKP}': EP.fmt(10 * Psp / Ptr, 1), '{LLP}': EP.fmt(100 * LL / fn, 1), '{FMAXP}': '100' };
+    var rows = EP.FUENTE.PARAM[EP.FUENTE.MARCAS[marca]] || [];
+    var orden = [0, 1, 2, 3, pid ? 4 : 5, 6, 7, sub ? 8 : 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+    orden.forEach(function (i, n) {
+      if (!pid && i >= 15 && i <= 18) return;
+      var t = (rows[i] || '').replace(/\{[A-Z]+\}/g, function (m) { return PH[m] !== undefined ? PH[m] : m; });
+      pm.txt('p' + i, (n + 1) + '. ' + EP.FUENTE.FUN[i], t, '', { param: true });
+    });
+    if (marca === 8 || marca === 9) pm.chk('Índices de la marca', EP.REVISAR, 'ABB y Shihlin: algunos índices vienen de consulta parcial del manual', 'Confirmar en el manual los marcados «confirmar».');
+    pm.nota(pid ? 'Ajuste en sitio (5 min): 1) con la válvula de servicio cerrada ponga el variador en manual y baje la frecuencia hasta que la presión caiga 3 psi bajo la consigna; anote f₀. 2) Frecuencia de dormir = f₀ + 2 Hz. 3) Abra la válvula y verifique que el PID sostiene la presión sin oscilar; si oscila, baje la ganancia; si responde lento, bájele el tiempo integral.'
+      : 'Ajuste en sitio: arranque a 60 Hz; si sobra caudal frente al medidor, baje la frecuencia fija en pasos de 1 Hz sin pasar de ' + LL + ' Hz. Mida la corriente con pinza y verifique que no pasa de ' + EP.fmt(Ip, 1) + ' A.');
+    return pm;
+  };
+
   EP.calcVfd = function (rd, tipo, P) {
     var L = rd.lee, secs = [];
     var v = new EP.Sec('vfd', 'Variador de frecuencia del pozo', 'vfd');
@@ -40,11 +73,8 @@
     v.txt('filtro', 'Filtro de salida', ['Ninguno', 'dV/dt o reactancia de salida', 'Senoidal'][filt - 1] + ' (cable de ' + EP.fmt(P.Lk, 0) + ' m = ' + EP.fmt(Lc_ft, 0) + ' ft)', sub ? 'Franklin AIM: < 50 ft ninguno; hasta ' + (Vm >= 380 ? '800' : '1 000') + ' ft dV/dt; más, senoidal' : '≤ 30 m ninguno; ≤ 150 m dV/dt; más, senoidal');
     var Ib = M ? EP.next(1.5 * M.Iin, BRKV) : NaN;
     v.num('Ib', 'Interruptor de entrada del variador', Ib, 'A', 0, 'I_b = 1.5 · I_i → siguiente comercial', { I_i: [M ? M.Iin : NaN, 'A', 'Corriente de entrada del variador'] });
-    var LL = sub ? 30 : 25;
-    var fsl = pid ? (trab === 5 ? LL : Math.max(LL + 5, 40)) : 0, fwk = Math.min(fn, fsl + 5);
-    var tacc = sub ? Math.floor(fn / 30 * 10) / 10 : (pid ? 5 : 10), tdec = sub ? tacc : (pid ? 5 : 20);
-    var khz = filt === 3 ? 5 : (sub ? (filt === 1 ? 2 : 2.5) : (filt === 1 ? 4 : 2.5));
-    var Ip = sub ? Math.min(1.15 * In, Isf) : In;
+    var D = EP.vfdDerivados({ sub: sub, pid: pid, trab: trab, fn: fn, filt: filt, In: In, Isf: Isf });
+    var LL = D.LL, fsl = D.fsl, fwk = D.fwk, tacc = D.tacc, tdec = D.tdec, khz = D.khz, Ip = D.Ip;
     var Ptr = EP.TRANSD_PSI[trx] || 100, Psp = Pc;
     var PLL = P.mot * 0.7457 * Math.pow(LL / fn, 3);
     v.num('LL', 'Frecuencia mínima', LL, 'Hz', 0, sub ? 'f_inf = 30 Hz (Franklin: cojinetes y enfriamiento)' : 'f_inf = 25 Hz (motor de superficie)', null);
@@ -65,22 +95,7 @@
     secs.push(v);
 
     // ---------------------------------------------------------------- parámetros por marca
-    var pm = new EP.Sec('param', 'Parámetros del variador · ' + EP.FUENTE.MARCAS[marca], 'vfd');
-    var PH = { '{V}': EP.fmt(Vm, 0), '{A}': EP.fmt(In, 1), '{KW}': EP.fmt(P.mot * 0.7457, 2), '{HP}': EP.fmt(P.mot, 1), '{HZ}': '60.00', '{RPM}': String(nm),
-      '{FMAX}': '60.00', '{FINF}': EP.fmt(LL, 2), '{FSET}': '60.0', '{TA}': EP.fmt(tacc, 1), '{TD}': EP.fmt(tdec, 1), '{KHZ}': EP.fmt(khz, 1),
-      '{IP}': EP.fmt(Ip, 1), '{IPCT}': EP.fmt(100 * Ip / In, 0), '{G}': EP.fmt(Ip / In, 2), '{UL}': '50', '{SP}': EP.fmt(100 * Psp / Ptr, 1),
-      '{SPU}': trab === 5 ? EP.fmt(Psp * 0.70307, 2) + ' m' : EP.fmt(Psp, 1) + ' psi', '{RNG}': String(Ptr), '{TI}': EP.fmt(TI[trab] || 1, 2),
-      '{FSL}': EP.fmt(fsl, 2), '{FWK}': EP.fmt(fwk, 2), '{FSLP}': EP.fmt(100 * fsl / fn, 1), '{WKP}': EP.fmt(10 * Psp / Ptr, 1), '{LLP}': EP.fmt(100 * LL / fn, 1), '{FMAXP}': '100' };
-    var rows = EP.FUENTE.PARAM[EP.FUENTE.MARCAS[marca]] || [];
-    var orden = [0, 1, 2, 3, pid ? 4 : 5, 6, 7, sub ? 8 : 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
-    orden.forEach(function (i, n) {
-      if (!pid && i >= 15 && i <= 18) return;
-      var t = (rows[i] || '').replace(/\{[A-Z]+\}/g, function (m) { return PH[m] !== undefined ? PH[m] : m; });
-      pm.txt('p' + i, (n + 1) + '. ' + EP.FUENTE.FUN[i], t, '', { param: true });
-    });
-    if (marca === 8 || marca === 9) pm.chk('Índices de la marca', EP.REVISAR, 'ABB y Shihlin: algunos índices vienen de consulta parcial del manual', 'Confirmar en el manual los marcados «confirmar».');
-    pm.nota(pid ? 'Ajuste en sitio (5 min): 1) con la válvula de servicio cerrada ponga el variador en manual y baje la frecuencia hasta que la presión caiga 3 psi bajo la consigna; anote f₀. 2) Frecuencia de dormir = f₀ + 2 Hz. 3) Abra la válvula y verifique que el PID sostiene la presión sin oscilar; si oscila, baje la ganancia; si responde lento, bájele el tiempo integral.'
-      : 'Ajuste en sitio: arranque a 60 Hz; si sobra caudal frente al medidor, baje la frecuencia fija en pasos de 1 Hz sin pasar de ' + LL + ' Hz. Mida la corriente con pinza y verifique que no pasa de ' + EP.fmt(Ip, 1) + ' A.');
+    var pm = EP.paramSec({ marca: marca, Vm: Vm, In: In, mot: P.mot, nm: nm, LL: LL, tacc: tacc, tdec: tdec, khz: khz, Ip: Ip, Psp: Psp, Ptr: Ptr, trab: trab, pid: pid, sub: sub, fsl: fsl, fwk: fwk, fn: fn });
     secs.push(pm);
 
     // ---------------------------------------------------------------- PLC / control

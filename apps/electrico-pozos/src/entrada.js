@@ -5,9 +5,9 @@
 
   /** Guías distintas para el pozo artesanal (placeholders y «usar valores guía»). */
   EP.GUIA_ART = { red: EP.REDES[3].t, Lt: 40, Lh: 10, eb: 55, em: 75, hb: 6, tar: 1.9, nck: 1, ncc: 1, nvc: 1, nmd: 0, n90: 2, n45: 2, nte: 0, nvl: 1, nsal: 1,
-    nombre: 'Pozo artesanal …', arrq: EP.ARRANQUES[0], canP: EP.CANAL[3] };
+    nombre: 'Pozo artesanal (ejemplo)', arrq: EP.ARRANQUES[0], canP: EP.CANAL[3] };
   EP.DFLT_ART = { nck: 1, ncc: 1, nvc: 1, nmd: 0, n90: 2, n45: 2, nte: 0, nvl: 1, nsal: 1 };
-  EP.GUIA_ELE = { nombre: 'Nave industrial …', hb: 10, dm: 26, Lt: 30, FD: 0.8 };
+  EP.GUIA_ELE = { nombre: 'Nave industrial (ejemplo)', hb: 10, dm: 26, Lt: 30, FD: 0.8 };
 
   /** Mapa id → definición de campo, válido para un tipo de proyecto. */
   EP.camposDe = function (tipo) {
