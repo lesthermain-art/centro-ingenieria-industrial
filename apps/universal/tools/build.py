@@ -79,10 +79,22 @@ def main():
         for lv, tt, pg in j['toc']:
             toc_all.append([bid, lv, t(tt), pg])
     paginas = {k: [v[0], v[1], v[2]] for k, v in PAGINAS_CALC.items()}
-    datos = {'areas': AREAS, 'libros': libros, 'paginas': paginas, 'calcs': calcs, 'toc': toc_all}
+    # módulos de Herramientas (ver MODULOS.md): se registran por su modulo.json y se copian tal cual
+    modulos = []
+    for mj in sorted(glob.glob(f'{S}/mod/*/modulo.json')):
+        m = json.load(open(mj, encoding='utf-8')); mid = os.path.basename(os.path.dirname(mj))
+        assert m.get('id') == mid, f'modulo.json de {mid} trae id {m.get("id")}'
+        assert os.path.exists(f'{S}/mod/{mid}/index.html'), f'falta mod/{mid}/index.html'
+        n = sum(len(fs) for _, _, fs in os.walk(f'{S}/mod/{mid}'))
+        assert n <= 10, f'mod/{mid} tiene {n} archivos (máximo 10)'
+        modulos.append({k: m[k] for k in ('id', 't', 's', 'icono', 'orden', 'buscar') if k in m})
+    if os.path.isdir(f'{S}/mod'): shutil.copytree(f'{S}/mod', f'{D}/mod', ignore=shutil.ignore_patterns('*.md', '.*'))
+    if os.path.isdir(f'{S}/vendor'): shutil.copytree(f'{S}/vendor', f'{D}/vendor')
+    datos = {'areas': AREAS, 'libros': libros, 'paginas': paginas, 'calcs': calcs, 'toc': toc_all, 'modulos': modulos}
     open(f'{D}/datos.js', 'w', encoding='utf-8').write('window.DATOS=' + json.dumps(datos, ensure_ascii=False, separators=(',', ':')) + ';\n')
-    for f in ('index.html', 'manifest.webmanifest', 'sw.js', 'icon.png', 'thumb.png'):
+    for f in ('index.html', 'informe.js', 'manifest.webmanifest', 'sw.js', 'icon.png', 'thumb.png'):
         if os.path.exists(f'{S}/{f}'): shutil.copy(f'{S}/{f}', f'{D}/{f}')
+    print('modulos', [m['id'] for m in modulos])
     print('calculadoras', len(calcs), 'libros', len(libros), 'paginas', sum(l['np'] for l in libros), 'toc', len(toc_all))
     tot = sum(os.path.getsize(os.path.join(a, f)) for a, _, fs in os.walk(D) for f in fs)
     print('dist', tot // 1048576, 'MB', sum(len(fs) for _, _, fs in os.walk(D)), 'archivos')

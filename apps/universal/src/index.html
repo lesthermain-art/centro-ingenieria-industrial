@@ -139,12 +139,35 @@ mark{background:#5b4615;color:#fff3cf;border-radius:3px;padding:0 2px}
 .prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--gold);width:0}
 @media(max-width:520px){.ficha{grid-template-columns:96px minmax(0,1fr)}.estante>*{width:118px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#tabs{grid-template-columns:repeat(5,1fr)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mod{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);text-decoration:none;min-height:96px}
+.mod:hover{border-color:var(--gold2)}
+.mod i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg3);color:var(--gold)}
+.mod i svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mod b{display:block;font-size:16px;margin-bottom:4px}.mod span{color:var(--mut);font-size:13.5px;line-height:1.4}
+.mod.pronto{opacity:.55;pointer-events:none}
+#p-inf{max-height:92%}
+#p-inf .ff{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#p-inf label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut)}
+#p-inf input,#p-inf textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+#p-inf textarea{min-height:64px;resize:vertical}
+#p-inf .full{grid-column:1/-1}
+.inf-r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.inf-r span{color:var(--mut);min-width:0;overflow-wrap:anywhere}.inf-r b{color:var(--gold);text-align:right;white-space:nowrap}
+.sem{font-style:normal;font-weight:700;font-size:12px;padding:3px 9px;border-radius:99px;white-space:nowrap;align-self:center}
+.sem.ok{background:#173d22;color:#8fe0a4}.sem.mal{background:#4a1714;color:#ffb1a8}.sem.alerta{background:#4a3410;color:#ffd27a}
+.inf-b{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.inf-b .btn{justify-content:center}
+#c-inf{width:auto;padding:0 12px;gap:6px;font-size:14px;font-weight:600;color:var(--gold)}
+@media(max-width:400px){#c-inf span{display:none}#c-inf{padding:0;width:44px}#p-inf .ff{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header id="top">
  <a class="marca" href="#inicio"><span class="logo">II</span><span><b>Centro de Ingeniería Industrial</b><small>Libros y calculadoras · Ing. Lesther Carrera</small></span></a>
  <span class="sp"></span>
+ <a class="ib" href="#mis" aria-label="Mis cosas"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></a>
  <a class="ib" href="#buscar" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
 </header>
 <div id="app">
@@ -159,6 +182,7 @@ mark{background:#5b4615;color:#fff3cf;border-radius:3px;padding:0 2px}
     <div class="cifras" id="cifras" style="margin:6px 0 0"></div>
    </div>
    <div class="sec" id="s-rec" hidden><h2>Continuar donde quedó</h2><div class="lista" id="recientes"></div></div>
+   <div class="sec" id="s-mods" hidden><h2>Herramientas del día a día <small><a href="#herramientas" style="color:var(--gold)">ver todas</a></small></h2><div class="mods" id="mods-ini"></div></div>
    <div class="sec"><h2>Áreas <small>toque una para ver sus calculadoras y libros</small></h2><div class="areas" id="areas"></div></div>
    <div class="sec"><h2>Biblioteca <small id="n-lib"></small></h2><div class="estante" id="estante"></div></div>
    <div class="sec"><div class="app-card"><div><h3>Proyectos eléctricos, pozos y variadores</h3><p>Cree un proyecto, dé los datos una vez y la app calcula acometida, transformador, conductores, tierra, bomba, variador, PLC, lista de materiales y presupuesto.</p></div><div class="btns"><button class="btn" data-abrir-app>Abrir la app de proyectos</button><a class="btn s" href="https://claude.ai/artifact/1ZwLB5jmThnKaeQW9Twg1y">Versión con proyectos guardados en su cuenta</a></div></div></div>
@@ -174,6 +198,11 @@ mark{background:#5b4615;color:#fff3cf;border-radius:3px;padding:0 2px}
    <div class="chips fil" id="f-areas"></div>
    <form class="qbox" id="f-cf" style="margin-top:12px" onsubmit="return false"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><label for="cf" class="vh">Filtrar calculadoras</label><input id="cf" type="search" autocomplete="off" placeholder="Filtrar por nombre o código"></form>
    <div id="grupos" style="margin-top:14px"></div>
+  </section>
+  <section id="v-herramientas" class="view">
+   <h1 style="font-size:28px">Herramientas</h1>
+   <p class="nota" style="margin:6px 0 14px">Para el trabajo diario: ejercicios, tablero de planta, plantillas, guías y certificaciones. Todo lo que calcule aquí o en cualquier calculadora sale como informe PDF o Excel con el botón «Informe».</p>
+   <div class="mods" id="mods"></div>
   </section>
   <section id="v-libros" class="view">
    <div id="libros-l"><h1 style="font-size:28px">Biblioteca</h1><div class="chips fil" id="f-areas-l"></div><div class="repisa" id="repisa" style="margin-top:16px"></div></div>
@@ -194,10 +223,24 @@ mark{background:#5b4615;color:#fff3cf;border-radius:3px;padding:0 2px}
  <div class="barra">
   <button class="ib" data-cerrar aria-label="Volver"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
   <div class="tt"><b id="c-tt"></b><span id="c-st"></span></div>
+  <button class="ib" id="c-inf" aria-label="Informe PDF o Excel"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6M9 9h2"/></svg><span>Informe</span></button>
   <button class="ib" id="c-libro" aria-label="Teoría en el libro"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></button>
   <button class="ib" id="c-fav" aria-label="Favorita"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
  </div>
+ <div style="position:relative;flex:1;display:flex;flex-direction:column;min-height:0">
  <iframe id="marco" title="Calculadora"></iframe>
+ <div class="panel" id="p-inf" aria-hidden="true" role="dialog" aria-labelledby="inf-tt"><h3><span id="inf-tt" style="min-width:0;overflow-wrap:anywhere">Informe</span><button class="ib" data-cinf aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3>
+  <div id="inf-res"></div>
+  <div class="ff">
+   <label>Proyecto<input id="inf-proyecto" autocomplete="off" placeholder="Nombre de la obra o estudio"></label>
+   <label>Cliente<input id="inf-cliente" autocomplete="off" placeholder="Empresa o persona"></label>
+   <label class="full">Responsable<input id="inf-responsable" autocomplete="name" placeholder="Quien firma el cálculo"></label>
+   <label class="full">Notas (opcional)<textarea id="inf-notas" placeholder="Observaciones para el informe"></textarea></label>
+  </div>
+  <div class="inf-b"><button class="btn" data-exp="pdf">PDF</button><button class="btn" data-exp="xlsx">Excel</button><button class="btn s" data-exp="txt">Copiar</button></div>
+  <p class="nota" style="margin-top:10px">Proyecto, cliente y responsable se recuerdan para el próximo informe.</p>
+ </div>
+ </div>
 </div>
 
 <div class="capa" id="c-lib" role="dialog" aria-modal="true" aria-labelledby="l-tt">
@@ -225,6 +268,7 @@ mark{background:#5b4615;color:#fff3cf;border-radius:3px;padding:0 2px}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="datos.js"></script>
+<script src="informe.js"></script>
 <script>
 {
 const D = window.DATOS, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -232,6 +276,7 @@ const H = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;'
 const ICO = {
  inicio:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>', buscar:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
  calculadoras:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/>',
+ herramientas:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
  libros:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>', mis:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
  fis:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>',
  ene:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', pla:'<path d="M3 21V10l6 4V10l6 4V6l6 4v11z"/><path d="M3 21h18"/>',
@@ -241,11 +286,13 @@ const ICO = {
 };
 const svg = k => `<svg viewBox="0 0 24 24">${ICO[k] || ''}</svg>`;
 const flecha = '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
-const TABS = [['inicio','Inicio'],['buscar','Buscar'],['calculadoras','Calculadoras'],['libros','Libros'],['mis','Mis cosas']];
+const TABS = [['inicio','Inicio'],['buscar','Buscar'],['calculadoras','Calculadoras'],['herramientas','Herramientas'],['libros','Libros'],['mis','Mis cosas']];
 const AREA = Object.fromEntries(D.areas), LIB = Object.fromEntries(D.libros.map(l => [l.id, l]));
 const PAG = D.paginas;
 const CALCS = D.calcs.map((c, i) => ({i, k:c[0], code:c[1], name:c[2], area:c[3], tema:c[4], para:c[5], kw:c[6], href:c[7]}));
 const libroDe = k => D.libros.find(l => l.c === k);
+const MODS = (D.modulos || []).slice().sort((a, b) => (a.orden || 99) - (b.orden || 99)), MOD = Object.fromEntries(MODS.map(m => [m.id, m]));
+const icoMod = m => ICO[m.icono] ? svg(m.icono) : (m.icono ? `<svg viewBox="0 0 24 24"><path d="${H(m.icono)}"/></svg>` : svg('herramientas'));
 const areaDe = c => PAG[c.k][2];
 
 /* ---------- memoria local (favoritas, recientes, marcadores) ---------- */
@@ -257,8 +304,9 @@ const porId = id => CALCS.find(c => idC(c) === id);
 function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1800); }
 
 /* ---------- navegación ---------- */
-const tabsH = TABS.map(([k, t]) => `<a class="tab" href="#${k}" data-v="${k}">${svg(k)}<span>${t}</span></a>`).join('');
-$('#tabs').innerHTML = tabsH; $('#rail').innerHTML = tabsH;
+const tabH = ([k, t]) => `<a class="tab" href="#${k}" data-v="${k}">${svg(k)}<span>${t}</span></a>`;
+const tabsH = TABS.map(tabH).join(''), tabsM = TABS.filter(t => t[0] !== 'mis').map(tabH).join('');
+$('#tabs').innerHTML = tabsM; $('#rail').innerHTML = tabsH;
 const slug = s => String(s).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const hashCalc = c => 'c-' + c.k + '-' + slug(c.code || c.href);
 const MAPC = Object.fromEntries(CALCS.map(c => [hashCalc(c), c]));
@@ -275,6 +323,8 @@ function ruta(){
  let m = h.match(/^l-([a-z0-9]+?)(?:-p(\d+))?$/);
  if (m && LIB[m[1]]) { abrirLibro(m[1], +(m[2] || 1), true); return; }
  if (h === 'app-proyectos') { abrirApp(true); return; }
+ m = h.match(/^m-([a-z0-9_]+)(?:~(.*))?$/);
+ if (m && MOD[m[1]]) { abrirMod(MOD[m[1]], m[2] || '', true); return; }
  m = h.match(/^libro-([a-z0-9]+)$/);
  cerrarCapas();
  if (m && LIB[m[1]]) { ver('libros'); fichaLibro(m[1]); return; }
@@ -295,6 +345,9 @@ const nz = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-
 const raiz = w => w.length > 5 ? w.slice(0, 5) : w.replace(/(es|s)$/, '');
 const toks = t => nz(t).split(/\s+/).filter(w => w.length > 1 && STOP.indexOf(' ' + w + ' ') < 0);
 const IDX = CALCS.map(c => ({c, n:nz(c.code + ' ' + c.name + ' ' + c.tema), t:nz(c.area + ' ' + PAG[c.k][1] + ' ' + c.kw), p:nz(c.para)}));
+const MIDX = []; MODS.forEach(m => { MIDX.push({m, e:null, n:nz(m.t), t:nz(m.s), p:''}); (m.buscar || []).forEach(e => MIDX.push({m, e, n:nz(e.t), t:nz(e.k + ' ' + m.t), p:nz(m.s)})); });
+const hashMod = (m, e) => 'm-' + m.id + (e && e.h ? '~' + String(e.h).replace(/^#/, '') : '');
+const itMod = x => `<a class="it" href="#${hashMod(x.m, x.e)}"><code class="lb">${svg('herramientas')}</code><span class="tx"><b>${H(x.e ? x.e.t : x.m.t)}</b><span>${H(x.e ? x.m.t : x.m.s)}</span></span>${flecha}</a>`;
 const TIDX = D.toc.map(([b, lv, t, pg]) => ({b, lv, t, pg, n:nz(t)}));
 function puntuar(ts, ex, x){
  let s = 0, hits = 0;
@@ -309,7 +362,8 @@ function buscar(q){
  const qn = nz(q).trim();
  const c = IDX.map(x => ({c:x.c, s:puntuar(ts, ex, x) + (x.c.code && nz(x.c.code).trim() === qn ? 60 : 0)})).filter(x => x.s > 2).sort((a, b) => b.s - a.s).slice(0, 30);
  const t = TIDX.map(x => ({x, s:puntuar(ts, [], x)})).filter(r => r.s > 4).sort((a, b) => b.s - a.s || a.x.lv - b.x.lv).slice(0, 20);
- return {c, t};
+ const m = MIDX.map(x => ({x, s:puntuar(ts, ex, x)})).filter(r => r.s > 2).sort((a, b) => b.s - a.s).slice(0, 8);
+ return {c, t, m};
 }
 const itCalc = (c, extra) => `<a class="it" href="#${hashCalc(c)}"><code>${H(c.code || '·')}</code><span class="tx"><b>${H(c.name)}</b><span>${H(extra || c.para || PAG[c.k][1])}</span></span>${flecha}</a>`;
 const itToc = x => `<a class="it" href="#l-${x.b}-p${x.pg}"><code class="lb">p. ${x.pg}</code><span class="tx"><b>${H(x.t)}</b><span>${H('Libro ' + LIB[x.b].n + ' · ' + LIB[x.b].t)}</span></span>${flecha}</a>`;
@@ -318,8 +372,9 @@ function pintarBusqueda(q){
  if (!q.trim()) { box.innerHTML = ejemplosH(); return; }
  let h = '';
  if (r.c.length) h += `<div class="res-h">Calculadoras que resuelven su problema (${r.c.length})</div><div class="lista">${r.c.map(x => itCalc(x.c, PAG[x.c.k][1] + (x.c.area ? ' · ' + x.c.area : ''))).join('')}</div>`;
+ if (r.m.length) h += `<div class="res-h">Herramientas (${r.m.length})</div><div class="lista">${r.m.map(x => itMod(x.x)).join('')}</div>`;
  if (r.t.length) h += `<div class="res-h">Teoría en los libros (${r.t.length})</div><div class="lista">${r.t.map(x => itToc(x.x)).join('')}</div>`;
- if (!h) h = `<div class="vacio">No hay calculadoras con esas palabras. Pruebe con otras («caudal», «préstamo», «OEE») o busque en el texto de los libros.</div>`;
+ if (!r.c.length && !r.m.length && !r.t.length) h = `<div class="vacio">No hay calculadoras con esas palabras. Pruebe con otras («caudal», «préstamo», «OEE») o busque en el texto de los libros.</div>`;
  h += `<div class="res-h">Texto completo de las ${D.libros.reduce((a, l) => a + l.np, 0).toLocaleString('es-GT')} páginas</div><div id="ft"><button class="btn s" id="ft-b">Buscar «${H(q)}» dentro de todos los libros</button></div>`;
  box.innerHTML = h;
  $('#ft-b').onclick = () => textoCompleto(q);
@@ -387,27 +442,56 @@ function pintarCalcs(){
   if (d.open) llenar(); d.addEventListener('toggle', llenar); });
 }
 
+/* ---------- herramientas (módulos) ---------- */
+const modH = m => `<a class="mod" href="#${hashMod(m)}"><i>${icoMod(m)}</i><span><b>${H(m.t)}</b><span>${H(m.s)}</span></span></a>`;
+$('#mods').innerHTML = MODS.map(modH).join('') || '<div class="vacio">Las herramientas se están preparando.</div>';
+$('#mods-ini').innerHTML = MODS.slice(0, 6).map(modH).join(''); $('#s-mods').hidden = !MODS.length;
+let modAct = null;
+function abrirMod(m, sub, desdeRuta){
+ if (!desdeRuta) { ir(hashMod(m, sub ? {h:sub} : null)); return; }
+ actual = null; modAct = m; $('#c-tt').textContent = m.t; $('#c-st').textContent = 'Herramientas'; $('#c-libro').hidden = true;
+ const src = 'mod/' + m.id + '/index.html' + (sub ? '#' + sub : ''); const f = $('#marco');
+ if (f.getAttribute('src') !== src) f.setAttribute('src', src);
+ abrirCapa('#c-calc'); $('#c-fav').hidden = true; $('#c-inf').hidden = true; f.addEventListener('load', infMod, {once:true}); infMod();
+}
+function infMod(){ try { const w = $('#marco').contentWindow; $('#c-inf').hidden = !(modAct && w.CIU && typeof w.CIU.alInforme === 'function'); } catch (e) {} }
+
+/* ---------- informes ---------- */
+$('#c-inf').onclick = () => {
+ let w; try { w = $('#marco').contentWindow; } catch (e) { return; }
+ if (modAct) { try { const o = w.CIU.alInforme(); if (o) CIU_INFORME.abrir(o); } catch (e) { toast('Este módulo no pudo armar el informe'); } return; }
+ if (!actual) return; const l = libroDe(actual.k);
+ try { CIU_INFORME.abrir(CIU_INFORME.extraer(w, {titulo:$('#c-tt').textContent, subtitulo:$('#c-st').textContent, codigo:actual.code})); }
+ catch (e) { toast('No se pudo leer la calculadora'); }
+};
+const calcPorCodigo = code => CALCS.find(c => c.code === code) || CALCS.find(c => nz(c.code).trim() === nz(code).trim());
+window.CIU_HUB = {
+ toast, informe:o => CIU_INFORME.abrir(Object.assign({subtitulo:modAct ? modAct.t : ''}, o)),
+ irCalc:code => { const c = calcPorCodigo(String(code)); if (c) abrirCalc(c); else toast('No encontré la calculadora ' + code); },
+ irLibro:(b, p) => { if (LIB[b]) ir('l-' + b + '-p' + (+p || 1)); else toast('No encontré ese libro'); }
+};
+
 /* ---------- visor de calculadora ---------- */
 let actual = null;
 function abrirCalc(c, desdeRuta){
  if (!desdeRuta) { ir(hashCalc(c)); return; }
- actual = c; const l = libroDe(c.k);
+ actual = c; modAct = null; const l = libroDe(c.k);
  $('#c-tt').textContent = (c.code ? c.code + ' · ' : '') + c.name;
  $('#c-st').textContent = PAG[c.k][1] + (l ? ' · Libro ' + l.n : '');
  const src = 'calc/' + PAG[c.k][0] + (c.href || '');
  const m = $('#marco'); if (m.getAttribute('src') !== src) m.setAttribute('src', src);
  $('#c-libro').hidden = !l;
  $('#c-fav').classList.toggle('on', favs().includes(idC(c)));
- abrirCapa('#c-calc'); reciente({t:'c', id:idC(c)});
+ abrirCapa('#c-calc'); $('#c-inf').hidden = false; reciente({t:'c', id:idC(c)});
 }
 function abrirApp(desdeRuta){
  if (!desdeRuta) { ir('app-proyectos'); return; }
- actual = null; $('#c-tt').textContent = PAG.app[1]; $('#c-st').textContent = 'Proyectos de campo'; $('#c-libro').hidden = true; $('#c-fav').hidden = true;
+ actual = null; modAct = null; $('#c-inf').hidden = true; $('#c-tt').textContent = PAG.app[1]; $('#c-st').textContent = 'Proyectos de campo'; $('#c-libro').hidden = true; $('#c-fav').hidden = true;
  const src = 'calc/' + PAG.app[0]; if ($('#marco').getAttribute('src') !== src) $('#marco').setAttribute('src', src);
  abrirCapa('#c-calc');
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-abrir-app]')) abrirApp(); });
-function abrirCapa(s){ cerrarCapas(); $(s).classList.add('on'); document.body.style.overflow = 'hidden'; $('#c-fav').hidden = s === '#c-calc' && !actual; }
+function abrirCapa(s){ cerrarCapas(); $('#p-inf').classList.remove('on'); $(s).classList.add('on'); document.body.style.overflow = 'hidden'; $('#c-fav').hidden = s === '#c-calc' && !actual; }
 $('#c-fav').onclick = () => { if (!actual) return; const id = idC(actual); let f = favs(); const on = !f.includes(id);
  f = on ? [id].concat(f) : f.filter(x => x !== id); ls('favs', f); $('#c-fav').classList.toggle('on', on); toast(on ? 'Guardada en favoritas' : 'Quitada de favoritas'); };
 $('#c-libro').onclick = async () => { const c = actual, l = libroDe(c.k); if (!l) return;
