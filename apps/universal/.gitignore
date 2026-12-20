@@ -1,0 +1,5 @@
+# pesados y reproducibles (tools/paginas.py, tools/libros.py, tools/build.py)
+src/pg/
+src/libros/
+src/calc/
+dist/
