@@ -1,0 +1,19 @@
+{"id":"certificaciones","t":"Ruta de certificaciones","s":"PMP, Six Sigma, Lean, seguridad, mantenimiento, cadena de suministro y datos: requisitos, costos 2026, plan de estudio con los libros y progreso",
+ "icono":"M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z",
+ "orden":5,
+ "buscar":[
+  {"t":"Ruta de certificaciones profesionales","k":"certificacion certificaciones carrera titulo examen requisitos costo","h":"#inicio"},
+  {"t":"Catálogo de certificaciones con requisitos y costos","k":"catalogo requisitos costo precio examen pmi asq iassc nebosh smrp ascm","h":"#catalogo"},
+  {"t":"Planificar mi ruta de certificaciones: fechas y presupuesto","k":"planificar ruta cronograma presupuesto fechas horas estudio quetzales","h":"#ruta"},
+  {"t":"Plan de estudio por semanas ligado a los libros","k":"plan estudio semanas capitulos libro preparar examen","h":"#plan"},
+  {"t":"Progreso y vencimiento de certificaciones","k":"progreso avance vencimiento renovacion pdu recertificacion","h":"#progreso"},
+  {"t":"PMP: requisitos, costo 2026 y plan de estudio","k":"pmp project management professional pmi proyectos","h":"#cert-pmp"},
+  {"t":"CAPM: certificación inicial de proyectos","k":"capm pmi proyectos asociado","h":"#cert-capm"},
+  {"t":"Green Belt Six Sigma (ASQ e IASSC)","k":"green belt six sigma cinturon verde cssgb icgb","h":"#cert-cssgb"},
+  {"t":"Black Belt Six Sigma (ASQ e IASSC)","k":"black belt six sigma cinturon negro cssbb icbb","h":"#cert-cssbb"},
+  {"t":"Certificación Lean SME Bronze, Silver y Gold","k":"lean certificacion sme bronze silver gold manufactura esbelta","h":"#cert-leanb"},
+  {"t":"Certificaciones de seguridad: OSHA 30, NEBOSH, CSP","k":"seguridad osha nebosh csp asp iso 45001 sso","h":"#cert-nebosh"},
+  {"t":"CMRP mantenimiento y confiabilidad","k":"cmrp mantenimiento confiabilidad smrp","h":"#cert-cmrp"},
+  {"t":"CPIM, CSCP y CLTD de cadena de suministro","k":"cpim cscp cltd apics ascm cadena suministro logistica","h":"#cert-cpim"},
+  {"t":"Power BI PL-300 para ingenieros","k":"power bi pl-300 microsoft datos analista","h":"#cert-pl300"}
+ ]}
