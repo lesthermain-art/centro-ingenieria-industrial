@@ -371,8 +371,10 @@ function pintarBusqueda(q){
  const r = buscar(q), box = $('#resultados');
  if (!q.trim()) { box.innerHTML = ejemplosH(); return; }
  let h = '';
+ const hm = r.m.length ? `<div class="res-h">Herramientas (${r.m.length})</div><div class="lista">${r.m.map(x => itMod(x.x)).join('')}</div>` : '';
+ const mPrimero = r.m.length && r.m[0].s >= (r.c.length ? r.c[0].s : 0); if (mPrimero) h += hm;
  if (r.c.length) h += `<div class="res-h">Calculadoras que resuelven su problema (${r.c.length})</div><div class="lista">${r.c.map(x => itCalc(x.c, PAG[x.c.k][1] + (x.c.area ? ' · ' + x.c.area : ''))).join('')}</div>`;
- if (r.m.length) h += `<div class="res-h">Herramientas (${r.m.length})</div><div class="lista">${r.m.map(x => itMod(x.x)).join('')}</div>`;
+ if (!mPrimero) h += hm;
  if (r.t.length) h += `<div class="res-h">Teoría en los libros (${r.t.length})</div><div class="lista">${r.t.map(x => itToc(x.x)).join('')}</div>`;
  if (!r.c.length && !r.m.length && !r.t.length) h = `<div class="vacio">No hay calculadoras con esas palabras. Pruebe con otras («caudal», «préstamo», «OEE») o busque en el texto de los libros.</div>`;
  h += `<div class="res-h">Texto completo de las ${D.libros.reduce((a, l) => a + l.np, 0).toLocaleString('es-GT')} páginas</div><div id="ft"><button class="btn s" id="ft-b">Buscar «${H(q)}» dentro de todos los libros</button></div>`;

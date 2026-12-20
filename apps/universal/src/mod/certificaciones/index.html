@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruta de certificaciones · Centro de Ingeniería Industrial</title>
+<link rel="stylesheet" href="../comun.css">
+<script src="../comun.js"></script>
+<script src="datos.js"></script>
+<script src="imgs.js"></script>
+<style>
+body{padding-top:0}
+.nav{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 -14px 14px;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14.5px;display:flex;align-items:center}
+.nav a.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+.vista{display:none}.vista.on{display:block}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid #3a3122;min-height:230px;display:flex;align-items:flex-end;background:#16130d center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.15) 0%,rgba(11,11,11,.72) 55%,#0b0b0b 100%)}
+.hero>div{position:relative;padding:20px}
+.hero h1{font-size:clamp(26px,6vw,40px);margin-bottom:8px}.hero p{margin:0;color:#e2d6bb;max-width:62ch}
+.cifras{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}.cifras b{display:block;font:700 24px/1 var(--fh);color:var(--goldt)}.cifras span{font-size:12.5px;color:var(--mut)}
+.sec{margin-top:24px}.sec>h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.sec>h2 small{font:500 13px var(--ff);color:var(--mut)}
+.perfil{display:flex;flex-direction:column;gap:8px}
+.perfil .chips{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12.5px;color:#e6dcc4;background:var(--bg3)}
+.tag.g{background:#2a2214;color:var(--goldt);border-color:#4a3b1c}
+.chipsf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:10px}.chipsf::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:7px 13px;min-height:40px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+.ccard{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;cursor:pointer;color:var(--ink)}
+.ccard .ph{aspect-ratio:16/7;background:#1a1813 center/cover no-repeat;position:relative}
+.ccard .ph span{position:absolute;left:10px;bottom:8px;font:700 19px/1 var(--fh);color:#fff;text-shadow:0 2px 8px #000}
+.ccard .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ccard b{font:600 15px/1.25 var(--fh)}.ccard p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.4}
+.ccard .pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.precio{font:700 17px var(--fh);color:var(--goldt);font-variant-numeric:tabular-nums}
+.det h2{font-size:clamp(22px,5vw,30px)}
+.kv{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px 14px;font-size:15px}
+.kv dt{color:var(--gold);font-weight:600}.kv dd{margin:0}
+ul.r{margin:0;padding-left:20px}ul.r li{margin:2px 0}
+.cap{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}
+.cap span{font-size:14.5px}.cap small{color:var(--mut);display:block;font-size:12.5px}
+.btn.min{min-height:38px;padding:6px 12px;font-size:14px}
+.fila{border-top:1px solid var(--line);padding:10px 0}
+.fila .cab{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.fila .acc{display:flex;gap:6px;flex:none}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg3);display:grid;place-items:center;cursor:pointer;color:var(--goldt);font-size:17px}
+.ib:disabled{opacity:.35;cursor:default}
+.sub{font:600 13px var(--ff);color:var(--gold);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.res .fx{display:block;margin-top:2px}
+.res{flex-wrap:wrap}.res>div{flex:1 1 230px}.res>b{margin-left:auto}
+.sem-row>.sem-ok,.sem-row>.sem-mal,.sem-row>.sem-alerta{white-space:nowrap;flex:none}
+.sem-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:14.5px}
+.sem-row small{display:block;color:var(--mut);font-size:12.5px}
+svg.gantt{width:100%;max-width:820px;height:auto;display:block}
+.barra-p{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.barra-p i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--goldt))}
+.semana{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--bg2)}
+.semana.hecha{border-color:#2f5a3a;background:#101a12}
+.semana h3{font-size:15px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.semana label{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mut);cursor:pointer}
+.semana input[type=checkbox],.chk input{width:22px;height:22px;min-height:0;accent-color:var(--gold)}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.vacio{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut)}
+.creditos{font-size:12px;color:var(--mut);margin-top:26px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Secciones del módulo">
+ <a href="#inicio" data-v="inicio">Inicio</a>
+ <a href="#catalogo" data-v="catalogo">Catálogo</a>
+ <a href="#ruta" data-v="ruta">Mi ruta</a>
+ <a href="#plan" data-v="plan">Plan de estudio</a>
+ <a href="#progreso" data-v="progreso">Progreso</a>
+</nav>
+
+<!-- ============ INICIO ============ -->
+<section class="vista" id="v-inicio">
+ <div class="hero" id="hero"><div>
+  <h1>Ruta de certificaciones</h1>
+  <p>Las certificaciones que más pesan para un ingeniero industrial en Guatemala, con requisitos y costos verificados, el plan de estudio con sus libros y el control de avance.</p>
+  <div class="cifras" id="cifras"></div>
+ </div></div>
+ <div class="sec"><h2>Rutas por perfil <small>toque «Cargar en mi ruta» y ajuste fechas y presupuesto</small></h2><div class="grid" id="perfiles"></div></div>
+ <div class="sec"><h2>Cómo leer los costos</h2>
+  <div class="card nota" id="notacostos"></div>
+ </div>
+</section>
+
+<!-- ============ CATÁLOGO ============ -->
+<section class="vista" id="v-catalogo">
+ <h1>Catálogo</h1>
+ <div class="chipsf" id="f-area" role="group" aria-label="Filtrar por área"></div>
+ <div class="chipsf" id="f-nivel" role="group" aria-label="Filtrar por nivel"></div>
+ <div class="campo"><label for="f-q">Buscar certificación</label><input id="f-q" type="search" autocomplete="off" placeholder="Sigla, nombre u organismo"></div>
+ <div class="grid" id="lista"></div>
+</section>
+
+<section class="vista" id="v-cert"><div id="det" class="det"></div></section>
+
+<!-- ============ MI RUTA ============ -->
+<section class="vista" id="v-ruta">
+ <h1>Mi ruta</h1>
+ <p class="nota" style="margin-top:-4px">Ordene las certificaciones que quiere sacar. La app calcula la fecha de cada examen, el costo total en quetzales y verifica presupuesto, plazo y carga de estudio.</p>
+ <div class="card">
+  <div class="sub" style="margin-top:0">Datos de la ruta</div>
+  <div class="grid">
+   <div class="campo"><label for="i-ini">Fecha en que empieza a estudiar</label><input id="i-ini" type="date"><small>Dato: fecha de inicio · unidad: día/mes/año · guía: el próximo lunes</small></div>
+   <div class="campo"><label for="i-hs">Horas de estudio que dedicará cada semana</label><input id="i-hs" type="number" inputmode="decimal" min="1" max="60" step="0.5" placeholder="h/semana"><small>Dato: hs · unidad: h/semana · guía: 8 h</small></div>
+   <div class="campo"><label for="i-tc">Tipo de cambio del día</label><input id="i-tc" type="number" inputmode="decimal" min="1" max="20" step="0.0001" placeholder="Q por US$1"><small>Dato: TC · unidad: Q/US$ · guía: 7.66 (Banguat)</small></div>
+   <div class="campo"><label for="i-tar">Tarifa que pagará en los exámenes</label><select id="i-tar"><option value="">Elija…</option><option value="m">Miembro de la asociación</option><option value="nm">No miembro</option></select><small>Dato: tarifa · si una certificación no tiene precio de miembro se usa el general</small></div>
+   <div class="campo"><label for="i-mem">Costo de membresías por año (todas)</label><input id="i-mem" type="number" inputmode="decimal" min="0" step="1" placeholder="US$ por año"><small>Dato: M · unidad: US$/año · guía: 139 (PMI) · deje 0 si no es miembro</small></div>
+   <div class="campo"><label for="i-pre">Presupuesto disponible para toda la ruta</label><input id="i-pre" type="number" inputmode="decimal" min="0" step="100" placeholder="Q"><small>Dato: P · unidad: Q · guía: 20 000</small></div>
+   <div class="campo"><label for="i-meta">Fecha en que quiere terminar la ruta</label><input id="i-meta" type="date"><small>Dato: fecha meta · unidad: día/mes/año · guía: 31/12/2028</small></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="sub" style="margin-top:0">Certificaciones en orden <span class="nota" style="text-transform:none;letter-spacing:0;font-weight:400">· agregue desde el catálogo o cargue un perfil</span></div>
+  <div class="campo"><label for="i-add">Agregar certificación</label><select id="i-add"><option value="">Elija una certificación…</option></select></div>
+  <div id="sel"></div>
+ </div>
+ <div class="card" id="r-res"></div>
+ <div class="card" id="r-ver"></div>
+ <div class="card"><h3>Cronograma</h3><div id="gantt" class="scroll"></div></div>
+ <div class="card"><h3>Costo por certificación</h3><div id="costos" class="scroll"></div></div>
+ <div class="btns"><button class="btn" id="b-inf">Exportar informe (PDF o Excel)</button><button class="btn s" id="b-lim">Vaciar la ruta</button></div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="vista" id="v-plan">
+ <h1>Plan de estudio</h1>
+ <p class="nota" style="margin-top:-4px">Semana por semana, con el capítulo del libro que toca leer. Marque cada semana al terminarla.</p>
+ <div class="campo"><label for="p-cert">Certificación a preparar</label><select id="p-cert"><option value="">Elija…</option></select><small>Las de su ruta salen primero; las horas por semana se toman de «Mi ruta» (guía 8 h si no las ha escrito)</small></div>
+ <div id="plan"></div>
+</section>
+
+<!-- ============ PROGRESO ============ -->
+<section class="vista" id="v-progreso">
+ <h1>Progreso</h1>
+ <p class="nota" style="margin-top:-4px">Horas estudiadas, estado y vigencia de cada certificación de su ruta.</p>
+ <div id="prog"></div>
+ <div class="btns" style="margin-top:12px"><button class="btn" id="b-inf2">Exportar avance (PDF o Excel)</button></div>
+</section>
+
+<p class="creditos" id="creditos"></p>
+</div>
+
+<script>
+(function(){
+'use strict';
+var D = window.CERT_DATA, IMG = window.CERT_IMG || {}, C = D.certs;
+var BY = {}; C.forEach(function(c){ BY[c.id] = c; });
+var VG = {capm:3,pmp:3,acp:3,cssbb:3,cqe:3,leanb:3,leans:3,cmrp:3,cpim:5,cscp:5,cltd:5,pl300:1,cem:3,ingles:2,asp:5,csp:5};
+var LIBRO = {b03:'Libro 3',b07:'Libro 7',b08:'Libro 8',b09:'Libro 9',b10:'Libro 10',b11:'Libro 11',b12:'Libro 12',b13:'Libro 13',b14:'Libro 14',b15:'Libro 15',b17:'Libro 17',b19:'Libro 19',ruta:'Ruta 2027-2040'};
+var $ = function(s){ return document.querySelector(s); };
+var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+var fUS = function(v){ return v == null || isNaN(v) ? '' : 'US$' + Math.round(v).toLocaleString('en-US'); };
+var fQ = function(v){ return v == null || isNaN(v) ? '' : (v < 0 ? '−Q' : 'Q') + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+var num = function(id){ var v = $(id).value.trim(); if (v === '') return null; v = parseFloat(v); return isFinite(v) ? v : null; };
+var fecha = function(s){ if (!s) return null; var p = s.split('-'); if (p.length !== 3) return null; var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return isNaN(d) ? null : d; };
+var fD = function(d){ return d ? ('0' + d.getUTCDate()).slice(-2) + '/' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '/' + d.getUTCFullYear() : ''; };
+var masDias = function(d, n){ return new Date(d.getTime() + n * 864e5); };
+var precio = function(c, tar){ if (tar === 'm' && c.m != null) return c.m; return c.nm; };
+var imgArea = function(a){ return IMG[D.areas[a][1]] || IMG.hero || ''; };
+
+/* ---------- estado guardado ---------- */
+var R = CIU.ls('ruta') || {sel:[], datos:{}};
+var P = CIU.ls('progreso') || {};
+function guardar(){ CIU.ls('ruta', R); }
+function guardarP(){ CIU.ls('progreso', P); }
+
+/* ---------- navegación por ancla ---------- */
+function ver(v){
+ document.querySelectorAll('.vista').forEach(function(e){ e.classList.toggle('on', e.id === 'v-' + v); });
+ document.querySelectorAll('.nav a').forEach(function(a){ a.classList.toggle('on', a.dataset.v === v || (v === 'cert' && a.dataset.v === 'catalogo')); });
+ scrollTo(0, 0);
+}
+function ruta(){
+ var h = decodeURIComponent(location.hash.slice(1)) || 'inicio', m = h.match(/^cert-([a-z0-9]+)$/);
+ if (m && BY[m[1]]) { detalle(BY[m[1]]); ver('cert'); return; }
+ if (['inicio','catalogo','ruta','plan','progreso'].indexOf(h) < 0) h = 'inicio';
+ if (h === 'ruta') pintarRuta(); if (h === 'plan') pintarPlanSel(); if (h === 'progreso') pintarProg();
+ ver(h);
+}
+addEventListener('hashchange', ruta);
+function abrirLibro(b, p){ if (window.CIU) CIU.irLibro(b, p); }
+document.addEventListener('click', function(e){
+ var t = e.target.closest('[data-libro]'); if (t) { var x = t.dataset.libro.split(':'); abrirLibro(x[0], +x[1]); return; }
+ t = e.target.closest('[data-add]'); if (t) { agregar(t.dataset.add); return; }
+ t = e.target.closest('[data-perfil]'); if (t) { cargarPerfil(t.dataset.perfil); return; }
+});
+
+/* ---------- inicio ---------- */
+function inicio(){
+ if (IMG.hero) $('#hero').style.backgroundImage = 'url(' + IMG.hero + ')';
+ var org = {}; C.forEach(function(c){ org[c.o.split(' ')[0]] = 1; });
+ $('#cifras').innerHTML = '<div><b>' + C.length + '</b><span>certificaciones</span></div><div><b>' + Object.keys(org).length + '</b><span>organismos</span></div><div><b>' + D.perfiles.length + '</b><span>rutas por perfil</span></div><div><b>dic-2026</b><span>costos verificados</span></div>';
+ $('#perfiles').innerHTML = D.perfiles.map(function(p){
+  return '<div class="card perfil"><h3 style="margin:0">' + esc(p.t) + '</h3><p class="nota" style="margin:0">' + esc(p.d) + '</p><div class="chips">' +
+   p.c.map(function(id, i){ return '<a class="tag' + (i === 0 ? ' g' : '') + '" href="#cert-' + id + '" style="text-decoration:none">' + (i + 1) + '. ' + esc(BY[id].s) + '</a>'; }).join('') +
+   '</div><div class="btns"><button class="btn min" data-perfil="' + p.id + '">Cargar en mi ruta</button></div></div>';
+ }).join('');
+ $('#notacostos').innerHTML = 'Precios en dólares de cada organismo, verificados el ' + esc(D.verificado) + '. «Miembro» es la tarifa con membresía de la asociación (la membresía se paga aparte). Las cifras marcadas <span class="sem-alerta">estimado</span> no las publica el organismo en un precio único (las fija el proveedor o el país): confírmelas antes de pagar. Tipo de cambio guía: ' + esc(D.tc_fuente) + '.';
+ $('#creditos').innerHTML = 'Fotografías: Wikimedia Commons, licencias libres, según los créditos de los Libros 7 a 15. Fuentes de requisitos y costos: enlaces en cada certificación.';
+}
+
+/* ---------- catálogo ---------- */
+var fA = '', fN = 0;
+function catalogo(){
+ $('#f-area').innerHTML = '<button class="chip on" data-a="">Todas</button>' + Object.keys(D.areas).map(function(k){ return '<button class="chip" data-a="' + k + '">' + esc(D.areas[k][0]) + '</button>'; }).join('');
+ $('#f-nivel').innerHTML = '<button class="chip on" data-n="0">Todos los niveles</button>' + [1,2,3].map(function(n){ return '<button class="chip" data-n="' + n + '">' + D.niveles[n] + '</button>'; }).join('');
+ $('#f-area').onclick = function(e){ var b = e.target.closest('.chip'); if (!b) return; fA = b.dataset.a; this.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x === b); }); lista(); };
+ $('#f-nivel').onclick = function(e){ var b = e.target.closest('.chip'); if (!b) return; fN = +b.dataset.n; this.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x === b); }); lista(); };
+ $('#f-q').oninput = lista; lista();
+}
+function nz(t){ return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function lista(){
+ var q = nz($('#f-q').value);
+ var L = C.filter(function(c){ return (!fA || c.a === fA) && (!fN || c.nv === fN) && (!q || nz(c.s + ' ' + c.n + ' ' + c.o + ' ' + c.p).indexOf(q) >= 0); });
+ $('#lista').innerHTML = L.length ? L.map(function(c){
+  var pr = c.nm == null ? 'Consultar' : (c.m != null ? fUS(c.m) + ' / ' + fUS(c.nm) : fUS(c.nm));
+  return '<a class="ccard" href="#cert-' + c.id + '" style="text-decoration:none"><div class="ph" style="background-image:url(' + imgArea(c.a) + ')"><span>' + esc(c.s) + '</span></div><div class="bd"><b>' + esc(c.n) + '</b><p>' + esc(c.p) + '</p><div class="pie"><span class="tag">' + esc(c.o) + ' · ' + D.niveles[c.nv] + '</span><span class="precio">' + pr + (c.est ? ' <span class="sem-alerta">estimado</span>' : '') + '</span></div></div></a>';
+ }).join('') : '<div class="vacio">Ninguna certificación coincide con el filtro.</div>';
+}
+
+/* ---------- detalle ---------- */
+function detalle(c){
+ var enRuta = R.sel.some(function(s){ return s.id === c.id; });
+ var fuentes = c.f.map(function(f){ return f[1].charAt(0) === '#' ? '<li><button class="btn s min" data-libro="b10:12">' + esc(f[0]) + '</button></li>' : '<li><a href="' + esc(f[1]) + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a></li>'; }).join('');
+ $('#det').innerHTML =
+  '<div class="hero" style="min-height:170px;background-image:url(' + imgArea(c.a) + ')"><div><span class="tag g">' + esc(D.areas[c.a][0]) + ' · ' + D.niveles[c.nv] + '</span><h2 style="margin-top:8px">' + esc(c.s) + ' · ' + esc(c.n) + '</h2><p>' + esc(c.p) + '</p></div></div>' +
+  '<div class="btns" style="margin:12px 0"><button class="btn" data-add="' + c.id + '"' + (enRuta ? ' disabled' : '') + '>' + (enRuta ? 'Ya está en su ruta' : 'Agregar a mi ruta') + '</button><a class="btn s" href="#catalogo">Volver al catálogo</a></div>' +
+  '<div class="card"><dl class="kv">' +
+   '<dt>Organismo</dt><dd>' + esc(c.o) + '</dd>' +
+   '<dt>Requisitos</dt><dd><ul class="r">' + c.r.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></dd>' +
+   '<dt>Examen</dt><dd>' + esc(c.e) + '</dd>' +
+   '<dt>Costo del examen</dt><dd><span class="precio">' + (c.nm == null ? 'Consultar' : (c.m != null ? fUS(c.m) + ' miembro · ' + fUS(c.nm) + ' no miembro' : fUS(c.nm))) + '</span>' + (c.est ? ' <span class="sem-alerta">estimado</span>' : '') + (c.nm != null ? '<br><span class="nota">≈ ' + fQ(precio(c, 'nm') * D.tc_guia) + ' con TC guía ' + D.tc_guia + '</span>' : '') + (c.cn ? '<br><span class="nota">' + esc(c.cn) + '</span>' : '') + '</dd>' +
+   '<dt>Curso o material (guía)</dt><dd>' + (c.cur ? fUS(c.cur) : 'Incluido o no necesario') + '</dd>' +
+   '<dt>Horas de estudio (guía)</dt><dd>' + (c.h ? c.h + ' h' : 'Trámite') + '</dd>' +
+   '<dt>Vigencia y renovación</dt><dd>' + esc(c.rn) + '</dd>' +
+   '<dt>Fuentes</dt><dd><ul class="r">' + fuentes + '</ul><span class="nota">Verificado el ' + esc(D.verificado) + '.</span></dd>' +
+  '</dl></div>' +
+  '<div class="card"><h3>Qué estudiar en sus libros</h3>' + c.lb.map(function(l){ return '<div class="cap"><span>' + esc(l[2]) + '<small>' + LIBRO[l[0]] + ' · página ' + l[1] + '</small></span><button class="btn s min" data-libro="' + l[0] + ':' + l[1] + '">Leer</button></div>'; }).join('') + '</div>';
+}
+
+/* ---------- mi ruta ---------- */
+var CAMPOS = ['i-ini','i-hs','i-tc','i-tar','i-mem','i-pre','i-meta'];
+function opcionesAdd(){
+ var usados = {}; R.sel.forEach(function(s){ usados[s.id] = 1; });
+ $('#i-add').innerHTML = '<option value="">Elija una certificación…</option>' + Object.keys(D.areas).map(function(a){
+  var L = C.filter(function(c){ return c.a === a && !usados[c.id]; }); if (!L.length) return '';
+  return '<optgroup label="' + esc(D.areas[a][0]) + '">' + L.map(function(c){ return '<option value="' + c.id + '">' + esc(c.s + ' · ' + c.n) + '</option>'; }).join('') + '</optgroup>';
+ }).join('');
+}
+function agregar(id){
+ if (!BY[id] || R.sel.some(function(s){ return s.id === id; })) return;
+ R.sel.push({id:id, cur:'', h:'', ok:false}); guardar(); CIU.toast(BY[id].s + ' agregada a su ruta');
+ if (location.hash === '#cert-' + id) detalle(BY[id]);
+}
+function cargarPerfil(pid){
+ var p = D.perfiles.filter(function(x){ return x.id === pid; })[0]; if (!p) return;
+ var viejos = {}; R.sel.forEach(function(s){ viejos[s.id] = s; });
+ R.sel = p.c.map(function(id){ return viejos[id] || {id:id, cur:'', h:'', ok:false}; }); guardar();
+ CIU.toast('Ruta «' + p.t + '» cargada'); location.hash = 'ruta';
+}
+function leerDatos(){ CAMPOS.forEach(function(k){ R.datos[k] = $('#' + k).value; }); guardar(); }
+function calcular(){
+ var hs = num('#i-hs'), tc = num('#i-tc'), tar = $('#i-tar').value, mem = num('#i-mem'), pre = num('#i-pre'), ini = fecha($('#i-ini').value), meta = fecha($('#i-meta').value);
+ if (hs != null && hs <= 0) hs = null; if (tc != null && tc <= 0) tc = null;
+ var filas = [], semAc = 0, H = 0, usd = 0, okCosto = !!tar, pend = 0;
+ R.sel.forEach(function(s){
+  var c = BY[s.id], h = s.h !== '' && +s.h >= 0 ? +s.h : c.h, cur = s.cur !== '' && +s.cur >= 0 ? +s.cur : c.cur;
+  var ex = tar ? precio(c, tar) : null, w = hs ? (h > 0 ? Math.ceil(h / hs) + 1 : 1) : null;
+  if (ex == null) okCosto = false;
+  var f0 = ini && w != null ? masDias(ini, semAc * 7) : null; if (w != null) semAc += w;
+  var f1 = ini && w != null ? masDias(ini, semAc * 7 - 3) : null;
+  H += h; if (ex != null) usd += ex + cur; if (!s.ok) pend++;
+  filas.push({c:c, s:s, h:h, cur:cur, ex:ex, w:w, f0:f0, f1:f1, tot:ex != null ? ex + cur : null});
+ });
+ var semanas = hs ? semAc : null, anios = semanas != null ? Math.max(1, Math.ceil(semanas / 52)) : null;
+ var memT = mem != null && anios != null ? mem * anios : null;
+ var totUSD = okCosto && R.sel.length && memT != null ? usd + memT : null;
+ var totQ = totUSD != null && tc ? totUSD * tc : null;
+ var fin = ini && semanas != null && R.sel.length ? masDias(ini, semanas * 7 - 3) : null;
+ return {hs:hs, tc:tc, tar:tar, mem:mem, pre:pre, ini:ini, meta:meta, filas:filas, H:H, semanas:semanas, anios:anios, memT:memT, usd:usd, totUSD:totUSD, totQ:totQ, fin:fin, pend:pend};
+}
+function sem(estado, txt){ return '<span class="sem-' + estado + '">' + txt + '</span>'; }
+function verificar(k){
+ var v = [];
+ v.push(['Presupuesto alcanza para la ruta', k.totQ != null && k.pre != null ? (k.pre >= k.totQ ? 'ok' : 'mal') : '', 'P ≥ Costo total (Q)']);
+ v.push(['Termina antes de la fecha meta', k.fin && k.meta ? (k.fin <= k.meta ? 'ok' : 'mal') : '', 'Fecha del último examen ≤ fecha meta']);
+ v.push(['Carga de estudio sostenible', k.hs != null ? (k.hs <= 10 ? 'ok' : (k.hs <= 15 ? 'alerta' : 'mal')) : '', 'hs ≤ 10 h/semana trabajando a tiempo completo (alerta hasta 15 h)']);
+ v.push(['Requisitos de elegibilidad confirmados', R.sel.length ? (k.pend === 0 ? 'ok' : 'mal') : '', 'Todas las certificaciones marcadas «Cumplo los requisitos»']);
+ return v;
+}
+function pintarRuta(){
+ CAMPOS.forEach(function(k){ if (R.datos[k] != null) $('#' + k).value = R.datos[k]; });
+ opcionesAdd();
+ $('#sel').innerHTML = R.sel.length ? R.sel.map(function(s, i){
+  var c = BY[s.id];
+  return '<div class="fila" data-i="' + i + '"><div class="cab"><div><b style="font-family:var(--fh)">' + (i + 1) + '. ' + esc(c.s) + '</b> <span class="nota">' + esc(c.n) + '</span></div>' +
+   '<div class="acc"><button class="ib" data-mov="-1" aria-label="Subir"' + (i === 0 ? ' disabled' : '') + '>↑</button><button class="ib" data-mov="1" aria-label="Bajar"' + (i === R.sel.length - 1 ? ' disabled' : '') + '>↓</button><button class="ib" data-del aria-label="Quitar">✕</button></div></div>' +
+   '<div class="grid" style="margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))">' +
+   '<div class="campo" style="margin:0"><label for="h' + i + '">Horas de estudio propias (opcional)</label><input id="h' + i + '" data-k="h" type="number" inputmode="decimal" min="0" step="1" value="' + esc(s.h) + '" placeholder="Guía ' + c.h + ' h"><small>Unidad: h · vacío = guía de la tabla</small></div>' +
+   '<div class="campo" style="margin:0"><label for="c' + i + '">Curso o material propio (opcional)</label><input id="c' + i + '" data-k="cur" type="number" inputmode="decimal" min="0" step="1" value="' + esc(s.cur) + '" placeholder="Guía US$' + c.cur + '"><small>Unidad: US$ · vacío = guía de la tabla</small></div>' +
+   '</div><label class="chk" style="margin-top:6px"><input type="checkbox" data-k="ok"' + (s.ok ? ' checked' : '') + '> Cumplo los requisitos de elegibilidad</label></div>';
+ }).join('') : '<div class="vacio">Su ruta está vacía. Agregue certificaciones arriba o cargue un perfil desde Inicio.</div>';
+ resultados();
+}
+function resultados(){
+ var k = calcular(), tarNombre = k.tar === 'm' ? 'miembro' : 'no miembro';
+ var r = [
+  ['Horas totales de estudio', 'H', R.sel.length ? k.H.toLocaleString('en-US') + ' h' : '', 'H = Σ hᵢ', 'hᵢ: horas de estudio de cada certificación (h)'],
+  ['Semanas de la ruta', 'S', k.semanas != null && R.sel.length ? k.semanas + ' semanas' : '', 'S = Σ ( ⌈hᵢ ÷ hs⌉ + 1 )', 'hs: horas por semana (h/semana); +1: semana de repaso y examen'],
+  ['Fecha del último examen', 'F', k.fin ? fD(k.fin) : '', 'F = Inicio + 7·S − 3 días', 'Inicio: fecha de inicio; S: semanas'],
+  ['Costo en dólares', 'C$', k.totUSD != null ? fUS(k.totUSD) : '', 'C$ = Σ (Eᵢ + Kᵢ) + M·A', 'Eᵢ: examen (US$, tarifa ' + (k.tar ? tarNombre : '—') + '); Kᵢ: curso (US$); M: membresías (US$/año); A: años = ⌈S ÷ 52⌉'],
+  ['Costo en quetzales', 'CQ', k.totQ != null ? fQ(k.totQ) : '', 'CQ = C$ × TC', 'TC: tipo de cambio (Q/US$)'],
+  ['Saldo del presupuesto', 'SP', k.totQ != null && k.pre != null ? fQ(k.pre - k.totQ) : '', 'SP = P − CQ', 'P: presupuesto disponible (Q)']
+ ];
+ $('#r-res').innerHTML = '<h3>Resultados</h3>' + r.map(function(x){ return '<div class="res"><div>' + esc(x[0]) + ' <span class="fx">' + esc(x[3]) + '</span><span class="fx">Donde: ' + esc(x[4]) + '</span></div><b>' + (x[2] || '—') + '</b></div>'; }).join('');
+ var v = verificar(k);
+ $('#r-ver').innerHTML = '<h3>Verificación</h3>' + v.map(function(x){ return '<div class="sem-row"><span>' + esc(x[0]) + '<small>Criterio: ' + esc(x[2]) + '</small></span>' + (x[1] ? sem(x[1], x[1] === 'ok' ? 'Cumple' : x[1] === 'mal' ? 'No cumple' : 'Revisar') : '<span class="nota">—</span>') + '</div>'; }).join('');
+ gantt(k); tablaCostos(k);
+ return k;
+}
+function gantt(k){
+ var F = k.filas.filter(function(f){ return f.w != null; });
+ if (!F.length || !k.ini) { $('#gantt').innerHTML = '<div class="vacio">Escriba la fecha de inicio y las horas por semana para ver el cronograma.</div>'; return; }
+ var tot = k.semanas, W = 680, L = 92, rowH = 30, Hh = F.length * rowH + 34, x = function(s){ return L + (W - L - 10) * s / tot; }, ac = 0, svg = '';
+ var anios = {}; for (var s = 0; s <= tot; s++) { var d = masDias(k.ini, s * 7); if (d.getUTCMonth() === 0 && d.getUTCDate() <= 7 || s === 0) anios[s] = d.getUTCFullYear(); }
+ Object.keys(anios).forEach(function(s){ svg += '<line x1="' + x(+s) + '" x2="' + x(+s) + '" y1="18" y2="' + (Hh - 6) + '" stroke="#2c2820"/><text x="' + (x(+s) + 3) + '" y="13" fill="#a99f8a" font-size="11">' + anios[s] + '</text>'; });
+ F.forEach(function(f, i){
+  var y = 22 + i * rowH;
+  svg += '<text x="0" y="' + (y + 15) + '" fill="#f3ecdc" font-size="12.5" font-weight="600">' + esc(f.c.s.slice(0, 13)) + '</text>' +
+   '<rect x="' + x(ac) + '" y="' + (y + 3) + '" width="' + Math.max(3, x(ac + f.w) - x(ac)) + '" height="18" rx="5" fill="#d9b45a"/>' +
+   '<rect x="' + Math.max(x(ac), x(ac + f.w) - (x(1) - x(0))) + '" y="' + (y + 3) + '" width="' + Math.max(2, x(1) - x(0)) + '" height="18" rx="5" fill="#f0d48a"/>';
+  ac += f.w;
+ });
+ if (k.meta) { var sm = (k.meta - k.ini) / 6048e5; if (sm >= 0 && sm <= tot * 1.2) { var xm = Math.min(W - 4, x(sm)); svg += '<line x1="' + xm + '" x2="' + xm + '" y1="18" y2="' + (Hh - 6) + '" stroke="#e2574c" stroke-dasharray="4 3"/><text x="' + (xm - 4) + '" y="' + (Hh - 1) + '" fill="#ffaaa3" font-size="11" text-anchor="end">meta</text>'; } }
+ $('#gantt').innerHTML = '<svg class="gantt" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Cronograma de la ruta">' + svg + '</svg><p class="nota" style="margin:6px 0 0">Barra dorada: estudio · tramo claro: semana de repaso y examen.</p>';
+}
+function tablaCostos(k){
+ if (!k.filas.length) { $('#costos').innerHTML = '<div class="vacio">Agregue certificaciones para ver los costos.</div>'; return; }
+ var mx = Math.max.apply(null, k.filas.map(function(f){ return f.tot || 0; })) || 1;
+ $('#costos').innerHTML = '<table><thead><tr><th>Certificación</th><th>Examen</th><th>Curso</th><th>Total</th><th style="width:30%">Peso</th><th>Examen aprox.</th></tr></thead><tbody>' + k.filas.map(function(f){
+  return '<tr><td>' + esc(f.c.s) + (f.c.est ? ' <span class="sem-alerta">est.</span>' : '') + '</td><td>' + (f.ex != null ? fUS(f.ex) : '—') + '</td><td>' + fUS(f.cur) + '</td><td><b>' + (f.tot != null ? fUS(f.tot) : '—') + '</b></td><td><div class="barra-p"><i style="width:' + (f.tot ? 100 * f.tot / mx : 0) + '%"></i></div></td><td>' + (f.f1 ? fD(f.f1) : '—') + '</td></tr>';
+ }).join('') + '</tbody></table>';
+}
+$('#sel').addEventListener('input', function(e){
+ var f = e.target.closest('.fila'); if (!f) return; var s = R.sel[+f.dataset.i], k = e.target.dataset.k; if (!k) return;
+ s[k] = k === 'ok' ? e.target.checked : e.target.value; guardar(); resultados();
+});
+$('#sel').addEventListener('click', function(e){
+ var f = e.target.closest('.fila'); if (!f) return; var i = +f.dataset.i, b = e.target.closest('button'); if (!b) return;
+ if (b.hasAttribute('data-del')) R.sel.splice(i, 1);
+ else if (b.dataset.mov) { var j = i + +b.dataset.mov; if (j < 0 || j >= R.sel.length) return; var t = R.sel[i]; R.sel[i] = R.sel[j]; R.sel[j] = t; }
+ guardar(); pintarRuta();
+});
+CAMPOS.forEach(function(k){ $('#' + k).addEventListener('input', function(){ leerDatos(); resultados(); }); $('#' + k).addEventListener('change', function(){ leerDatos(); resultados(); }); });
+$('#i-add').onchange = function(){ if (this.value) { agregar(this.value); pintarRuta(); } };
+$('#b-lim').onclick = function(){ if (!R.sel.length) return; var b = this; if (b.dataset.seg) { R.sel = []; guardar(); pintarRuta(); b.textContent = 'Vaciar la ruta'; delete b.dataset.seg; CIU.toast('Ruta vaciada'); } else { b.dataset.seg = 1; b.textContent = 'Toque otra vez para confirmar'; setTimeout(function(){ if (b.dataset.seg) { delete b.dataset.seg; b.textContent = 'Vaciar la ruta'; } }, 4000); } };
+$('#b-inf').onclick = function(){
+ var k = resultados();
+ if (!R.sel.length) { CIU.toast('Agregue al menos una certificación'); return; }
+ CIU.informe({
+  titulo:'Ruta de certificaciones profesionales', subtitulo:R.sel.map(function(s){ return BY[s.id].s; }).join(' → '),
+  datos:[['Fecha de inicio','Inicio',k.ini ? fD(k.ini) : '','día/mes/año'],['Horas de estudio por semana','hs',k.hs != null ? k.hs : '','h/semana'],['Tipo de cambio','TC',k.tc != null ? k.tc : '','Q/US$'],['Tarifa','—',k.tar === 'm' ? 'Miembro' : k.tar === 'nm' ? 'No miembro' : '',''],['Membresías por año','M',k.mem != null ? k.mem : '','US$/año'],['Presupuesto disponible','P',k.pre != null ? k.pre : '','Q'],['Fecha meta','—',k.meta ? fD(k.meta) : '','día/mes/año']],
+  resultados:[['Horas totales de estudio','H',k.H,'h','H = Σ hᵢ'],['Semanas de la ruta','S',k.semanas != null ? k.semanas : '','semanas','S = Σ(⌈hᵢ ÷ hs⌉ + 1)'],['Fecha del último examen','F',k.fin ? fD(k.fin) : '','','F = Inicio + 7·S − 3 días'],['Costo en dólares','C$',k.totUSD != null ? Math.round(k.totUSD) : '','US$','C$ = Σ(Eᵢ + Kᵢ) + M·A'],['Costo en quetzales','CQ',k.totQ != null ? +k.totQ.toFixed(2) : '','Q','CQ = C$ × TC'],['Saldo del presupuesto','SP',k.totQ != null && k.pre != null ? +(k.pre - k.totQ).toFixed(2) : '','Q','SP = P − CQ']],
+  verificacion:verificar(k).filter(function(v){ return v[1]; }).map(function(v){ return [v[0], v[1], v[2]]; }),
+  pasos:['Semanas por certificación: ⌈horas ÷ horas por semana⌉ + 1 semana de repaso y examen.','Costo: examen según tarifa + curso o material + membresías por año de la ruta.','Precios verificados el ' + D.verificado + '; los marcados «estimado» deben confirmarse antes de pagar.'],
+  tablas:[{titulo:'Cronograma y costo por certificación', columnas:['#','Certificación','Organismo','Horas','Semanas','Inicio','Examen aprox.','Examen US$','Curso US$','Total US$'],
+   filas:k.filas.map(function(f, i){ return [i + 1, f.c.s, f.c.o, f.h, f.w != null ? f.w : '', f.f0 ? fD(f.f0) : '', f.f1 ? fD(f.f1) : '', f.ex != null ? f.ex : '', f.cur, f.tot != null ? f.tot : '']; })},
+   {titulo:'Requisitos de elegibilidad', columnas:['Certificación','Requisitos','¿Cumple?'], filas:k.filas.map(function(f){ return [f.c.s, f.c.r.join(' · '), f.s.ok ? 'Sí' : 'Pendiente']; })}]
+ });
+};
+
+/* ---------- plan de estudio ---------- */
+function pintarPlanSel(){
+ var v = $('#p-cert').value || CIU.ls('planSel') || '', enR = {};
+ R.sel.forEach(function(s){ enR[s.id] = 1; });
+ var op = function(c){ return '<option value="' + c.id + '">' + esc(c.s + ' · ' + c.n) + '</option>'; };
+ $('#p-cert').innerHTML = '<option value="">Elija…</option>' + (R.sel.length ? '<optgroup label="En mi ruta">' + R.sel.map(function(s){ return op(BY[s.id]); }).join('') + '</optgroup>' : '') +
+  '<optgroup label="Todas">' + C.filter(function(c){ return !enR[c.id] && c.h > 0; }).map(op).join('') + '</optgroup>';
+ $('#p-cert').value = v; plan();
+}
+function plan(){
+ var id = $('#p-cert').value; CIU.ls('planSel', id || null);
+ if (!id) { $('#plan').innerHTML = '<div class="vacio">Elija una certificación para ver su plan semana por semana.</div>'; return; }
+ var c = BY[id], s = R.sel.filter(function(x){ return x.id === id; })[0], h = s && s.h !== '' ? +s.h : c.h;
+ var hs = parseFloat(R.datos['i-hs']); if (!(hs > 0)) hs = 8;
+ if (!(h > 0)) { $('#plan').innerHTML = '<div class="vacio">Esta certificación es un trámite: no requiere plan de estudio.</div>'; return; }
+ var nW = Math.ceil(h / hs), L = c.lb, semanas = [], hc = h * 0.8 / L.length, ac = 0;
+ for (var w = 0; w < nW; w++) semanas.push({caps:[], tarea:''});
+ L.forEach(function(l, i){ var wi = Math.min(nW - 1, Math.floor(ac / hs)); semanas[Math.max(0, Math.min(wi, Math.max(0, nW - 2)))].caps.push(l); ac += hc; });
+ semanas.forEach(function(se, i){ if (!se.caps.length) se.tarea = i === nW - 1 ? 'Simulacros cronometrados, revisión de errores y repaso de fórmulas' : 'Ejercicios y calculadoras de los capítulos anteriores'; });
+ if (nW > 1 && semanas[nW - 1].caps.length) semanas[nW - 1].tarea = 'Cierre: simulacros cronometrados y repaso';
+ semanas.push({caps:[], tarea:'Semana de repaso final y examen'});
+ var hecho = P['plan:' + id] || {}, nh = 0; semanas.forEach(function(x, i){ if (hecho[i]) nh++; });
+ var ini = fecha(R.datos['i-ini']), off = 0;
+ if (ini && s) { var k = calcular(); k.filas.forEach(function(f){ if (f.c.id === id && f.f0) off = (f.f0 - ini) / 864e5; }); }
+ $('#plan').innerHTML = '<div class="card"><h3>' + esc(c.s) + ' · ' + h + ' h a ' + hs + ' h/semana</h3><div class="res"><div>Semanas de preparación <span class="fx">Semanas = ⌈h ÷ hs⌉ + 1</span><span class="fx">Donde: h: horas de estudio (h); hs: horas por semana (h/semana); +1: repaso y examen</span></div><b>' + semanas.length + '</b></div>' +
+  '<div class="res"><div>Avance del plan <span class="fx">Avance = semanas hechas ÷ semanas totales × 100</span></div><b>' + Math.round(100 * nh / semanas.length) + ' %</b></div><div class="barra-p" style="margin-top:6px"><i style="width:' + (100 * nh / semanas.length) + '%"></i></div></div>' +
+  semanas.map(function(se, i){
+   var f = ini && s ? fD(masDias(ini, off + i * 7)) : '';
+   return '<div class="semana' + (hecho[i] ? ' hecha' : '') + '"><h3><span>Semana ' + (i + 1) + (f ? ' <span class="nota" style="font-weight:400">· desde ' + f + '</span>' : '') + '</span><label><input type="checkbox" data-w="' + i + '"' + (hecho[i] ? ' checked' : '') + '> Hecha</label></h3>' +
+    se.caps.map(function(l){ return '<div class="cap"><span>' + esc(l[2]) + '<small>' + LIBRO[l[0]] + ' · página ' + l[1] + '</small></span><button class="btn s min" data-libro="' + l[0] + ':' + l[1] + '">Leer</button></div>'; }).join('') +
+    (se.tarea ? '<div class="nota">' + esc(se.tarea) + '</div>' : '') + '</div>';
+  }).join('');
+}
+$('#p-cert').onchange = plan;
+$('#plan').addEventListener('change', function(e){
+ var w = e.target.dataset.w; if (w == null) return; var id = $('#p-cert').value, k = 'plan:' + id;
+ P[k] = P[k] || {}; if (e.target.checked) P[k][w] = 1; else delete P[k][w]; guardarP(); plan();
+});
+
+/* ---------- progreso ---------- */
+var ESTADOS = [['','Elija…'],['pend','Pendiente'],['est','Estudiando'],['agen','Examen agendado'],['apr','Aprobada']];
+function vigencia(id, d){
+ var a = VG[id]; if (!d) return null; if (!a) return {txt:'De por vida o sin vencimiento', e:'ok', f:null};
+ var f = new Date(Date.UTC(d.getUTCFullYear() + a, d.getUTCMonth(), d.getUTCDate())), hoy = new Date(), dias = (f - hoy) / 864e5;
+ return {f:f, e:dias < 0 ? 'mal' : dias <= 90 ? 'alerta' : 'ok', txt:dias < 0 ? 'Vencida' : dias <= 90 ? 'Renovar pronto' : 'Vigente'};
+}
+function pintarProg(){
+ if (!R.sel.length) { $('#prog').innerHTML = '<div class="vacio">Agregue certificaciones en «Mi ruta» para llevar su avance.</div>'; return; }
+ $('#prog').innerHTML = R.sel.map(function(s){
+  var c = BY[s.id], h = s.h !== '' ? +s.h : c.h, p = P[s.id] || {}, he = p.h !== undefined && p.h !== '' ? +p.h : null;
+  var pct = he != null && h > 0 ? Math.min(100, 100 * he / h) : null, ap = fecha(p.fa), vg = p.e === 'apr' ? vigencia(s.id, ap) : null;
+  return '<div class="card" data-id="' + s.id + '"><h3>' + esc(c.s) + ' <span class="nota" style="font-weight:400">· ' + esc(c.n) + '</span></h3><div class="grid">' +
+   '<div class="campo"><label for="ph-' + s.id + '">Horas que ya estudió</label><input id="ph-' + s.id + '" data-k="h" type="number" inputmode="decimal" min="0" step="0.5" value="' + esc(p.h || '') + '" placeholder="h"><small>Dato: he · unidad: h · guía: total del plan ' + h + ' h</small></div>' +
+   '<div class="campo"><label for="pe-' + s.id + '">Estado</label><select id="pe-' + s.id + '" data-k="e">' + ESTADOS.map(function(x){ return '<option value="' + x[0] + '"' + (p.e === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select><small>Dato: estado actual de la certificación</small></div>' +
+   '<div class="campo"><label for="pf-' + s.id + '">Fecha en que aprobó</label><input id="pf-' + s.id + '" data-k="fa" type="date" value="' + esc(p.fa || '') + '"><small>Dato: fecha del certificado · unidad: día/mes/año · solo si ya aprobó</small></div></div>' +
+   '<div class="res"><div>Avance de estudio <span class="fx">Avance = he ÷ h × 100</span><span class="fx">Donde: he: horas estudiadas (h); h: horas del plan (h)</span></div><b>' + (pct != null ? Math.round(pct) + ' %' : '—') + '</b></div>' +
+   (pct != null ? '<div class="barra-p"><i style="width:' + pct + '%"></i></div>' : '') +
+   '<div class="sem-row"><span>Vigencia<small>Criterio: vence ' + (VG[s.id] ? VG[s.id] + ' años después de aprobar; alerta 90 días antes' : 'sin vencimiento') + '</small></span>' + (vg ? sem(vg.e, vg.txt + (vg.f ? ' · ' + fD(vg.f) : '')) : '<span class="nota">—</span>') + '</div></div>';
+ }).join('');
+}
+$('#prog').addEventListener('change', function(e){
+ var card = e.target.closest('[data-id]'), k = e.target.dataset.k; if (!card || !k) return;
+ var id = card.dataset.id; P[id] = P[id] || {}; P[id][k] = e.target.value; guardarP(); pintarProg();
+});
+$('#b-inf2').onclick = function(){
+ if (!R.sel.length) { CIU.toast('Su ruta está vacía'); return; }
+ var filas = R.sel.map(function(s){ var c = BY[s.id], p = P[s.id] || {}, h = s.h !== '' ? +s.h : c.h, he = p.h ? +p.h : '', vg = p.e === 'apr' ? vigencia(s.id, fecha(p.fa)) : null, e = ESTADOS.filter(function(x){ return x[0] === (p.e || ''); })[0];
+  return [c.s, c.o, h, he, he !== '' && h ? Math.round(100 * he / h) + ' %' : '', e && p.e ? e[1] : '', p.fa ? fD(fecha(p.fa)) : '', vg ? vg.txt + (vg.f ? ' · ' + fD(vg.f) : '') : '']; });
+ CIU.informe({titulo:'Avance de certificaciones', subtitulo:'Horas estudiadas, estado y vigencia',
+  datos:[], resultados:[], verificacion:R.sel.map(function(s){ var p = P[s.id] || {}, vg = p.e === 'apr' ? vigencia(s.id, fecha(p.fa)) : null; return vg ? [BY[s.id].s + ': vigencia', vg.e, VG[s.id] ? 'Renovar antes de ' + VG[s.id] + ' años' : 'Sin vencimiento'] : null; }).filter(Boolean),
+  pasos:['Avance = horas estudiadas ÷ horas del plan × 100.'],
+  tablas:[{titulo:'Avance por certificación', columnas:['Certificación','Organismo','Horas del plan','Horas estudiadas','Avance','Estado','Aprobada','Vigencia'], filas:filas}]});
+};
+
+/* ---------- arranque ---------- */
+inicio(); catalogo();
+if (!location.hash) history.replaceState(null, '', '#inicio');
+ruta();
+})();
+</script>
+</body>
+</html>
