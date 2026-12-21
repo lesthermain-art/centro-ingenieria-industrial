@@ -1,0 +1,1062 @@
+{
+"b01-0-5": [
+"l01",
+"I.2.4",
+"Horas extra contra contratar"
+],
+"b01-0-6": [
+"l01",
+"I.3.12",
+"ISR del trabajador en relación de dependencia"
+],
+"b01-1-1": [
+"l01",
+"I.3.6",
+"Razones financieras y DuPont"
+],
+"b01-1-4": [
+"l01",
+"II.7.2",
+"Lote económico (EOQ) y punto de reorden"
+],
+"b01-1-5": [
+"l01",
+"I.6.2",
+"Valor del dinero en el tiempo"
+],
+"b01-2-0": [
+"l01",
+"II.10.1",
+"Productividad, eficiencia y eficacia"
+],
+"b01-2-2": [
+"l01",
+"II.10.2",
+"Tiempo estándar por cronómetro"
+],
+"b01-2-3": [
+"l01",
+"II.7.2",
+"Lote económico (EOQ) y punto de reorden"
+],
+"b01-2-4": [
+"l01",
+"II.7.2",
+"Lote económico (EOQ) y punto de reorden"
+],
+"b01-2-5": [
+"l01",
+"III.13.1",
+"Índices de accidentabilidad"
+],
+"b02-0-3": [
+"l02",
+"S-03",
+"Eje en torsión"
+],
+"b02-1-0": [
+"l02",
+"C-01",
+"Hidrostática"
+],
+"b02-1-2": [
+"l02",
+"C-02",
+"Bernoulli"
+],
+"b02-1-4": [
+"l02",
+"F-02",
+"Darcy Colebrook"
+],
+"b02-1-5": [
+"l02",
+"F-04",
+"Bombas"
+],
+"b02-2-0": [
+"l02",
+"C-03",
+"Calor"
+],
+"b02-2-2": [
+"l02",
+"C-08",
+"Convección y radiación"
+],
+"b02-2-4": [
+"l02",
+"C-05",
+"Gas ideal"
+],
+"b02-2-5": [
+"l02",
+"T-03",
+"Refrigeración COP"
+],
+"b02-3-0": [
+"l02",
+"D-01",
+"Ley de Ohm"
+],
+"b02-3-2": [
+"l02",
+"D-02",
+"Serie y paralelo"
+],
+"b03-0-0": [
+"l03",
+"EL-01",
+"Potencia activa, reactiva y aparente"
+],
+"b03-0-2": [
+"l03",
+"EL-14",
+"Conductor, protección y relé térmico de un motor (NEC 430)"
+],
+"b03-0-3": [
+"l03",
+"EL-12",
+"Demanda máxima y capacidad del transformador"
+],
+"b03-0-4": [
+"l03",
+"EL-12",
+"Demanda máxima y capacidad del transformador"
+],
+"b03-1-0": [
+"l03",
+"EL-14",
+"Conductor, protección y relé térmico de un motor (NEC 430)"
+],
+"b03-1-1": [
+"l03",
+"EL-09",
+"Caída de tensión en alimentadores y circuitos"
+],
+"b03-1-2": [
+"l03",
+"EL-09",
+"Caída de tensión en alimentadores y circuitos"
+],
+"b03-1-3": [
+"l03",
+"EL-15",
+"Corriente de cortocircuito trifásica en el secundario y al final de un alimentador"
+],
+"b03-1-4": [
+"l03",
+"EL-05",
+"Regulación de tensión según la NTSD"
+],
+"b03-2-0": [
+"l03",
+"EL-02",
+"Corrección del factor de potencia con capacitores"
+],
+"b03-2-1": [
+"l03",
+"EL-17",
+"Resistencia de varillas de puesta a tierra (una y varias en línea)"
+],
+"b03-2-4": [
+"l03",
+"EL-30",
+"Iluminación general por el método de los lúmenes"
+],
+"b04-0-0": [
+"l04",
+"L-02",
+"Centro de gravedad de la red logística"
+],
+"b04-0-1": [
+"l04",
+"L-01",
+"Método de factores ponderados"
+],
+"b04-1-0": [
+"l04",
+"D-01",
+"Superficie requerida por el método de Guerchet"
+],
+"b04-1-1": [
+"l04",
+"D-01",
+"Superficie requerida por el método de Guerchet"
+],
+"b04-1-2": [
+"l04",
+"D-01",
+"Superficie requerida por el método de Guerchet"
+],
+"b04-2-0": [
+"l04",
+"W-01",
+"Capacidad de bodega con racks selectivos"
+],
+"b04-2-1": [
+"l04",
+"W-02",
+"Número de andenes de carga y patio de maniobras"
+],
+"b04-2-2": [
+"l04",
+"V-01",
+"Caudal de ventilación por ocupación y renovaciones"
+],
+"b04-2-4": [
+"l04",
+"F-01",
+"Carga de ocupación y salidas de emergencia (NRD-2)"
+],
+"b04-2-5": [
+"l04",
+"F-01",
+"Carga de ocupación y salidas de emergencia (NRD-2)"
+],
+"b05-0-0": [
+"l05",
+"P-01",
+"Demanda de agua y caudal de diseño del pozo"
+],
+"b05-0-1": [
+"l05",
+"P-01",
+"Demanda de agua y caudal de diseño del pozo"
+],
+"b05-0-2": [
+"l05",
+"B-05",
+"Caudal específico y caudal seguro de explotación"
+],
+"b05-0-3": [
+"l05",
+"B-01",
+"Prueba de bombeo a caudal constante (Cooper-Jacob)"
+],
+"b05-1-0": [
+"l05",
+"E-02",
+"Rejilla: área abierta, velocidad de entrada y longitud"
+],
+"b05-1-1": [
+"l05",
+"N-01",
+"Enfriamiento del motor sumergible y camisa de flujo"
+],
+"b05-1-2": [
+"l05",
+"G-01",
+"Desinfección del pozo por cloración"
+],
+"b05-2-0": [
+"l05",
+"T-01",
+"Carga dinámica total (TDH) del pozo con bomba sumergible"
+],
+"b05-2-2": [
+"l05",
+"M-03",
+"Número de etapas de la bomba y potencia del motor"
+],
+"b05-2-3": [
+"l05",
+"K-01",
+"Caída de tensión en el cable sumergible"
+],
+"b05-2-4": [
+"l05",
+"C-01",
+"Consumo de energía y costo del agua bombeada"
+],
+"b06-0-0": [
+"l06",
+"M-01",
+"Velocidad, deslizamiento y par del motor según la frecuencia"
+],
+"b06-0-1": [
+"l06",
+"M-01",
+"Velocidad, deslizamiento y par del motor según la frecuencia"
+],
+"b06-0-2": [
+"l06",
+"M-02",
+"Curva V/f: tensión, flujo y par disponible a cada frecuencia"
+],
+"b06-0-3": [
+"l06",
+"M-01",
+"Velocidad, deslizamiento y par del motor según la frecuencia"
+],
+"b06-1-0": [
+"l06",
+"A-01",
+"Leyes de afinidad con carga estática: caudal, carga y potencia a otra frecuencia"
+],
+"b06-1-1": [
+"l06",
+"A-01",
+"Leyes de afinidad con carga estática: caudal, carga y potencia a otra frecuencia"
+],
+"b06-1-2": [
+"l06",
+"AH-01",
+"Ahorro de energía con variador"
+],
+"b06-2-2": [
+"l06",
+"H-04",
+"Tanque de presión para el sistema de presión constante"
+],
+"b06-2-3": [
+"l06",
+"V-02",
+"Selección del variador Powtran y de su alimentación"
+],
+"b07-0-2": [
+"l07",
+"G-01",
+"Confiabilidad, MTBF, MTTR y disponibilidad de un equipo"
+],
+"b07-0-4": [
+"l07",
+"G-03",
+"Backlog y personal técnico necesario"
+],
+"b07-1-0": [
+"l07",
+"C-01",
+"Distribución de Weibull: confiabilidad, vida B10 y vida media"
+],
+"b07-1-1": [
+"l07",
+"C-01",
+"Distribución de Weibull: confiabilidad, vida B10 y vida media"
+],
+"b07-1-2": [
+"l07",
+"C-07",
+"Disponibilidad de un sistema en serie con equipos de respaldo"
+],
+"b07-1-3": [
+"l07",
+"C-04",
+"AMEF: número de prioridad de riesgo de un modo de falla"
+],
+"b07-2-0": [
+"l07",
+"R-01",
+"Vida nominal de un rodamiento (ISO 281)"
+],
+"b07-2-1": [
+"l07",
+"L-01",
+"Cantidad de grasa e intervalo de relubricación de un rodamiento"
+],
+"b07-2-2": [
+"l07",
+"B-01",
+"Desbalance residual permisible (ISO 21940-11)"
+],
+"b07-2-3": [
+"l07",
+"E-01",
+"Resistencia de aislamiento, índice de polarización y DAR (IEEE 43)"
+],
+"b07-2-4": [
+"l07",
+"V-01",
+"Severidad de vibración según ISO 20816-3 y conversión de unidades"
+],
+"b07-3-0": [
+"l07",
+"C-05",
+"Costo de una hora de paro y retorno del mantenimiento preventivo"
+],
+"b07-3-1": [
+"l07",
+"C-06",
+"Reparar o reemplazar: costo anual equivalente del equipo actual y del nuevo"
+],
+"b08-0-0": [
+"l08",
+"E-04",
+"Intervalo de confianza para la media y la desviación estándar"
+],
+"b08-0-1": [
+"l08",
+"E-05",
+"Tamaño de muestra para estimar una media y una proporción"
+],
+"b08-0-2": [
+"l08",
+"E-04",
+"Intervalo de confianza para la media y la desviación estándar"
+],
+"b08-1-0": [
+"l08",
+"C-01",
+"Carta X̄-R: límites de control a partir de X̄̄ y R̄"
+],
+"b08-1-2": [
+"l08",
+"C-05",
+"Carta p de fracción defectuosa con doce subgrupos"
+],
+"b08-1-3": [
+"l08",
+"C-07",
+"Carta c de defectos por unidad de inspección con doce datos"
+],
+"b08-2-0": [
+"l08",
+"P-01",
+"Índices de capacidad del proceso: Cp, Cpk, Pp, Ppk y Cpm"
+],
+"b08-2-1": [
+"l08",
+"P-01",
+"Índices de capacidad del proceso: Cp, Cpk, Pp, Ppk y Cpm"
+],
+"b08-2-2": [
+"l08",
+"S-01",
+"Defectos por millón de oportunidades (DPMO) y nivel sigma"
+],
+"b08-2-3": [
+"l08",
+"S-01",
+"Defectos por millón de oportunidades (DPMO) y nivel sigma"
+],
+"b08-2-4": [
+"l08",
+"S-02",
+"Rendimiento rodado (RTY) de un proceso de seis etapas"
+],
+"b08-3-0": [
+"l08",
+"M-01",
+"Repetibilidad y reproducibilidad del instrumento (Gage R&R, promedios y rangos)"
+],
+"b08-3-1": [
+"l08",
+"Q-01",
+"Costos de la calidad: modelo de prevención, evaluación y fallas (PAF)"
+],
+"b09-0-0": [
+"l09",
+"L-05",
+"Takt time, pitch y tiempo de ciclo objetivo"
+],
+"b09-0-1": [
+"l09",
+"L-06",
+"Ley de Little: inventario en proceso, ritmo de salida y tiempo de entrega"
+],
+"b09-0-2": [
+"l09",
+"L-07",
+"Tiempo de entrega y valor agregado del mapa de flujo de valor (cuatro procesos)"
+],
+"b09-0-3": [
+"l09",
+"L-05",
+"Takt time, pitch y tiempo de ciclo objetivo"
+],
+"b09-1-1": [
+"l09",
+"L-14",
+"Operarios necesarios en una celda en U"
+],
+"b09-1-2": [
+"l09",
+"L-13",
+"Balanceo de una línea de hasta seis estaciones"
+],
+"b09-1-3": [
+"l09",
+"L-19",
+"SMED: tiempo de cambio mejorado, capacidad liberada y recuperación de la inversión"
+],
+"b09-2-0": [
+"l09",
+"L-22",
+"Número de tarjetas kanban"
+],
+"b09-2-1": [
+"l09",
+"L-20",
+"EPEI: cada cuánto se puede fabricar cada producto"
+],
+"b09-2-2": [
+"l09",
+"L-23",
+"Supermercado de dos contenedores: punto de reposición y existencia de seguridad"
+],
+"b10-0-0": [
+"l10",
+"G-01",
+"Índices de accidentabilidad: frecuencia, gravedad, incidencia y tasas OSHA"
+],
+"b10-0-1": [
+"l10",
+"G-01",
+"Índices de accidentabilidad: frecuencia, gravedad, incidencia y tasas OSHA"
+],
+"b10-0-2": [
+"l10",
+"G-01",
+"Índices de accidentabilidad: frecuencia, gravedad, incidencia y tasas OSHA"
+],
+"b10-0-3": [
+"l10",
+"G-01",
+"Índices de accidentabilidad: frecuencia, gravedad, incidencia y tasas OSHA"
+],
+"b10-0-4": [
+"l10",
+"R-02",
+"Nivel de riesgo por el método GTC 45 / NTP 330 (deficiencia, exposición y consecuencia)"
+],
+"b10-1-1": [
+"l10",
+"N-01",
+"Dosis de ruido y nivel equivalente diario (AG 229-2014 y OSHA)"
+],
+"b10-1-2": [
+"l10",
+"N-02",
+"Suma de niveles de varias fuentes y corrección por ruido de fondo"
+],
+"b10-1-3": [
+"l10",
+"N-01",
+"Dosis de ruido y nivel equivalente diario (AG 229-2014 y OSHA)"
+],
+"b10-2-0": [
+"l10",
+"T-01",
+"Estrés térmico por el índice WBGT (TGBH) y régimen de trabajo-descanso (ACGIH)"
+],
+"b10-2-1": [
+"l10",
+"IL-01",
+"Nivel de iluminación de un puesto contra el AG 229-2014 y uniformidad"
+],
+"b10-2-2": [
+"l10",
+"VT-02",
+"Ventilación por dilución de un vapor de solvente (corregida por altitud)"
+],
+"b10-3-0": [
+"l10",
+"ER-01",
+"Levantamiento manual de cargas con la ecuación revisada de NIOSH"
+],
+"b10-3-1": [
+"l10",
+"ER-01",
+"Levantamiento manual de cargas con la ecuación revisada de NIOSH"
+],
+"b10-3-2": [
+"l10",
+"F-04",
+"Tiempo de evacuación de un edificio (método hidráulico SFPE)"
+],
+"b11-0-0": [
+"l11",
+"PR-01",
+"Pronóstico por promedio móvil simple y ponderado"
+],
+"b11-0-1": [
+"l11",
+"PR-02",
+"Suavizamiento exponencial simple y señal de rastreo"
+],
+"b11-0-2": [
+"l11",
+"PR-01",
+"Pronóstico por promedio móvil simple y ponderado"
+],
+"b11-0-3": [
+"l11",
+"PR-02",
+"Suavizamiento exponencial simple y señal de rastreo"
+],
+"b11-1-0": [
+"l11",
+"IN-02",
+"Cantidad económica de pedido (EOQ) y punto de reorden"
+],
+"b11-1-2": [
+"l11",
+"IN-08",
+"Stock de seguridad por tasa de llenado (fill rate)"
+],
+"b11-1-3": [
+"l11",
+"IN-10",
+"Rotación, días de inventario y ciclo de conversión de efectivo"
+],
+"b11-1-4": [
+"l11",
+"IN-01",
+"Clasificación ABC de inventarios por valor anual"
+],
+"b11-2-0": [
+"l11",
+"TR-03",
+"Peso volumétrico y peso cobrable (aéreo, mensajería y LCL)"
+],
+"b11-2-1": [
+"l11",
+"TR-01",
+"Costo por kilómetro de un camión y tarifa de flete"
+],
+"b11-2-2": [
+"l11",
+"KP-01",
+"Pedido perfecto y entregas a tiempo y completas (OTIF)"
+],
+"b11-2-3": [
+"l11",
+"IN-08",
+"Stock de seguridad por tasa de llenado (fill rate)"
+],
+"b12-0-0": [
+"l12",
+"A-04",
+"Valor presente y futuro de una serie de pagos (anualidad)"
+],
+"b12-0-1": [
+"l12",
+"A-02",
+"Conversión de tasas nominales, efectivas y equivalentes"
+],
+"b12-0-2": [
+"l12",
+"B-01",
+"Préstamo bancario con cuota nivelada y su costo efectivo real"
+],
+"b12-0-3": [
+"l12",
+"H-01",
+"Tasa real, tasa nominal y TMAR con inflación (ecuación de Fisher)"
+],
+"b12-1-0": [
+"l12",
+"C-01",
+"VAN, TIR, TIR modificada y periodo de recuperación de un proyecto"
+],
+"b12-1-2": [
+"l12",
+"C-02",
+"Relación beneficio / costo de un proyecto público o social"
+],
+"b12-1-3": [
+"l12",
+"B-05",
+"Costo promedio ponderado de capital (WACC) y TMAR"
+],
+"b12-1-4": [
+"l12",
+"C-01",
+"VAN, TIR, TIR modificada y periodo de recuperación de un proyecto"
+],
+"b12-2-0": [
+"l12",
+"D-02",
+"Métodos de depreciación: línea recta, suma de dígitos y saldo doble decreciente"
+],
+"b12-2-1": [
+"l12",
+"D-03",
+"Flujo de caja después de impuestos de un proyecto industrial"
+],
+"b12-2-2": [
+"l12",
+"C-03",
+"Comparar dos alternativas con vidas distintas (costo anual equivalente)"
+],
+"b13-1-0": [
+"l13",
+"RD-04",
+"Ruta crítica de un proyecto (CPM): duración, holguras y diagrama de Gantt"
+],
+"b13-1-1": [
+"l13",
+"RD-05",
+"PERT con tres tiempos: probabilidad de terminar un proyecto en el plazo comprometido"
+],
+"b13-1-2": [
+"l13",
+"RD-05",
+"PERT con tres tiempos: probabilidad de terminar un proyecto en el plazo comprometido"
+],
+"b13-2-1": [
+"l13",
+"CO-01",
+"Línea de espera con un servidor (M/M/1)"
+],
+"b13-2-2": [
+"l13",
+"CO-02",
+"Línea de espera con varios servidores en paralelo (M/M/s, Erlang C)"
+],
+"b13-3-0": [
+"l13",
+"DE-02",
+"Decisiones bajo riesgo: valor esperado, riesgo de cada alternativa y valor de la información perfecta"
+],
+"b13-3-1": [
+"l13",
+"DE-02",
+"Decisiones bajo riesgo: valor esperado, riesgo de cada alternativa y valor de la información perfecta"
+],
+"b13-3-2": [
+"l13",
+"IN-06",
+"Pedido único de temporada (modelo del vendedor de periódicos)"
+],
+"b13-3-3": [
+"l13",
+"MK-01",
+"Cadenas de Markov: distribución a n pasos, estado estable, primer paso y costos"
+],
+"b13-3-4": [
+"l13",
+"SI-05",
+"Número de réplicas de una simulación para la precisión deseada"
+],
+"b14-0-1": [
+"l14",
+"E-07",
+"Detección de datos atípicos (cuartiles y puntaje z)"
+],
+"b14-0-2": [
+"l14",
+"E-07",
+"Detección de datos atípicos (cuartiles y puntaje z)"
+],
+"b14-1-0": [
+"l14",
+"R-02",
+"Significancia de un coeficiente de correlación"
+],
+"b14-1-1": [
+"l14",
+"R-01",
+"Regresión lineal simple con 8 pares de datos"
+],
+"b14-1-2": [
+"l14",
+"R-01",
+"Regresión lineal simple con 8 pares de datos"
+],
+"b14-1-3": [
+"l14",
+"R-05",
+"Errores de un pronóstico: MAD, RMSE, MAPE y señal de rastreo"
+],
+"b14-2-1": [
+"l14",
+"K-03",
+"Rendimiento a la primera (FPY) y rendimiento total (RTY) de cinco etapas"
+],
+"b14-2-3": [
+"l14",
+"C-02",
+"Carta de valores individuales y rangos móviles (I-MR) con 10 lecturas"
+],
+"b15-0-1": [
+"l15",
+"CR-01",
+"Ruta crítica de un proyecto (CPM): duración, holguras y diagrama de Gantt"
+],
+"b15-0-2": [
+"l15",
+"CR-02",
+"PERT con tres tiempos: probabilidad de terminar un proyecto en el plazo comprometido"
+],
+"b15-1-0": [
+"l15",
+"EV-01",
+"Valor ganado: desempeño de costo y plazo, pronósticos EAC y TCPI"
+],
+"b15-1-1": [
+"l15",
+"EV-01",
+"Valor ganado: desempeño de costo y plazo, pronósticos EAC y TCPI"
+],
+"b15-1-2": [
+"l15",
+"EV-01",
+"Valor ganado: desempeño de costo y plazo, pronósticos EAC y TCPI"
+],
+"b15-1-3": [
+"l15",
+"EV-01",
+"Valor ganado: desempeño de costo y plazo, pronósticos EAC y TCPI"
+],
+"b15-2-0": [
+"l15",
+"PU-02",
+"Integración de precio unitario: costo directo, indirectos, utilidad e IVA"
+],
+"b15-2-1": [
+"l15",
+"RI-01",
+"Matriz de riesgos: probabilidad e impacto, valor monetario esperado y reserva"
+],
+"b15-2-2": [
+"l15",
+"EV-03",
+"Reajuste de precios por fórmula polinómica (fluctuación de costos)"
+],
+"b15-2-3": [
+"l15",
+"SP-03",
+"Equipo del proyecto y plan de comunicación: canales, horas y costo de reuniones"
+],
+"b16-0-0": [
+"l16",
+"PR-01",
+"Productividad parcial, multifactor y total de un período"
+],
+"b16-0-1": [
+"l16",
+"ET-02",
+"Valoración del desempeño por el sistema Westinghouse"
+],
+"b16-0-2": [
+"l16",
+"ET-05",
+"Tiempo estándar de una operación con varios elementos"
+],
+"b16-0-4": [
+"l16",
+"ET-06",
+"Eficiencia del operario y horas estándar ganadas"
+],
+"b16-1-0": [
+"l16",
+"MU-02",
+"Muestreo del trabajo: resultados, intervalo y gráfica de control"
+],
+"b16-1-1": [
+"l16",
+"MU-03",
+"Tiempo estándar a partir del muestreo del trabajo"
+],
+"b16-1-2": [
+"l16",
+"TP-01",
+"Tiempo normal de una operación manual con MTM-2"
+],
+"b16-2-0": [
+"l16",
+"CA-01",
+"Curva de aprendizaje: tiempo de la unidad n, acumulado y llegada al estándar"
+],
+"b16-2-1": [
+"l16",
+"AM-02",
+"Diagrama hombre-máquina: cuántas máquinas asignar a un operario"
+],
+"b16-2-3": [
+"l16",
+"BL-01",
+"Balanceo de una línea de ensamble (hasta 10 tareas y 8 estaciones)"
+],
+"b17-0-1": [
+"l17",
+"CP-02",
+"Planeación aproximada de la capacidad (RCCP) a partir del programa maestro"
+],
+"b17-0-2": [
+"l17",
+"AG-02",
+"Plan agregado de costo mínimo por el método de transporte (Bowman)"
+],
+"b17-1-1": [
+"l17",
+"PM-01",
+"Programa maestro de producción con disponible para prometer (ATP)"
+],
+"b17-2-0": [
+"l17",
+"SC-03",
+"Regla de Johnson para dos y tres máquinas en serie"
+],
+"b17-2-1": [
+"l17",
+"SC-01",
+"Secuenciación en una máquina con reglas de prioridad"
+],
+"b18-0-0": [
+"l18",
+"C-03",
+"Estado de costo de producción y de lo vendido y estado de resultados"
+],
+"b18-0-1": [
+"l18",
+"C-03",
+"Estado de costo de producción y de lo vendido y estado de resultados"
+],
+"b18-0-2": [
+"l18",
+"F-01",
+"Tasa predeterminada de CIF y costos subaplicados o sobreaplicados"
+],
+"b18-0-3": [
+"l18",
+"L-01",
+"Costo real de un trabajador y factor prestacional en Guatemala"
+],
+"b18-1-0": [
+"l18",
+"P-01",
+"Costeo por procesos: producción equivalente por promedio ponderado"
+],
+"b18-1-1": [
+"l18",
+"A-02",
+"Costeo ABC por tiempo (TDABC) y capacidad no usada"
+],
+"b18-1-2": [
+"l18",
+"E-02",
+"Variaciones de materiales y de mano de obra"
+],
+"b18-1-3": [
+"l18",
+"E-02",
+"Variaciones de materiales y de mano de obra"
+],
+"b18-2-0": [
+"l18",
+"V-01",
+"Punto de equilibrio, margen de seguridad y utilidad deseada después del ISR"
+],
+"b18-2-1": [
+"l18",
+"V-01",
+"Punto de equilibrio, margen de seguridad y utilidad deseada después del ISR"
+],
+"b18-2-2": [
+"l18",
+"V-01",
+"Punto de equilibrio, margen de seguridad y utilidad deseada después del ISR"
+],
+"b18-2-3": [
+"l18",
+"R-01",
+"Precio de venta por costo más margen, con IVA"
+],
+"b18-3-0": [
+"l18",
+"T-01",
+"Declaración mensual del IVA: débito, crédito, retenciones y remanente"
+],
+"b18-3-1": [
+"l18",
+"T-02",
+"ISR anual del régimen sobre las utilidades con ISO acreditable"
+],
+"b19-0-0": [
+"l19",
+"AD-01",
+"Valor en aduana por el método del valor de transacción (ajustes del artículo 8)"
+],
+"b19-0-3": [
+"l19",
+"CP-01",
+"Costo de importación puesto en planta en Guatemala (DAI, IVA y gastos)"
+],
+"b19-0-4": [
+"l19",
+"CP-01",
+"Costo de importación puesto en planta en Guatemala (DAI, IVA y gastos)"
+],
+"b19-1-0": [
+"l19",
+"AT-01",
+"Peso volumétrico y peso cobrable (aéreo, mensajería y LCL)"
+],
+"b19-1-2": [
+"l19",
+"MT-03",
+"Cubicaje de contenedores y furgones"
+],
+"b19-2-0": [
+"l19",
+"IC-02",
+"Escalera de precios de exportación: EXW, FCA, FOB, CFR y CIF"
+],
+"b19-2-1": [
+"l19",
+"IC-02",
+"Escalera de precios de exportación: EXW, FCA, FOB, CFR y CIF"
+],
+"b19-2-2": [
+"l19",
+"PG-01",
+"Costo de una carta de crédito documentaria (emisión, confirmación, negociación y discrepancias)"
+],
+"b19-2-3": [
+"l19",
+"PG-05",
+"Riesgo cambiario: tipo de cambio a plazo y resultado de cubrir con un contrato forward"
+],
+"b01-1-0": [
+"l01",
+"I.3.6",
+"Razones financieras y DuPont"
+],
+"b01-1-2": [
+"l01",
+"I.3.6",
+"Razones financieras y DuPont"
+],
+"b01-1-3": [
+"l01",
+"I.3.6",
+"Razones financieras y DuPont"
+],
+"b03-2-3": [
+"l03",
+"EL-28",
+"Sistema solar fotovoltaico conectado a la red (UAEE)"
+],
+"b03-2-5": [
+"l03",
+"EL-23",
+"Arranque de motor: corriente, kVA y caída de tensión momentánea"
+],
+"b13-2-0": [
+"l13",
+"CO-01",
+"Línea de espera con un servidor (M/M/1)"
+],
+"b13-0-0": [
+"l13",
+"PL-02",
+"Método simplex con análisis de sensibilidad (hasta 6 variables y 6 restricciones)"
+],
+"b13-0-1": [
+"l13",
+"PL-02",
+"Método simplex con análisis de sensibilidad (hasta 6 variables y 6 restricciones)"
+],
+"b14-0-0": [
+"l14",
+"E-01",
+"Estadística descriptiva de 10 lecturas de proceso"
+],
+"b16-0-3": [
+"l16",
+"ET-01",
+"Número de ciclos que hay que cronometrar"
+]
+}
