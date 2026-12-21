@@ -401,7 +401,7 @@ def generar(out):
         d = f"{out}/{CARPETAS[p['a']]}"
         os.makedirs(d, exist_ok=True)
         h0 = Hoja(p); h0.construir(an)
-        h = Hoja(p); h.pre = dict(h0.cell); h.pre.update({('R',) + k: v for k, v in h0.rng.items()}); h.construir(an)
+        h = Hoja(p); h.maxcol = h0.maxcol; h.pre = dict(h0.cell); h.pre.update({('R',) + k: v for k, v in h0.rng.items()}); h.construir(an)
         assert h.cell == h0.cell and h.rng == h0.rng, p['id']
         f = f'{d}/{p["arch"]}.xlsx'; h.wb.save(f); rutas.append((p, f, h))
     return rutas

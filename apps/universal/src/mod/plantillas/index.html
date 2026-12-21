@@ -28,6 +28,7 @@ body{padding-top:0}
 .tarj{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:14px;cursor:pointer;color:var(--ink)}
 .tarj:hover{border-color:#4a3b1c}
 .cod{font:700 12.5px/1 var(--fh);color:#111;background:var(--gold);border-radius:8px;padding:7px 8px;flex:none;min-width:48px;text-align:center}
+.tarj .cod{color:#111;display:inline-block;margin:0;line-height:1;font-size:12.5px}
 .tarj b{display:block;font:600 15.5px/1.3 var(--fh)}.tarj span{display:block;font-size:13px;color:var(--mut);line-height:1.4;margin-top:4px}
 /* editor */
 .barra{position:sticky;top:0;z-index:6;background:rgba(11,11,11,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 -14px 12px;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
@@ -78,6 +79,7 @@ textarea{min-height:88px;resize:vertical}
 .conf{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px}.conf.on{display:flex}
 .vacia{text-align:center;color:var(--mut);padding:30px 10px}
 .ruta{font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--mut);word-break:break-all}
+@media(max-width:420px){.meses{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
 <body>
@@ -150,7 +152,7 @@ function fmt(v, f){
     case 'ent': return nf(Math.round(v), 0);
     case 'fecha': { const s = M.serialAFecha(v); return s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4); }
     case 'txt': return String(v);
-    default: return nf(v, Math.abs(v) >= 100 ? 1 : 2);
+    default: { const r = Math.round(v * 1e6) / 1e6; return nf(v, Number.isInteger(r) ? 0 : Math.abs(v) >= 100 ? 1 : 2); }
   }
 }
 function crudoAValor(f, v){
@@ -185,7 +187,7 @@ addEventListener('hashchange', ruta);
 /* ---------- inicio ---------- */
 let filtro = '';
 function contar(){ const n = docs().length; $('#ndocs').textContent = n; }
-$('#cifras').innerHTML = `<div><b>${S.plantillas.length}</b><span>plantillas</span></div><div><b>${S.areas.length}</b><span>áreas de trabajo</span></div><div><b>${S.plantillas.reduce((s, p) => s + p.res.length, 0)}</b><span>cálculos automáticos</span></div><div><b>Excel y Word</b><span>de cada una para imprimir</span></div>`;
+$('#cifras').innerHTML = `<div><b>${S.plantillas.length}</b><span>plantillas</span></div><div><b>${S.areas.length}</b><span>áreas de trabajo</span></div><div><b>${S.plantillas.reduce((s, p) => s + p.res.length, 0)}</b><span>cálculos automáticos</span></div><div><b>${S.plantillas.length * 2}</b><span>archivos Excel y Word para imprimir</span></div>`;
 $('#chips').innerHTML = `<button class="chip on" data-a="">Todas</button>` + S.areas.map(a => `<button class="chip" data-a="${a[0]}">${H(a[1])}</button>`).join('');
 $('#chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; filtro = b.dataset.a; $$('#chips .chip').forEach(c => c.classList.toggle('on', c === b)); pintarLista(); };
 $('#q').oninput = pintarLista;
@@ -241,7 +243,8 @@ function guardar(){
 const EST = ['C', 'NC', 'N/A'];
 function campoHTML(f, val, pre){
   const id = pre + f.id, v = val == null ? '' : val, u = f.u ? `<span>${H(f.u)}</span>` : '';
-  const ayuda = `<small>${f.u ? 'Unidad: ' + H(f.u) + ' · ' : ''}Guía: ${H(f.g)}${f.u && (f.tipo === 'num' || f.tipo === 'ent') ? ' ' + H(f.u) : ''}</small>`;
+  const conPh = !['fecha', 'hora', 'lista'].includes(f.tipo);
+  const ayuda = conPh ? (f.u ? `<small>Unidad: ${H(f.u)}</small>` : '') : `<small>Guía: ${H(f.g)}</small>`;
   let inp;
   const cls = v === '' ? ' class="vacio"' : '';
   if (f.tipo === 'lista') inp = `<select id="${id}" data-f="${f.id}"${cls}><option value="">Elija…</option>${f.op.map(o => `<option${o === v ? ' selected' : ''}>${H(o)}</option>`).join('')}</select>`;
@@ -289,7 +292,7 @@ function pintarEditor(){
   let n = 1;
   P.sec.forEach(s => {
     if (s.k === 'campos') {
-      h += `<div class="card sec"><h2><span class="n">${n++}</span>${H(s.t)}</h2><div class="campos">${s.campos.map(f => campoHTML(f, doc.campos[f.id], 'c-')).join('')}</div></div>`;
+      h += `<div class="card sec"><h2><span class="n">${n++}</span>${H(s.t)}</h2>${s.interno ? '<p class="nota">Este bloque no sale en el informe que se envía.</p>' : ''}<div class="campos">${s.campos.map(f => campoHTML(f, doc.campos[f.id], 'c-')).join('')}</div></div>`;
     } else if (s.k === 'tabla') {
       h += `<div class="card sec" data-sec="${s.id}"><h2><span class="n">${n++}</span>${H(s.t)}</h2>`;
       if (s.check || s.puntaje) {
@@ -397,7 +400,7 @@ function recalcular(){
 }
 function pintarGraf(vals){
   const g = $('#graf'); if (!g) return;
-  const n = vals.length, W = 640, Hh = 260, pl = 10, pr = 10, pt = 26, pb = 62;
+  const n = vals.length, W = Math.max(380, n * 64), Hh = 270, pl = 6, pr = 6, pt = 28, pb = 62;
   const max = Math.max.apply(null, vals.map(v => Math.abs(v)).concat([0]));
   if (!max) { g.innerHTML = '<p class="nota">La gráfica aparece cuando haya datos.</p>'; return; }
   const bw = (W - pl - pr) / n, esc = (Hh - pt - pb) / max;
@@ -405,10 +408,10 @@ function pintarGraf(vals){
   vals.forEach((v, i) => {
     const h = Math.max(0, v) * esc, x = pl + i * bw + bw * .18, w = bw * .64, y = Hh - pb - h;
     s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#gd)"><title>${H(P.graf.cats[i])}: ${H(fmt(v, P.graf.fmt))}</title></rect>`;
-    s += `<text x="${x + w / 2}" y="${y - 7}" text-anchor="middle" fill="#f0d48a" font-size="${n > 8 ? 11 : 14}" font-weight="600">${H(fmt(v, P.graf.fmt))}</text>`;
+    s += `<text x="${x + w / 2}" y="${y - 7}" text-anchor="middle" fill="#f0d48a" font-size="${n > 8 ? 12 : 16}" font-weight="600">${H(fmt(v, P.graf.fmt))}</text>`;
     const lab = P.graf.cats[i], parts = lab.length > 14 && n > 3 ? lab.split(/\s+/) : [lab];
     const lines = []; parts.forEach(w2 => { if (lines.length && (lines[lines.length - 1] + ' ' + w2).length <= 14) lines[lines.length - 1] += ' ' + w2; else lines.push(w2); });
-    lines.slice(0, 3).forEach((ln, k) => s += `<text x="${x + w / 2}" y="${Hh - pb + 18 + k * 14}" text-anchor="middle" fill="#a99f8a" font-size="${n > 8 ? 11 : 12.5}">${H(ln)}</text>`);
+    lines.slice(0, 3).forEach((ln, k) => s += `<text x="${x + w / 2}" y="${Hh - pb + 18 + k * 14}" text-anchor="middle" fill="#a99f8a" font-size="${n > 8 ? 12 : 14}">${H(ln)}</text>`);
   });
   s += `<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d48a"/><stop offset="1" stop-color="#b8892b"/></linearGradient></defs></svg>`;
   g.innerHTML = s;
@@ -420,7 +423,7 @@ function informe(){
   const r = ultimo || M.resolver(P, datosMotor());
   const datos = [], tablas = [];
   P.sec.forEach(s => {
-    if (s.k === 'campos') s.campos.forEach(f => { const t = crudoATexto(f, doc.campos[f.id]); if (t !== '') datos.push([f.l, '', t, f.tipo === 'num' || f.tipo === 'ent' ? f.u : '']); });
+    if (s.k === 'campos' && !s.interno) s.campos.forEach(f => { const t = crudoATexto(f, doc.campos[f.id]); if (t !== '') datos.push([f.l, '', t, f.tipo === 'num' || f.tipo === 'ent' ? f.u : '']); });
     if (s.k === 'tabla') {
       const rows = doc.tablas[s.id] || [];
       if (s.check || s.puntaje) {
@@ -451,7 +454,7 @@ function informe(){
   const fir = P.sec.find(s => s.k === 'firmas');
   if (fir) tablas.push({titulo:'Firmas', columnas:['Función', 'Nombre', 'Firma'], filas:fir.roles.map(rl => [rl, (doc.firmas || {})[rl] || '', '____________________'])});
   const resultados = [], verificacion = [];
-  P.res.forEach(x => { const t = fmt(r.res[x.id], x.fmt); if (t === '') return; resultados.push([x.l, '', t, x.fmt === 'pct' || x.fmt === 'q' ? '' : (x.u || ''), x.fx]);
+  P.res.forEach(x => { const t = fmt(r.res[x.id], x.fmt); if (t === '' || x.interno) return; resultados.push([x.l, '', t, x.fmt === 'pct' || x.fmt === 'q' ? '' : (x.u || ''), x.fx]);
     const s = r.sem[x.id]; if (s) verificacion.push([x.l + ' = ' + t, SEMN[s], s + ' · ' + x.crit]); });
   const num = doc.campos.num ? doc.campos.num + ' · ' : '';
   const fecha = doc.campos.fecha ? crudoATexto({tipo:'fecha'}, doc.campos.fecha) : '';

@@ -21,7 +21,8 @@ def C(id, l, tipo='texto', u='', g='', op=None, f=None, fmt=None, w=None, **k):
     if f: d['f'] = f; d['tipo'] = 'calc'; d['fmt'] = fmt or 'num'
     if w: d['w'] = w
     d.update(k); return d
-def R(id, l, expr, fmt='num', u='', fx='', sem=None, crit='', vac=None):
+def R(id, l, expr, fmt='num', u='', fx='', sem=None, crit='', vac=None, si=None):
+    if si: expr = f'IF({{?{si}}}="","",{expr})'
     if vac: expr = f'IF(COUNTIF({vac},"?*")+COUNT({vac})=0,"",{expr})'
     d = dict(id=id, l=l, e=expr, fmt=fmt, u=u, fx=fx)
     if sem: d['sem'] = sem; d['crit'] = crit
@@ -97,7 +98,7 @@ P.append(dict(id='R-01', a='rep', n='Reporte diario de producción por turno', a
  ],
  res=[
   R('tpp', 'Tiempo planificado de producción', '{tt}-{pp}', 'num', 'min', 'TPP = Duración del turno − Paros planificados'),
-  R('pnp', 'Paros no planificados (suma del registro)', 'SUM({paros.dur})', 'num', 'min', 'PNP = Σ duración de los paros registrados'),
+  R('pnp', 'Paros no planificados (suma del registro)', 'SUM({paros.dur})', 'num', 'min', 'PNP = Σ duración de los paros registrados', si='tt'),
   R('top', 'Tiempo operativo', '{tpp}-{pnp}', 'num', 'min', 'TO = TPP − PNP'),
   R('disp', 'Disponibilidad', '{top}/{tpp}', 'pct', '%', 'D = TO ÷ TPP', sem=('x>=0.9', 'x>=0.8'), crit='≥ 90 % cumple · ≥ 80 % revisar'),
   R('rend', 'Rendimiento', '({ciclo}*{ptot}/60)/{top}', 'pct', '%', 'R = (Ciclo ideal × Unidades totales ÷ 60) ÷ TO', sem=('x>=0.95', 'x>=0.85'), crit='≥ 95 % cumple · ≥ 85 % revisar'),
@@ -287,7 +288,7 @@ for i, t, _ in SEG: res += chk_res(i, t)
 glob_c = '+'.join(f'COUNTIF({{{i}.est}},"C")' for i, _, _ in SEG)
 glob_n = '+'.join(f'COUNTIF({{{i}.est}},"NC")' for i, _, _ in SEG)
 res += [R('gl', 'Cumplimiento global de la planta', f'IF(({glob_c})+({glob_n})=0,"",({glob_c})/(({glob_c})+({glob_n})))', 'pct', '%', '% global = Σ C ÷ (Σ C + Σ NC)', sem=SEMQ, crit='≥ 90 % cumple · ≥ 75 % revisar'),
-        R('nnc', 'Total de no cumplimientos', glob_n, 'ent', 'ítems', 'NC = Σ ítems marcados NC')]
+        R('nnc', 'Total de no cumplimientos', f'IF(({glob_c})+({glob_n})=0,"",{glob_n})', 'ent', 'ítems', 'NC = Σ ítems marcados NC')]
 P.append(dict(id='C-01', a='chk', n='Inspección de seguridad e higiene de planta', arch='C-01_inspeccion_seguridad_planta',
  para='Lista de verificación para recorrer la planta y revisar orden, incendios, electricidad, maquinaria, EPP, químicos y primeros auxilios. Calcula el cumplimiento de cada bloque y el global con semáforo.',
  base='Acuerdo Gubernativo 229-2014 y reformas 33-2016 (Reglamento de Salud y Seguridad Ocupacional, Guatemala); NFPA 10 para extintores. Libro 10 Seguridad e higiene industrial.',
@@ -475,8 +476,8 @@ P.append(dict(id='M-01', a='man', n='Orden de trabajo de mantenimiento', arch='M
   firmas('Solicitó', 'Ejecutó', 'Recibió conforme')],
  res=[
   R('dur', 'Duración real del trabajo', '(({ff}+{hf})-({fi}+{hi}))*24', 'num', 'h', 'Duración = (Fecha y hora fin − Fecha y hora inicio) × 24'),
-  R('crep', 'Costo de repuestos', 'SUM({rep.sub})', 'q', 'Q', 'CR = Σ Cantidad × Costo unitario'),
-  R('cmo', 'Costo de mano de obra', 'SUM({mo.sub})', 'q', 'Q', 'CMO = Σ Horas × Tarifa'),
+  R('crep', 'Costo de repuestos', 'SUM({rep.sub})', 'q', 'Q', 'CR = Σ Cantidad × Costo unitario', si='equipo'),
+  R('cmo', 'Costo de mano de obra', 'SUM({mo.sub})', 'q', 'Q', 'CMO = Σ Horas × Tarifa', si='equipo'),
   R('ctot', 'Costo total de la orden', '{crep}+{cmo}+{?ext}', 'q', 'Q', 'CT = CR + CMO + Externos'),
   R('cumpl', 'Horas reales contra estimadas', '{dur}/{hest}', 'pct', '%', 'Índice = Duración real ÷ Horas estimadas', sem=('x<=1', 'x<=1.2'), crit='≤ 100 % cumple · ≤ 120 % revisar'),
   R('pact', 'Actividades realizadas', 'IF(COUNTIF({act.ok},"?*")=0,"",COUNTIF({act.ok},"Sí")/COUNTIF({act.ok},"?*"))', 'pct', '%', '% = Actividades con Sí ÷ Actividades marcadas', sem=('x>=1', 'x>=0.8'), crit='100 % cumple · ≥ 80 % revisar')],
@@ -502,8 +503,8 @@ P.append(dict(id='M-02', a='man', anchos=dict({'B': 30, 'C': 12, 'D': 10, 'E': 1
    C('hm', 'Horas por mes que toca', f='{.d}*IF({.f}="Semanal",4.33,IF({.f}="Quincenal",2.17,1))', fmt='num', w=9),
    C('ha', 'Horas al año', f='{.d}*IF({.f}="Semanal",52,IF({.f}="Quincenal",26,12/' + KF + '))', fmt='num', w=9)] + mcols, filas=25),
   firmas('Elaboró', 'Aprobó')],
- res=[R(f'h{m}', f'Horas programadas en {MESES[m - 1]}', f'SUMIF({{pl.m{m}}},"●",{{pl.hm}})', 'num', 'h', f'H{m} = Σ horas por mes de las actividades marcadas en {MESES[m - 1]}') for m in range(1, 13)] + [
-  R('hanual', 'Horas programadas en el año', 'SUM({pl.ha})', 'num', 'h', 'H año = Σ horas al año'),
+ res=[R(f'h{m}', f'Horas programadas en {MESES[m - 1]}', f'SUMIF({{pl.m{m}}},"●",{{pl.hm}})', 'num', 'h', f'H{m} = Σ horas por mes de las actividades marcadas en {MESES[m - 1]}', vac='{pl.f}') for m in range(1, 13)] + [
+  R('hanual', 'Horas programadas en el año', 'SUM({pl.ha})', 'num', 'h', 'H año = Σ horas al año', vac='{pl.f}'),
   R('hmax', 'Mes con más carga', 'MAX(' + ','.join(f'{{h{m}}}' for m in range(1, 13)) + ')', 'num', 'h', 'H máx = máx (H1 … H12)'),
   R('ocup', 'Ocupación del taller en el mes más cargado', '{hmax}/{hdisp}', 'pct', '%', 'Ocupación = H máx ÷ Horas disponibles por mes', sem=('x<=0.8', 'x<=1'), crit='≤ 80 % cumple · ≤ 100 % revisar · > 100 % no cumple')],
  graf=dict(t='Horas de mantenimiento preventivo por mes', cats=MESES, vals=[f'{{h{m}}}' for m in range(1, 13)], fmt='num')))
@@ -534,7 +535,7 @@ P.append(dict(id='M-03', a='man', n='Requisición de repuestos y materiales', ar
   firmas('Solicitó', 'Autorizó', 'Bodega')],
  res=[
   R('nit', 'Artículos solicitados', 'COUNTIF({it.d},"?*")', 'ent', 'artículos', 'N = filas con descripción', vac='{it.d}'),
-  R('tot', 'Costo total de la compra', 'SUM({it.sub})', 'q', 'Q', 'CT = Σ A comprar × Costo unitario'),
+  R('tot', 'Costo total de la compra', 'SUM({it.sub})', 'q', 'Q', 'CT = Σ A comprar × Costo unitario', vac='{it.d}'),
   R('vsp', 'Uso del presupuesto disponible', '{tot}/{pres}', 'pct', '%', 'Uso = CT ÷ Presupuesto', sem=('x<=1', 'x<=1.1'), crit='≤ 100 % cumple · ≤ 110 % revisar'),
   R('hol', 'Holgura para la entrega', '({freq}-{fecha})-{lt}', 'num', 'días', 'Holgura = (Fecha requerida − Fecha de solicitud) − Tiempo de entrega', sem=('x>=2', 'x>=0'), crit='≥ 2 días cumple · ≥ 0 revisar · < 0 no llega a tiempo')],
  graf=dict(t='Costo de la compra contra el presupuesto (Q)', cats=['Costo de la compra', 'Presupuesto'], vals=['{tot}', '{pres}'], fmt='q')))
@@ -700,18 +701,18 @@ P.append(dict(id='Q-01', a='com', n='Cotización de productos o servicios', arch
    F('ent', 'Tiempo de entrega o ejecución', 'texto', '', '10 días hábiles'),
    F('gar', 'Garantía ofrecida', 'texto', '', '6 meses en mano de obra'),
    F('notas', 'Notas y exclusiones', 'largo', '', 'No incluye obra civil')),
-  campos('Control interno (no se envía al cliente)',
+  dict(interno=True, **campos('Control interno (no se envía al cliente)',
    F('costo', 'Costo total estimado de lo cotizado (sin IVA)', 'num', 'Q', '2 100', min=0),
-   F('mmin', 'Margen mínimo aceptable', 'num', '%', '25', min=0, max=100)),
+   F('mmin', 'Margen mínimo aceptable', 'num', '%', '25', min=0, max=100))),
   firmas('Elaboró', 'Aceptación del cliente')],
  res=[
-  R('st', 'Suma de renglones', 'SUM({it.sub})', 'q', 'Q', 'Suma = Σ Cantidad × Precio unitario'),
+  R('st', 'Suma de renglones', 'SUM({it.sub})', 'q', 'Q', 'Suma = Σ Cantidad × Precio unitario', vac='{it.d}'),
   R('dsc', 'Descuento', '{st}*{?desc}/100', 'q', 'Q', 'Desc = Suma × % descuento'),
   R('base', 'Subtotal sin IVA', 'IF({reg}="Pequeño contribuyente",{st}-{dsc},IF({inc}="Ya incluyen IVA",({st}-{dsc})/1.12,{st}-{dsc}))', 'q', 'Q', 'Base = (Suma − Desc), o (Suma − Desc) ÷ 1.12 si ya incluye IVA'),
   R('iva', 'IVA 12 %', 'IF({reg}="Pequeño contribuyente",0,{base}*0.12)', 'q', 'Q', 'IVA = Base × 0.12 (0 si es pequeño contribuyente)'),
   R('tot', 'Total de la cotización', '{base}+{iva}', 'q', 'Q', 'Total = Base + IVA'),
   R('venc', 'Oferta válida hasta', '{fecha}+{val}', 'fecha', '', 'Vence = Fecha de emisión + Días de validez'),
-  R('mg', 'Margen sobre el precio sin IVA (interno)', '({base}-{costo})/{base}', 'pct', '%', 'Margen = (Base − Costo) ÷ Base', sem=('x>={mmin}/100', 'x>=0'), crit='≥ margen mínimo cumple · ≥ 0 revisar · < 0 pérdida')],
+  R('mg', 'Margen sobre el precio sin IVA (interno)', '({base}-{costo})/{base}', 'pct', '%', 'Margen = (Base − Costo) ÷ Base', sem=('x>={mmin}/100', 'x>=0'), crit='≥ margen mínimo cumple · ≥ 0 revisar · < 0 pérdida') | {'interno': True}],
  graf=dict(t='Composición del total (Q)', cats=['Subtotal sin IVA', 'IVA', 'Costo estimado'], vals=['{base}', '{iva}', '{?costo}'], fmt='q')))
 
 P.append(dict(id='Q-02', a='com', n='Orden de compra', arch='Q-02_orden_compra',
@@ -741,7 +742,7 @@ P.append(dict(id='Q-02', a='com', n='Orden de compra', arch='Q-02_orden_compra',
    F('obs', 'Instrucciones al proveedor', 'largo', '', 'Entregar con factura y certificado de calidad')),
   firmas('Elaboró', 'Autorizó', 'Aceptación del proveedor')],
  res=[
-  R('st', 'Suma de renglones', 'SUM({it.sub})', 'q', 'Q', 'Suma = Σ Cantidad × Precio unitario'),
+  R('st', 'Suma de renglones', 'SUM({it.sub})', 'q', 'Q', 'Suma = Σ Cantidad × Precio unitario', vac='{it.d}'),
   R('base', 'Subtotal sin IVA', 'IF({inc}="Ya incluyen IVA",{st}/1.12,{st})', 'q', 'Q', 'Base = Suma, o Suma ÷ 1.12 si ya incluye IVA'),
   R('iva', 'IVA 12 %', '{base}*0.12', 'q', 'Q', 'IVA = Base × 0.12'),
   R('tot', 'Total de la orden', '{base}+{iva}', 'q', 'Q', 'Total = Base + IVA'),
@@ -784,9 +785,9 @@ P.append(dict(id='Q-03', a='com', n='Presupuesto de proyecto u obra', arch='Q-03
    F('techo', 'Precio máximo que acepta el cliente con IVA (si lo conoce)', 'num', 'Q', '150 000', min=0)),
   firmas('Elaboró', 'Revisó')],
  res=[
-  R('cm', 'Costo de materiales', 'SUM({mat.sub})', 'q', 'Q', 'CM = Σ materiales'),
-  R('cmo', 'Costo de mano de obra', 'SUM({mo.sub})', 'q', 'Q', 'CMO = Σ mano de obra'),
-  R('ce', 'Costo de equipo y subcontratos', 'SUM({eq.sub})', 'q', 'Q', 'CE = Σ equipo y subcontratos'),
+  R('cm', 'Costo de materiales', 'SUM({mat.sub})', 'q', 'Q', 'CM = Σ materiales', si='proy'),
+  R('cmo', 'Costo de mano de obra', 'SUM({mo.sub})', 'q', 'Q', 'CMO = Σ mano de obra', si='proy'),
+  R('ce', 'Costo de equipo y subcontratos', 'SUM({eq.sub})', 'q', 'Q', 'CE = Σ equipo y subcontratos', si='proy'),
   R('cd', 'Costo directo', '{cm}+{cmo}+{ce}', 'q', 'Q', 'CD = CM + CMO + CE'),
   R('ci', 'Costos indirectos', '{cd}*{pind}/100', 'q', 'Q', 'CI = CD × % indirectos'),
   R('cimp', 'Imprevistos', '{cd}*{pimp}/100', 'q', 'Q', 'Imp = CD × % imprevistos'),
@@ -857,7 +858,7 @@ P.append(dict(id='K-01', a='mej', n='Plan de acción 5W2H', arch='K-01_plan_acci
   firmas('Responsable del plan', 'Aprobó')],
  res=[
   R('na', 'Acciones del plan', 'COUNTIF({pl.que},"?*")', 'ent', 'acciones', 'N = acciones escritas', vac='{pl.que}'),
-  R('ct', 'Costo total del plan', 'SUM({pl.cuanto})', 'q', 'Q', 'CT = Σ cuánto'),
+  R('ct', 'Costo total del plan', 'SUM({pl.cuanto})', 'q', 'Q', 'CT = Σ cuánto', vac='{pl.que}'),
   R('av', 'Avance del plan', 'IF({na}-COUNTIF({pl.e},"Cancelado")<=0,"",COUNTIF({pl.e},"Cumplido")/({na}-COUNTIF({pl.e},"Cancelado")))', 'pct', '%', 'Avance = Cumplidas ÷ (Acciones − Canceladas)', sem=('x>=0.9', 'x>=0.5'), crit='≥ 90 % cumple · ≥ 50 % revisar'),
   R('nv', 'Acciones vencidas', 'COUNTIF({pl.venc},"VENCIDA")', 'ent', 'acciones', 'Vencidas = fecha límite < fecha de revisión y no cumplidas', sem=('x=0', 'x<=2'), crit='0 cumple · ≤ 2 revisar', vac='{pl.que}')],
  graf=dict(t='Estado de las acciones', cats=EST4, vals=[f'COUNTIF({{pl.e}},"{e}")' for e in EST4], fmt='ent')))

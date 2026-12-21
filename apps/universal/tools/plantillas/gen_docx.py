@@ -88,6 +88,7 @@ class Doc:
     def banda(s, t):
         tb = s.d.add_table(rows=1, cols=1); sin_bordes(tb); anchos(tb, [s.W]); sombra(tb.cell(0, 0), DOR)
         texto(tb.cell(0, 0), t.upper(), bold=True, size=10)
+        tb.cell(0, 0).paragraphs[0].paragraph_format.keep_with_next = True
         s.esp(3)
     def campos(s, sec, n):
         s.banda(f'{n} · {sec["t"]}')
