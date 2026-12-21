@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plantillas de trabajo · Centro de Ingeniería Industrial</title>
+<link rel="stylesheet" href="../comun.css">
+<script src="../comun.js"></script>
+<script src="motor.js"></script>
+<script src="datos.js"></script>
+<style>
+body{padding-top:0}
+.nav{position:sticky;top:0;z-index:6;background:rgba(11,11,11,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 -14px 14px;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14.5px;display:flex;align-items:center;gap:6px}
+.nav a.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+.nav a i{font-style:normal;background:#2a2214;color:var(--goldt);border-radius:999px;padding:0 7px;font-size:12px;font-weight:600}
+.nav a.on i{background:#111;color:var(--gold)}
+.vista{display:none}.vista.on{display:block}
+.intro{border-radius:20px;border:1px solid #3a3122;padding:20px 18px;background:radial-gradient(120% 140% at 100% 0%,#3a2c0e 0%,#16130d 45%,#0e0d0b 100%);margin-bottom:14px}
+.intro h1{font-size:clamp(26px,6vw,38px);margin-bottom:8px}.intro p{margin:0 0 12px;color:#e2d6bb;max-width:64ch}
+.cifras{display:flex;gap:6px 22px;flex-wrap:wrap}.cifras b{display:block;font:700 24px/1 var(--fh);color:var(--goldt)}.cifras span{font-size:12.5px;color:var(--mut)}
+.buscar{display:flex;gap:8px;margin:14px 0 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:12px}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+.area-t{font:600 17px var(--fh);margin:18px 0 10px;color:var(--goldt);display:flex;gap:8px;align-items:baseline}.area-t small{color:var(--mut);font:400 13px var(--ff)}
+.tarj{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:14px;cursor:pointer;color:var(--ink)}
+.tarj:hover{border-color:#4a3b1c}
+.cod{font:700 12.5px/1 var(--fh);color:#111;background:var(--gold);border-radius:8px;padding:7px 8px;flex:none;min-width:48px;text-align:center}
+.tarj b{display:block;font:600 15.5px/1.3 var(--fh)}.tarj span{display:block;font-size:13px;color:var(--mut);line-height:1.4;margin-top:4px}
+/* editor */
+.barra{position:sticky;top:0;z-index:6;background:rgba(11,11,11,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 -14px 12px;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.barra .ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;flex:none;cursor:pointer;color:var(--gold);font-size:20px}
+.barra .tt{flex:1}.barra b{display:block;font:600 15.5px/1.2 var(--fh);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.barra small{font-size:12.5px;color:var(--mut)}
+.estado{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.estado.ok{color:#8fe0a6}
+.sec h2{display:flex;gap:10px;align-items:center;font-size:18px}
+.sec h2 .n{width:28px;height:28px;border-radius:8px;background:#2a2214;color:var(--goldt);display:grid;place-items:center;font:700 13px var(--fh);flex:none}
+.para{font-size:14.5px;color:#d8ccb0}.base{font-size:12.5px;color:var(--mut);font-style:italic;margin-top:6px}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:4px 14px}
+.campo.largo{grid-column:1/-1}
+.campo .ig{display:flex;gap:8px;align-items:center}.campo .ig span{color:var(--mut);font-size:14px;flex:none;max-width:40%}
+input.vacio,select.vacio,textarea.vacio{border-color:#3a3122}
+textarea{min-height:88px;resize:vertical}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0e0d0b;cursor:pointer;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.seg button.on.nc{background:#7a2420;color:#fff;border-color:#a3332d}
+.seg button.on.na{background:#3a3428;color:#e6dcc4;border-color:#4a4232}
+.item{border-top:1px solid var(--line);padding:10px 0}
+.item .q{font-size:14.5px;margin-bottom:8px;display:flex;gap:6px}.item .q .crit{color:#ffaaa3;font-weight:700}
+.item .seg{max-width:340px}
+.item .obs{margin-top:8px}
+.fila{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#100f0d}
+.fila .fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.fila .fh b{font:600 13.5px var(--fh);color:var(--goldt)}
+.fila .fh button{border:0;background:none;color:var(--mut);font-size:13px;cursor:pointer;min-height:36px;padding:0 6px}
+.fila .campos{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.calc{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.calc label{font-size:13px;color:var(--mut)}
+.calc output{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:10px;background:#1a1712;border:1px dashed #3a3122;font-weight:600;color:var(--goldt)}
+.meses{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:4px}
+.meses span{text-align:center;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:4px 0}
+.meses span.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+.est-OK,.est-APROBADO{color:#8fe0a6!important}.est-FALLA,.est-VENCIDO,.est-VENCIDA,.est-REPROBADO{color:#ffaaa3!important}
+.res{align-items:center;flex-wrap:wrap}
+.res .l{flex:1 1 200px}.res .l span{display:block;font-size:14.5px}.res .l .fx{margin-top:3px}
+.res .v{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.res b.vacio{color:#5a5345;font-weight:500;font-size:15px}
+.falta{display:flex;gap:10px;align-items:center;border-radius:12px;padding:10px 12px;background:#1d1708;border:1px solid #4a3b1c;margin-bottom:8px;font-size:14px}
+.falta.ok{background:#11251a;border-color:#1f4a2c}
+.graf svg{width:100%;height:auto;display:block}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.acciones{position:sticky;bottom:0;z-index:5;margin:14px -14px 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,11,.96);border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.acciones .btn{flex:1 1 140px}
+.doc{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:12px;margin-bottom:8px}
+.doc .tx{flex:1;cursor:pointer}.doc .tx b{display:block;font-size:15px}.doc .tx span{font-size:13px;color:var(--mut)}
+.doc button.x{border:1px solid var(--line);background:none;border-radius:10px;min-height:40px;min-width:40px;color:var(--mut);cursor:pointer}
+.conf{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px}.conf.on{display:flex}
+.vacia{text-align:center;color:var(--mut);padding:30px 10px}
+.ruta{font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--mut);word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" id="nav">
+ <a href="#inicio" data-v="inicio" class="on">Plantillas</a>
+ <a href="#docs" data-v="docs">Mis documentos <i id="ndocs">0</i></a>
+ <a href="#empresa" data-v="empresa">Mi empresa</a>
+</nav>
+
+<section class="vista on" id="v-inicio">
+ <div class="intro">
+  <h1>Plantillas de trabajo</h1>
+  <p>Formatos listos para el día a día de planta. Elija uno, llénelo en el celular y la plantilla calcula sola los indicadores y el semáforo. Se guarda en este dispositivo y sale como informe en PDF o Excel con el diseño negro y dorado.</p>
+  <div class="cifras" id="cifras"></div>
+ </div>
+ <div class="buscar"><input id="q" type="search" placeholder="Buscar: orden de trabajo, cotización, 5S, extintores…" aria-label="Buscar plantilla"></div>
+ <div class="chips" id="chips"></div>
+ <div id="lista"></div>
+</section>
+
+<section class="vista" id="v-editor"></section>
+
+<section class="vista" id="v-docs">
+ <h1>Mis documentos</h1>
+ <p class="nota">Todo lo que llena queda guardado en este dispositivo. Toque un documento para seguir llenándolo o sacar su informe.</p>
+ <div class="chips" id="chips-d"></div>
+ <div id="docs"></div>
+</section>
+
+<section class="vista" id="v-empresa">
+ <h1>Mi empresa</h1>
+ <p class="nota">Estos datos se copian solos en cada plantilla nueva. Puede cambiarlos en cualquier documento.</p>
+ <div class="card"><div class="campos" id="emp"></div></div>
+ <div class="card">
+  <h3>Respaldo de documentos</h3>
+  <p class="nota">Para pasar sus documentos a otro teléfono o computadora: copie el respaldo, péguelo en el otro equipo y toque Restaurar.</p>
+  <div class="btns" style="margin-bottom:10px"><button class="btn s" id="b-copiar">Copiar respaldo</button><button class="btn s" id="b-rest">Restaurar desde el texto pegado</button></div>
+  <textarea id="resp" placeholder="Pegue aquí el respaldo copiado en el otro equipo" aria-label="Texto del respaldo"></textarea>
+ </div>
+</section>
+</div>
+
+<script>
+(function(){
+'use strict';
+const S = window.PLANTILLAS, M = window.MOTOR;
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const H = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nz = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const PORID = Object.fromEntries(S.plantillas.map(p => [p.id, p]));
+const AREAS = Object.fromEntries(S.areas.map(a => [a[0], a]));
+const EMP = ['emp', 'nit', 'dir', 'tel'];
+
+/* ---------- almacenamiento ---------- */
+const docs = () => CIU.ls('docs') || [];
+function guardarDocs(d){ try { localStorage.setItem('ciu:' + CIU.id + ':docs', JSON.stringify(d)); return true; } catch (e) { CIU.toast('No hay espacio para guardar: borre documentos viejos'); return false; } }
+const empresa = () => CIU.ls('empresa') || {};
+function nuevoId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+/* ---------- formato ---------- */
+const nf = (v, d) => v.toLocaleString('es-GT', {minimumFractionDigits:d, maximumFractionDigits:d});
+function fmt(v, f){
+  if (v === '' || v === null || v === undefined) return '';
+  if (typeof v === 'boolean') return v ? 'Sí' : 'No';
+  if (typeof v !== 'number') return String(v);
+  switch (f) {
+    case 'pct': return nf(v * 100, 1) + ' %';
+    case 'q': return 'Q ' + nf(v, 2);
+    case 'ent': return nf(Math.round(v), 0);
+    case 'fecha': { const s = M.serialAFecha(v); return s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4); }
+    case 'txt': return String(v);
+    default: return nf(v, Math.abs(v) >= 100 ? 1 : 2);
+  }
+}
+function crudoAValor(f, v){
+  if (v === undefined || v === null || v === '') return null;
+  switch (f.tipo) {
+    case 'num': case 'ent': { const n = parseFloat(String(v).replace(/\s/g, '').replace(',', '.')); return isNaN(n) ? null : n; }
+    case 'fecha': return M.fechaASerial(v);
+    case 'hora': return M.horaAFraccion(v);
+    default: return String(v);
+  }
+}
+function crudoATexto(f, v){
+  if (v === undefined || v === null || v === '') return '';
+  if (f.tipo === 'fecha') return v.slice(8, 10) + '/' + v.slice(5, 7) + '/' + v.slice(0, 4);
+  return String(v);
+}
+
+/* ---------- navegación ---------- */
+let doc = null, P = null;
+function vista(v){ $$('.vista').forEach(e => e.classList.toggle('on', e.id === 'v-' + v)); $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v)); $('#nav').hidden = v === 'editor'; }
+function ruta(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (PORID[h]) { abrirNuevo(h); return; }
+  const m = h.match(/^d-([a-z0-9]+)$/);
+  if (m) { const d = docs().find(x => x.id === m[1]); if (d) { abrirDoc(d); return; } }
+  if (h === 'docs') { pintarDocs(); vista('docs'); return; }
+  if (h === 'empresa') { pintarEmpresa(); vista('empresa'); return; }
+  doc = null; vista('inicio'); contar();
+}
+addEventListener('hashchange', ruta);
+
+/* ---------- inicio ---------- */
+let filtro = '';
+function contar(){ const n = docs().length; $('#ndocs').textContent = n; }
+$('#cifras').innerHTML = `<div><b>${S.plantillas.length}</b><span>plantillas</span></div><div><b>${S.areas.length}</b><span>áreas de trabajo</span></div><div><b>${S.plantillas.reduce((s, p) => s + p.res.length, 0)}</b><span>cálculos automáticos</span></div><div><b>Excel y Word</b><span>de cada una para imprimir</span></div>`;
+$('#chips').innerHTML = `<button class="chip on" data-a="">Todas</button>` + S.areas.map(a => `<button class="chip" data-a="${a[0]}">${H(a[1])}</button>`).join('');
+$('#chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; filtro = b.dataset.a; $$('#chips .chip').forEach(c => c.classList.toggle('on', c === b)); pintarLista(); };
+$('#q').oninput = pintarLista;
+function pintarLista(){
+  const q = nz($('#q').value).split(/\s+/).filter(Boolean);
+  let h = '';
+  S.areas.forEach(a => {
+    if (filtro && a[0] !== filtro) return;
+    const ps = S.plantillas.filter(p => p.a === a[0] && q.every(w => nz(p.id + ' ' + p.n + ' ' + p.para + ' ' + a[1]).includes(w)));
+    if (!ps.length) return;
+    h += `<div class="area-t">${H(a[1])}<small>${H(a[2])}</small></div><div class="grid">` +
+      ps.map(p => `<a class="tarj" href="#${p.id}" style="text-decoration:none"><span class="cod">${p.id}</span><div><b>${H(p.n)}</b><span>${H(p.para.split('. ')[0])}.</span></div></a>`).join('') + '</div>';
+  });
+  $('#lista').innerHTML = h || '<p class="vacia">No hay plantillas con esas palabras.</p>';
+}
+
+/* ---------- documento ---------- */
+function correlativo(P){
+  const f = P.sec.flatMap(s => s.campos || []).find(f => f.id === 'num'); if (!f) return '';
+  const pre = (f.g.match(/^([A-Z]+)-/) || [, P.id])[1];
+  const seq = CIU.ls('seq') || {}, y = new Date().getFullYear(), k = pre + y;
+  const n = (seq[k] || 0) + 1;
+  return {k, n, txt: `${pre}-${y}-${String(n).padStart(f.g.split('-').pop().length, '0')}`};
+}
+function hoy(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function abrirNuevo(pid){
+  P = PORID[pid];
+  const e = empresa(), campos = {};
+  EMP.forEach(k => { if (e[k]) campos[k] = e[k]; });
+  const c = correlativo(P); if (c) campos.num = c.txt;
+  P.sec.forEach(s => (s.campos || []).forEach(f => { if (f.id === 'fecha' && f.tipo === 'fecha') campos.fecha = hoy(); }));
+  doc = {id:nuevoId(), pid, creado:Date.now(), mod:Date.now(), campos, tablas:{}, firmas:{}, nuevo:true, seqk:c ? c.k : null, seqn:c ? c.n : null};
+  P.sec.forEach(s => { if (s.k === 'tabla') doc.tablas[s.id] = s.etq ? s.etq.map(() => ({})) : [{}]; });
+  pintarEditor();
+}
+function abrirDoc(d){ doc = JSON.parse(JSON.stringify(d)); P = PORID[doc.pid]; if (!P) { location.hash = 'docs'; return; } pintarEditor(); }
+let tGuardar = null;
+function cambio(){ doc.mod = Date.now(); recalcular(); const e = $('#estado'); if (e) { e.textContent = 'Guardando…'; e.classList.remove('ok'); } clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 500); }
+function tieneDatos(){ return Object.keys(doc.campos).some(k => !EMP.includes(k) && k !== 'num' && k !== 'fecha' && doc.campos[k] !== '') || Object.values(doc.tablas).some(t => t.some(r => Object.values(r).some(v => v !== '' && v != null))); }
+function guardar(){
+  if (!doc) return;
+  if (doc.nuevo && !tieneDatos()) return;
+  const d = docs(); const i = d.findIndex(x => x.id === doc.id);
+  const copia = Object.assign({}, doc); delete copia.nuevo;
+  if (i >= 0) d[i] = copia; else {
+    d.unshift(copia);
+    if (doc.seqk) { const seq = CIU.ls('seq') || {}; seq[doc.seqk] = Math.max(seq[doc.seqk] || 0, doc.seqn); CIU.ls('seq', seq); }
+  }
+  if (guardarDocs(d)) { doc.nuevo = false; const e = $('#estado'); if (e) { e.textContent = 'Guardado ✓'; e.classList.add('ok'); } contar(); }
+}
+
+/* ---------- editor ---------- */
+const EST = ['C', 'NC', 'N/A'];
+function campoHTML(f, val, pre){
+  const id = pre + f.id, v = val == null ? '' : val, u = f.u ? `<span>${H(f.u)}</span>` : '';
+  const ayuda = `<small>${f.u ? 'Unidad: ' + H(f.u) + ' · ' : ''}Guía: ${H(f.g)}${f.u && (f.tipo === 'num' || f.tipo === 'ent') ? ' ' + H(f.u) : ''}</small>`;
+  let inp;
+  const cls = v === '' ? ' class="vacio"' : '';
+  if (f.tipo === 'lista') inp = `<select id="${id}" data-f="${f.id}"${cls}><option value="">Elija…</option>${f.op.map(o => `<option${o === v ? ' selected' : ''}>${H(o)}</option>`).join('')}</select>`;
+  else if (f.tipo === 'largo') inp = `<textarea id="${id}" data-f="${f.id}" maxlength="2000" placeholder="${H(f.g)}"${cls}>${H(v)}</textarea>`;
+  else {
+    const t = {num:'text', ent:'text', fecha:'date', hora:'time'}[f.tipo] || 'text';
+    const im = (f.tipo === 'num' || f.tipo === 'ent') ? ` inputmode="decimal" autocomplete="off"` : '';
+    inp = `<div class="ig"><input id="${id}" data-f="${f.id}" type="${t}"${im} maxlength="255" value="${H(v)}" placeholder="${H(f.tipo === 'fecha' || f.tipo === 'hora' ? '' : f.g)}"${cls}>${f.tipo === 'num' || f.tipo === 'ent' ? u : ''}</div>`;
+  }
+  return `<div class="campo${f.tipo === 'largo' ? ' largo' : ''}"><label for="${id}">${H(f.l)}</label>${inp}${ayuda}</div>`;
+}
+function filaHTML(s, i, row){
+  const meses = s.cols.filter(c => /^m\d+$/.test(c.id));
+  let h = `<div class="fila" data-t="${s.id}" data-i="${i}"><div class="fh"><b>Fila ${i + 1}</b>${doc.tablas[s.id].length > 1 ? `<button data-borrar-fila>Quitar fila</button>` : ''}</div><div class="campos">`;
+  s.cols.forEach(c => {
+    if (meses.includes(c)) return;
+    if (c.tipo === 'calc') h += `<div class="calc"><label>${H(c.l)}${c.u ? ' (' + H(c.u) + ')' : ''}</label><output data-c="${c.id}"></output></div>`;
+    else h += campoHTML(c, row[c.id], `t-${s.id}-${i}-`);
+  });
+  h += '</div>';
+  if (meses.length) h += `<div class="nota">Meses en que toca</div><div class="meses">${meses.map(c => `<span data-c="${c.id}">${H(c.l)}</span>`).join('')}</div>`;
+  return h + '</div>';
+}
+function checkHTML(s){
+  const sp = s.puntaje, ops = sp ? ['0', '1', '2', '3', '4'] : EST, col = sp ? 'pts' : 'est';
+  return s.etq.map((q, i) => {
+    const r = doc.tablas[s.id][i] || {}, v = r[col] == null ? '' : String(r[col]), crit = (s.crit || []).includes(i);
+    return `<div class="item" data-t="${s.id}" data-i="${i}"><div class="q">${crit ? '<span class="crit" title="Punto crítico">★</span>' : ''}<span>${H(q)}</span></div>
+     <div class="seg" role="group" aria-label="${H(q)}">${ops.map(o => `<button type="button" data-v="${o}" data-col="${col}" class="${v === o ? 'on' : ''}${o === 'NC' ? ' nc' : o === 'N/A' ? ' na' : ''}" aria-pressed="${v === o}">${o}</button>`).join('')}</div>
+     <input class="obs" data-obs="1" maxlength="255" placeholder="Observación (opcional)" aria-label="Observación de: ${H(q)}" value="${H(r.obs || '')}"></div>`;
+  }).join('');
+}
+function tablaFijaHTML(s){
+  return s.etq.map((q, i) => {
+    const row = doc.tablas[s.id][i] || {};
+    return `<div class="fila" data-t="${s.id}" data-i="${i}"><div class="fh"><b>${H(q)}</b></div><div class="campos">` +
+      s.cols.map(c => c.tipo === 'calc' ? `<div class="calc"><label>${H(c.l)}</label><output data-c="${c.id}"></output></div>` : campoHTML(c, row[c.id], `t-${s.id}-${i}-`)).join('') + '</div></div>';
+  }).join('');
+}
+function pintarEditor(){
+  vista('editor'); window.scrollTo(0, 0);
+  const A = AREAS[P.a];
+  let h = `<div class="barra"><a class="ib" href="#inicio" aria-label="Volver a las plantillas">‹</a><div class="tt"><b>${P.id} · ${H(P.n)}</b><small>${H(A[1])}</small></div><span class="estado" id="estado">${doc.nuevo ? 'Sin guardar' : 'Guardado ✓'}</span></div>`;
+  h += `<div class="card"><p class="para" style="margin:0">${H(P.para)}</p><p class="base">${H(P.base)}</p></div>`;
+  let n = 1;
+  P.sec.forEach(s => {
+    if (s.k === 'campos') {
+      h += `<div class="card sec"><h2><span class="n">${n++}</span>${H(s.t)}</h2><div class="campos">${s.campos.map(f => campoHTML(f, doc.campos[f.id], 'c-')).join('')}</div></div>`;
+    } else if (s.k === 'tabla') {
+      h += `<div class="card sec" data-sec="${s.id}"><h2><span class="n">${n++}</span>${H(s.t)}</h2>`;
+      if (s.check || s.puntaje) {
+        h += `<p class="nota">${s.puntaje ? 'Califique cada punto: 0 nada, 1 malo, 2 regular, 3 bueno, 4 excelente.' : 'Marque C si cumple, NC si no cumple y N/A si no aplica.'}${s.crit ? ' ★ Punto crítico: si no cumple, el equipo no se opera.' : ''}</p>` + checkHTML(s);
+        if (s.check) h += `<div class="btns" style="margin-top:10px"><button class="btn s" data-todo="${s.id}">Marcar los vacíos como C</button></div>`;
+      } else if (s.etq) h += tablaFijaHTML(s);
+      else {
+        h += `<div data-filas="${s.id}">` + doc.tablas[s.id].map((r, i) => filaHTML(s, i, r)).join('') + '</div>';
+        h += `<button class="btn s" data-agregar="${s.id}">+ Agregar fila</button>`;
+      }
+      h += '</div>';
+    }
+  });
+  h += `<div class="card sec" id="resultados"><h2><span class="n">${n++}</span>Resultados y verificación</h2><div id="falta"></div><div id="res"></div></div>`;
+  h += `<div class="card sec"><h2><span class="n">${n++}</span>${H(P.graf.t)}</h2><div class="graf" id="graf"></div></div>`;
+  const fir = P.sec.find(s => s.k === 'firmas');
+  if (fir) h += `<div class="card sec"><h2><span class="n">${n++}</span>Firmas</h2><p class="nota">Escriba el nombre de cada persona; en el informe impreso queda la línea para la firma.</p><div class="campos">${fir.roles.map((r, i) => `<div class="campo"><label for="fi-${i}">Nombre de quien firma como: ${H(r)}</label><input id="fi-${i}" data-firma="${H(r)}" maxlength="120" value="${H((doc.firmas || {})[r] || '')}" placeholder="Nombre y apellido"></div>`).join('')}</div></div>`;
+  const links = (P.calc || []).map(([k, c]) => `<button class="btn s" data-calc="${c}" data-pag="${k}">Calculadora ${c}</button>`).join('');
+  h += `<div class="card sec"><h2><span class="n">${n++}</span>Más herramientas</h2><div class="links">${links}<button class="btn s" data-libro="${P.libro[0]}">Ver la teoría en el libro</button></div>
+   <p class="nota" style="margin:12px 0 4px">Versión para imprimir o trabajar en la computadora (en la carpeta de plantillas del proyecto):</p><div class="ruta">${H(P.xlsx)}<br>${H(P.docx)}</div></div>`;
+  h += `<div class="acciones"><button class="btn" id="b-inf">Informe PDF o Excel</button><button class="btn s" id="b-dup">Duplicar</button><button class="btn s" id="b-nuevo">Nuevo en blanco</button><button class="btn s" id="b-borrar">Borrar</button>
+   <div class="conf" id="conf"><span>¿Borrar este documento?</span><button class="btn" id="b-si" style="background:#a3332d;border-color:#a3332d;color:#fff">Sí, borrar</button><button class="btn s" id="b-no">No</button></div></div>`;
+  $('#v-editor').innerHTML = h;
+  recalcular();
+}
+
+/* ---------- eventos del editor ---------- */
+function campoDef(t, col){ const s = P.sec.find(x => x.id === t); return s.cols.find(c => c.id === col); }
+const ed = $('#v-editor');
+ed.addEventListener('input', e => {
+  const x = e.target;
+  if (x.dataset.firma) { doc.firmas = doc.firmas || {}; doc.firmas[x.dataset.firma] = x.value; cambio(); return; }
+  if (x.dataset.obs) { const it = x.closest('.item'); doc.tablas[it.dataset.t][+it.dataset.i].obs = x.value; cambio(); return; }
+  if (!x.dataset.f) return;
+  x.classList.toggle('vacio', x.value === '');
+  const fl = x.closest('.fila');
+  if (fl) { const r = doc.tablas[fl.dataset.t][+fl.dataset.i] || (doc.tablas[fl.dataset.t][+fl.dataset.i] = {}); r[x.dataset.f] = x.value; }
+  else doc.campos[x.dataset.f] = x.value;
+  cambio();
+});
+ed.addEventListener('change', e => { if (e.target.tagName === 'SELECT') ed.dispatchEvent(new Event('input', {bubbles:true})) || 0; });
+ed.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const it = b.closest('.item');
+  if (it && b.dataset.v !== undefined) {
+    const r = doc.tablas[it.dataset.t][+it.dataset.i]; const col = b.dataset.col;
+    const val = col === 'pts' ? +b.dataset.v : b.dataset.v;
+    const igual = String(r[col]) === b.dataset.v;
+    r[col] = igual ? '' : val;
+    it.querySelectorAll('.seg button').forEach(y => { const on = !igual && y === b; y.classList.toggle('on', on); y.setAttribute('aria-pressed', on); });
+    cambio(); return;
+  }
+  if (b.dataset.todo) { const s = P.sec.find(x => x.id === b.dataset.todo); doc.tablas[s.id].forEach((r, i) => { if (!r.est) r.est = 'C'; });
+    ed.querySelectorAll(`.item[data-t="${s.id}"]`).forEach((itm, i) => itm.querySelectorAll('.seg button').forEach(y => { const on = y.dataset.v === doc.tablas[s.id][i].est; y.classList.toggle('on', on); y.setAttribute('aria-pressed', on); }));
+    cambio(); return; }
+  if (b.dataset.agregar) { const s = P.sec.find(x => x.id === b.dataset.agregar); const t = doc.tablas[s.id];
+    if (t.length >= 60) { CIU.toast('Máximo 60 filas'); return; }
+    t.push({}); redibujarFilas(s); const ult = ed.querySelector(`[data-filas="${s.id}"] .fila:last-child input, [data-filas="${s.id}"] .fila:last-child select`); if (ult) ult.focus(); cambio(); return; }
+  if (b.hasAttribute('data-borrar-fila')) { const fl = b.closest('.fila'); const s = P.sec.find(x => x.id === fl.dataset.t); doc.tablas[s.id].splice(+fl.dataset.i, 1); redibujarFilas(s); cambio(); return; }
+  if (b.dataset.calc) { CIU.irCalc(b.dataset.pag + '|' + b.dataset.calc); return; }
+  if (b.dataset.libro) { CIU.irLibro(b.dataset.libro, 1); return; }
+  if (b.id === 'b-inf') { informe(); return; }
+  if (b.id === 'b-dup') { guardar(); const c = correlativo(P); const d = JSON.parse(JSON.stringify(doc)); d.id = nuevoId(); d.creado = d.mod = Date.now(); d.nuevo = true;
+    if (c) { d.campos.num = c.txt; d.seqk = c.k; d.seqn = c.n; } doc = d; guardar(); location.hash = 'd-' + doc.id; CIU.toast('Copia creada'); return; }
+  if (b.id === 'b-nuevo') { guardar(); if (location.hash === '#' + P.id) abrirNuevo(P.id); else location.hash = P.id; return; }
+  if (b.id === 'b-borrar') { $('#conf').classList.add('on'); return; }
+  if (b.id === 'b-no') { $('#conf').classList.remove('on'); return; }
+  if (b.id === 'b-si') { clearTimeout(tGuardar); guardarDocs(docs().filter(x => x.id !== doc.id)); doc = null; CIU.toast('Documento borrado'); location.hash = 'docs'; return; }
+});
+function redibujarFilas(s){ ed.querySelector(`[data-filas="${s.id}"]`).innerHTML = doc.tablas[s.id].map((r, i) => filaHTML(s, i, r)).join(''); }
+
+/* ---------- cálculo ---------- */
+function datosMotor(){
+  const campos = {}, tablas = {};
+  P.sec.forEach(s => {
+    if (s.k === 'campos') s.campos.forEach(f => campos[f.id] = crudoAValor(f, doc.campos[f.id]));
+    if (s.k === 'tabla') tablas[s.id] = (doc.tablas[s.id] || []).map(r => { const o = {}; s.cols.forEach(c => { if (c.tipo !== 'calc') o[c.id] = crudoAValor(c, r[c.id]); }); return o; });
+  });
+  return {campos, tablas};
+}
+const SEMC = {CUMPLE:'sem-ok', REVISAR:'sem-alerta', 'NO CUMPLE':'sem-mal'};
+const SEMN = {CUMPLE:'ok', REVISAR:'alerta', 'NO CUMPLE':'mal'};
+let ultimo = null;
+function recalcular(){
+  const r = M.resolver(P, datosMotor()); ultimo = r;
+  // columnas calculadas
+  Object.keys(r.celdas).forEach(tid => {
+    const s = P.sec.find(x => x.id === tid);
+    r.celdas[tid].forEach((row, i) => {
+      const fl = ed.querySelector(`.fila[data-t="${tid}"][data-i="${i}"]`); if (!fl) return;
+      s.cols.forEach(c => { if (c.tipo !== 'calc') return; const o = fl.querySelector(`[data-c="${c.id}"]`); if (!o) return;
+        if (o.tagName === 'SPAN') { o.classList.toggle('on', row[c.id] === '●'); return; }
+        const t = fmt(row[c.id], c.fmt); o.textContent = t || '—'; o.className = t ? 'est-' + t : ''; });
+    });
+  });
+  const lbl = {}; P.sec.forEach(s => (s.campos || []).forEach(f => lbl[f.id] = f.l));
+  const fa = $('#falta');
+  if (fa) fa.innerHTML = r.faltan.length ? `<div class="falta"><b>${r.faltan.length}</b><span>dato${r.faltan.length > 1 ? 's' : ''} por llenar para completar los resultados: ${r.faltan.slice(0, 6).map(id => H(lbl[id] || id)).join(' · ')}${r.faltan.length > 6 ? '…' : ''}</span></div>` : `<div class="falta ok"><b>✓</b><span>Todos los datos necesarios están completos.</span></div>`;
+  const rs = $('#res');
+  if (rs) rs.innerHTML = P.res.map(x => {
+    const v = r.res[x.id], t = fmt(v, x.fmt), s = r.sem[x.id];
+    return `<div class="res"><div class="l"><span>${H(x.l)}</span><div class="fx">${H(x.fx)}${x.crit ? '<br>Criterio: ' + H(x.crit) : ''}</div></div><div class="v">${t ? `<b>${H(t)}</b>${x.u && x.fmt !== 'pct' && x.fmt !== 'q' ? ' <span class="nota">' + H(x.u) + '</span>' : ''}` : '<b class="vacio">—</b>'}${s ? `<span class="${SEMC[s]}">${H(s)}</span>` : ''}</div></div>`;
+  }).join('');
+  pintarGraf(r.graf);
+}
+function pintarGraf(vals){
+  const g = $('#graf'); if (!g) return;
+  const n = vals.length, W = 640, Hh = 260, pl = 10, pr = 10, pt = 26, pb = 62;
+  const max = Math.max.apply(null, vals.map(v => Math.abs(v)).concat([0]));
+  if (!max) { g.innerHTML = '<p class="nota">La gráfica aparece cuando haya datos.</p>'; return; }
+  const bw = (W - pl - pr) / n, esc = (Hh - pt - pb) / max;
+  let s = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${H(P.graf.t)}"><line x1="${pl}" y1="${Hh - pb}" x2="${W - pr}" y2="${Hh - pb}" stroke="#3a3428"/>`;
+  vals.forEach((v, i) => {
+    const h = Math.max(0, v) * esc, x = pl + i * bw + bw * .18, w = bw * .64, y = Hh - pb - h;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#gd)"><title>${H(P.graf.cats[i])}: ${H(fmt(v, P.graf.fmt))}</title></rect>`;
+    s += `<text x="${x + w / 2}" y="${y - 7}" text-anchor="middle" fill="#f0d48a" font-size="${n > 8 ? 11 : 14}" font-weight="600">${H(fmt(v, P.graf.fmt))}</text>`;
+    const lab = P.graf.cats[i], parts = lab.length > 14 && n > 3 ? lab.split(/\s+/) : [lab];
+    const lines = []; parts.forEach(w2 => { if (lines.length && (lines[lines.length - 1] + ' ' + w2).length <= 14) lines[lines.length - 1] += ' ' + w2; else lines.push(w2); });
+    lines.slice(0, 3).forEach((ln, k) => s += `<text x="${x + w / 2}" y="${Hh - pb + 18 + k * 14}" text-anchor="middle" fill="#a99f8a" font-size="${n > 8 ? 11 : 12.5}">${H(ln)}</text>`);
+  });
+  s += `<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d48a"/><stop offset="1" stop-color="#b8892b"/></linearGradient></defs></svg>`;
+  g.innerHTML = s;
+}
+
+/* ---------- informe (PDF y Excel de la app) ---------- */
+function informe(){
+  guardar();
+  const r = ultimo || M.resolver(P, datosMotor());
+  const datos = [], tablas = [];
+  P.sec.forEach(s => {
+    if (s.k === 'campos') s.campos.forEach(f => { const t = crudoATexto(f, doc.campos[f.id]); if (t !== '') datos.push([f.l, '', t, f.tipo === 'num' || f.tipo === 'ent' ? f.u : '']); });
+    if (s.k === 'tabla') {
+      const rows = doc.tablas[s.id] || [];
+      if (s.check || s.puntaje) {
+        const col = s.puntaje ? 'pts' : 'est';
+        const filas = s.etq.map((q, i) => [((s.crit || []).includes(i) ? '★ ' : '') + q, rows[i] && rows[i][col] !== undefined && rows[i][col] !== '' ? String(rows[i][col]) : '—', (rows[i] && rows[i].obs) || '']);
+        tablas.push({titulo:s.t, columnas:['Punto a verificar', s.puntaje ? 'Puntaje (0 a 4)' : 'Estado', 'Observación'], filas});
+        return;
+      }
+      const cols = s.cols.filter(c => !/^m\d+$/.test(c.id));
+      const filas = [];
+      rows.forEach((row, i) => {
+        const vacia = s.cols.every(c => c.tipo === 'calc' || row[c.id] === undefined || row[c.id] === '');
+        if (vacia && !s.etq) return;
+        const calc = r.celdas[s.id][i] || {};
+        const base = s.etq ? [s.etq[i]] : [];
+        let f = base.concat(cols.map(c => c.tipo === 'calc' ? fmt(calc[c.id], c.fmt) : crudoATexto(c, row[c.id])));
+        const ms = s.cols.filter(c => /^m\d+$/.test(c.id)).filter(c => calc[c.id] === '●').map(c => c.l);
+        if (s.cols.some(c => /^m\d+$/.test(c.id))) f.push(ms.join(', '));
+        filas.push(f);
+      });
+      if (filas.length) {
+        const cab = (s.etq ? ['Concepto'] : []).concat(cols.map(c => c.l + (c.u ? ' (' + c.u + ')' : '')));
+        if (s.cols.some(c => /^m\d+$/.test(c.id))) cab.push('Meses');
+        tablas.push({titulo:s.t, columnas:cab, filas});
+      }
+    }
+  });
+  const fir = P.sec.find(s => s.k === 'firmas');
+  if (fir) tablas.push({titulo:'Firmas', columnas:['Función', 'Nombre', 'Firma'], filas:fir.roles.map(rl => [rl, (doc.firmas || {})[rl] || '', '____________________'])});
+  const resultados = [], verificacion = [];
+  P.res.forEach(x => { const t = fmt(r.res[x.id], x.fmt); if (t === '') return; resultados.push([x.l, '', t, x.fmt === 'pct' || x.fmt === 'q' ? '' : (x.u || ''), x.fx]);
+    const s = r.sem[x.id]; if (s) verificacion.push([x.l + ' = ' + t, SEMN[s], s + ' · ' + x.crit]); });
+  const num = doc.campos.num ? doc.campos.num + ' · ' : '';
+  const fecha = doc.campos.fecha ? crudoATexto({tipo:'fecha'}, doc.campos.fecha) : '';
+  CIU.informe({titulo:P.id + ' · ' + P.n, subtitulo:num + (doc.campos.emp || 'Plantillas de trabajo') + (fecha ? ' · ' + fecha : ''), para:P.para, base:P.base,
+    datos, resultados, verificacion, tablas, pasos:[]});
+}
+
+/* ---------- mis documentos ---------- */
+let filtroD = '';
+function titulo(d){ const p = PORID[d.pid]; const c = d.campos || {};
+  const k = ['num', 'equipo', 'cli', 'proy', 'tema', 'obj', 'area', 'linea', 'pozo', 'tab', 'prov', 'eq', 'nom', 'prod'].find(x => c[x]);
+  return (k ? c[k] : '') || p.n; }
+function pintarDocs(){
+  const ds = docs();
+  const usados = [...new Set(ds.map(d => d.pid))];
+  $('#chips-d').innerHTML = ds.length ? `<button class="chip${filtroD ? '' : ' on'}" data-p="">Todos (${ds.length})</button>` + usados.map(p => `<button class="chip${filtroD === p ? ' on' : ''}" data-p="${p}">${p} · ${H(PORID[p] ? PORID[p].n : p)}</button>`).join('') : '';
+  const lst = ds.filter(d => !filtroD || d.pid === filtroD);
+  $('#docs').innerHTML = lst.length ? lst.map(d => { const p = PORID[d.pid]; if (!p) return '';
+    const f = new Date(d.mod); const ft = f.toLocaleDateString('es-GT') + ' ' + f.toLocaleTimeString('es-GT', {hour:'2-digit', minute:'2-digit'});
+    return `<div class="doc"><span class="cod">${p.id}</span><div class="tx" data-abrir="${d.id}" role="link" tabindex="0"><b>${H(titulo(d))}</b><span>${H(p.n)} · modificado ${ft}</span></div><button class="x" data-del="${d.id}" aria-label="Borrar documento">✕</button></div><div class="conf" id="cf-${d.id}"><span>¿Borrar?</span><button class="btn" data-si="${d.id}" style="background:#a3332d;border-color:#a3332d;color:#fff">Sí, borrar</button><button class="btn s" data-no="${d.id}">No</button></div>`; }).join('')
+    : `<div class="vacia"><p>Todavía no hay documentos guardados.</p><a class="btn" href="#inicio">Elegir una plantilla</a></div>`;
+}
+$('#chips-d').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; filtroD = b.dataset.p; pintarDocs(); };
+$('#docs').onclick = e => {
+  const a = e.target.closest('[data-abrir]'); if (a) { location.hash = 'd-' + a.dataset.abrir; return; }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.del) $('#cf-' + b.dataset.del).classList.add('on');
+  if (b.dataset.no) $('#cf-' + b.dataset.no).classList.remove('on');
+  if (b.dataset.si) { guardarDocs(docs().filter(x => x.id !== b.dataset.si)); pintarDocs(); contar(); CIU.toast('Documento borrado'); }
+};
+$('#docs').onkeydown = e => { if (e.key === 'Enter') { const a = e.target.closest('[data-abrir]'); if (a) location.hash = 'd-' + a.dataset.abrir; } };
+
+/* ---------- mi empresa y respaldo ---------- */
+const EMPC = PORID['R-01'].sec[0].campos.concat([{id:'resp', l:'Nombre del responsable que más llena los formatos', tipo:'texto', u:'', g:'Ing. responsable'}]);
+function pintarEmpresa(){
+  const e = empresa();
+  $('#emp').innerHTML = EMPC.map(f => campoHTML(f, e[f.id], 'e-')).join('');
+}
+$('#emp').addEventListener('input', ev => { const x = ev.target; if (!x.dataset.f) return; const e = empresa(); e[x.dataset.f] = x.value; CIU.ls('empresa', e); });
+$('#b-copiar').onclick = async () => {
+  const t = JSON.stringify({v:1, docs:docs(), empresa:empresa(), seq:CIU.ls('seq') || {}});
+  try { await navigator.clipboard.writeText(t); CIU.toast('Respaldo copiado: péguelo en el otro equipo'); }
+  catch (e) { $('#resp').value = t; $('#resp').select(); CIU.toast('Seleccione el texto y cópielo'); }
+};
+$('#b-rest').onclick = () => {
+  let o; try { o = JSON.parse($('#resp').value); } catch (e) { CIU.toast('El texto pegado no es un respaldo válido'); return; }
+  if (!o || !Array.isArray(o.docs)) { CIU.toast('El texto pegado no es un respaldo válido'); return; }
+  const d = docs(), ids = new Set(d.map(x => x.id)); let n = 0;
+  o.docs.forEach(x => { if (x && PORID[x.pid] && !ids.has(x.id)) { d.push(x); n++; } });
+  d.sort((a, b) => b.mod - a.mod); guardarDocs(d);
+  if (o.empresa && !Object.keys(empresa()).length) CIU.ls('empresa', o.empresa);
+  if (o.seq) { const s = CIU.ls('seq') || {}; Object.keys(o.seq).forEach(k => s[k] = Math.max(s[k] || 0, o.seq[k])); CIU.ls('seq', s); }
+  $('#resp').value = ''; contar(); pintarEmpresa(); CIU.toast(n + ' documento' + (n === 1 ? '' : 's') + ' restaurado' + (n === 1 ? '' : 's'));
+};
+addEventListener('pagehide', guardar);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardar(); });
+
+pintarLista(); contar(); ruta();
+})();
+</script>
+</body>
+</html>

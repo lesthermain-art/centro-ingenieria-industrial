@@ -1,0 +1,144 @@
+{
+ "id": "plantillas",
+ "t": "Plantillas de trabajo",
+ "s": "Reportes, checklists, órdenes de mantenimiento, actas y cotizaciones para llenar en el celular, con cálculo y semáforo",
+ "icono": "M9 3h6l1 2h3v16H5V5h3zM9 3v3h6V3M8 11h8M8 15h8M8 19h5",
+ "orden": 3,
+ "buscar": [
+  {
+   "t": "Plantillas de trabajo",
+   "k": "plantillas formatos formularios reportes checklists actas cotizaciones",
+   "h": "#inicio"
+  },
+  {
+   "t": "R-01 Reporte diario de producción por turno",
+   "k": "oee produccion turno eficiencia paros disponibilidad rendimiento calidad ausentismo",
+   "h": "#R-01"
+  },
+  {
+   "t": "R-02 Reporte de falla y paro de equipo",
+   "k": "falla averia paro equipo descompuesto costo de falla 5 porques",
+   "h": "#R-02"
+  },
+  {
+   "t": "R-03 Informe técnico de visita o inspección",
+   "k": "visita tecnica informe inspeccion hallazgos cliente",
+   "h": "#R-03"
+  },
+  {
+   "t": "R-04 Reporte de no conformidad (RNC)",
+   "k": "no conformidad rnc defecto rechazo lote ppm calidad iso 9001",
+   "h": "#R-04"
+  },
+  {
+   "t": "R-05 Reporte de accidente o incidente de trabajo",
+   "k": "accidente incidente lesion igss indice de frecuencia gravedad seguridad",
+   "h": "#R-05"
+  },
+  {
+   "t": "C-01 Inspección de seguridad e higiene de planta",
+   "k": "inspeccion seguridad higiene planta acuerdo 229-2014 sso checklist",
+   "h": "#C-01"
+  },
+  {
+   "t": "C-02 Auditoría 5S",
+   "k": "auditoria 5s orden limpieza lean",
+   "h": "#C-02"
+  },
+  {
+   "t": "C-03 Checklist preoperacional de montacargas",
+   "k": "montacargas preoperacional checklist diario operador",
+   "h": "#C-03"
+  },
+  {
+   "t": "C-04 Inspección de tablero eléctrico con mediciones",
+   "k": "tablero electrico desbalance voltaje corriente termografia",
+   "h": "#C-04"
+  },
+  {
+   "t": "C-05 Inspección de pozo y equipo de bombeo",
+   "k": "pozo bomba sumergible nivel estatico dinamico abatimiento caudal",
+   "h": "#C-05"
+  },
+  {
+   "t": "C-06 Inspección mensual de extintores",
+   "k": "extintores inspeccion mensual nfpa 10 recarga",
+   "h": "#C-06"
+  },
+  {
+   "t": "M-01 Orden de trabajo de mantenimiento",
+   "k": "orden de trabajo ot mantenimiento correctivo preventivo repuestos",
+   "h": "#M-01"
+  },
+  {
+   "t": "M-02 Plan anual de mantenimiento preventivo",
+   "k": "plan anual mantenimiento preventivo programa calendario",
+   "h": "#M-02"
+  },
+  {
+   "t": "M-03 Requisición de repuestos y materiales",
+   "k": "requisicion repuestos materiales bodega solicitud compra",
+   "h": "#M-03"
+  },
+  {
+   "t": "M-04 Historial de fallas del equipo (MTBF y MTTR)",
+   "k": "historial fallas mtbf mttr disponibilidad hoja de vida equipo",
+   "h": "#M-04"
+  },
+  {
+   "t": "A-01 Acta de reunión y compromisos",
+   "k": "acta reunion minuta acuerdos compromisos",
+   "h": "#A-01"
+  },
+  {
+   "t": "A-02 Acta de entrega y recepción de obra, equipo o servicio",
+   "k": "acta entrega recepcion obra equipo servicio garantia",
+   "h": "#A-02"
+  },
+  {
+   "t": "A-03 Registro de capacitación y asistencia",
+   "k": "capacitacion asistencia lista notas evaluacion",
+   "h": "#A-03"
+  },
+  {
+   "t": "Q-01 Cotización de productos o servicios",
+   "k": "cotizacion oferta precio cliente iva factura proforma",
+   "h": "#Q-01"
+  },
+  {
+   "t": "Q-02 Orden de compra",
+   "k": "orden de compra proveedor oc pedido",
+   "h": "#Q-02"
+  },
+  {
+   "t": "Q-03 Presupuesto de proyecto u obra",
+   "k": "presupuesto proyecto obra costo directo indirectos utilidad",
+   "h": "#Q-03"
+  },
+  {
+   "t": "Q-04 Cuadro comparativo de proveedores",
+   "k": "comparar proveedores cuadro comparativo ofertas seleccion",
+   "h": "#Q-04"
+  },
+  {
+   "t": "K-01 Plan de acción 5W2H",
+   "k": "plan de accion 5w2h mejora seguimiento",
+   "h": "#K-01"
+  },
+  {
+   "t": "K-02 Análisis de causa raíz (Ishikawa y 5 porqués)",
+   "k": "causa raiz ishikawa espina de pescado 5 porques 6m",
+   "h": "#K-02"
+  },
+  {
+   "t": "Mis documentos guardados",
+   "k": "mis documentos reportes guardados historial",
+   "h": "#docs"
+  },
+  {
+   "t": "Datos de mi empresa para los formatos",
+   "k": "empresa nit logo encabezado",
+   "h": "#empresa"
+  }
+ ]
+}
