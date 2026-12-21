@@ -32,7 +32,7 @@
   },
   {
    "t": "Indemnización por tiempo de servicio (fórmula, Libro 1)",
-   "k": "I = S6 · (1 + 1/6 + 1/6) · D/365 Planilla y prestaciones (Guatemala)",
+   "k": "I = S6 · (1 + 1/12 + 1/12) · D/365 Planilla y prestaciones (Guatemala)",
    "h": "#b01-0-3"
   },
   {

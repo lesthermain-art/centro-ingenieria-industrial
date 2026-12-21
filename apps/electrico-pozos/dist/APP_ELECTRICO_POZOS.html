@@ -1094,6 +1094,9 @@ EP.FUENTE = {"HP": [0.5, 0.75, 1, 1.5, 2, 3, 5, 7.5, 10, 15, 20, 25, 30, 40, 50,
     return { i: Math.max(iA, iV), iA: iA, iV: iV };
   }
   EP.selCond = selCond;
+  /** NEC 240.4(D): cobre 14, 12 y 10 AWG con protección de hasta 15, 20 y 30 A en cargas que no son motor. */
+  function min240D(ocpd) { return ocpd <= 15 ? 0 : (ocpd <= 20 ? 1 : (ocpd <= 30 ? 2 : 3)); }
+  EP.min240D = min240D;
 
   /** Lee una carga adicional con sus valores por omisión. */
   function leeCarga(c) {
@@ -1137,6 +1140,7 @@ EP.FUENTE = {"HP": [0.5, 0.75, 1, 1.5, 2, 3, 5, 7.5, 10, 15, 20, 25, 30, 40, 50,
     if (fas === 2) nPort = 2;
     var tray = c.can === 2;
     var sel = selCond(Icond, I, c.L, V, k, 3, mot ? 0.85 : c.fp, ft, 1, tray ? C.a75 : C.a75);
+    if (!mot && sel.i >= 0) { sel.iA = Math.max(sel.iA, min240D(Iocp)); sel.i = Math.max(sel.iA, sel.i); }
     r.I = I; r.Icond = Icond; r.ocpd = Iocp; r.k = k; r.ix = sel.i; r.ixA = sel.iA;
     r.dV = sel.i >= 0 ? 100 * k * I * c.L / 1000 * (C.R[sel.i] * (mot ? 0.85 : c.fp) + C.X[sel.i] * Math.sin(Math.acos(mot ? 0.85 : c.fp))) / V : NaN;
     var eg = EP.egcIdx(Iocp);
@@ -1741,10 +1745,11 @@ EP.FUENTE = {"HP": [0.5, 0.75, 1, 1.5, 2, 3, 5, 7.5, 10, 15, 20, 25, 30, 40, 50,
         s.chk('Ampacidad del calibre', C.a75[v.c] >= 1.25 * v.I ? EP.CUMPLE : EP.NO, 'I_75°C ≥ 1.25 I (' + C.a75[v.c] + ' A)', 'Calibre mayor.');
       } },
     { id: 'E04', a: 0, t: '¿Qué calibre de cable le pongo? (ampacidad y caída)', kw: 'que cable calibre conductor seleccionar elegir awg kcmil alimentador circuito ampacidad cuanto aguanta cable grosor numero de cable',
-      para: 'Elegir el conductor de cobre que cumple corriente, temperatura, agrupamiento y caída de tensión.', base: 'I_tabla · f_T · f_A ≥ 1.25 I (NEC 310.16, 310.15) y ΔV ≤ límite.',
-      ins: [N('I', 'Corriente de la carga', 'A', 'Motores: FLC de tabla NEC.', 80), N('L', 'Longitud del recorrido', 'm', 'Una vía.', 90), N('V', 'Tensión', 'V', '', 480), S('f', 'Sistema', FAS, '', FAS[0]), N('T', 'Temperatura ambiente', '°C', '30 °C base.', 35), N('n', 'Conductores portadores en el mismo tubo', 'n.º', '3 en un circuito trifásico.', 3, { int: true }), N('dv', 'Caída máxima permitida', '%', '3 % circuito.', 3)],
+      para: 'Elegir el conductor de cobre que cumple corriente, temperatura, agrupamiento y caída de tensión.', base: 'I_tabla · f_T · f_A ≥ 1.25 I (NEC 310.16, 310.15) y ΔV ≤ límite. En cargas que no son motor, 14, 12 y 10 AWG llevan protección de 15, 20 y 30 A como máximo (NEC 240.4(D)).',
+      ins: [N('I', 'Corriente de la carga', 'A', 'Motores: FLC de tabla NEC.', 80), N('L', 'Longitud del recorrido', 'm', 'Una vía.', 90), N('V', 'Tensión', 'V', '', 480), S('f', 'Sistema', FAS, '', FAS[0]), N('T', 'Temperatura ambiente', '°C', '30 °C base.', 35), N('n', 'Conductores portadores en el mismo tubo', 'n.º', '3 en un circuito trifásico.', 3, { int: true }), N('dv', 'Caída máxima permitida', '%', '3 % circuito.', 3), S('tc', 'Tipo de carga', ['General (alumbrado, tomas o equipo)', 'Motor (NEC 430)'], 'En motores no aplica el límite de NEC 240.4(D).', 'General (alumbrado, tomas o equipo)')],
       calc: function (v, s) {
         var k = v.f === 0 ? Math.sqrt(3) : 2, ft = EP.factorTemp75(v.T), fa = EP.factorAgrup(v.n), sel = EP.selCond(1.25 * v.I, v.I, v.L, v.V, k, v.dv, 0.85, ft, fa);
+        if (v.tc === 0 && sel.i >= 0) { sel.iA = Math.max(sel.iA, EP.min240D(EP.next(1.25 * v.I, EP.BRK))); sel.i = Math.max(sel.i, sel.iA); }
         s.num('Ic', 'Ampacidad requerida corregida', 1.25 * v.I / (ft * fa), 'A', 1, 'I_tabla ≥ 1.25 I / (f_T f_A)', { I: [v.I, 'A', 'Corriente'], f_T: [ft, '—', 'Factor por temperatura'], f_A: [fa, '—', 'Factor por agrupamiento'] });
         s.txt('cal', 'Calibre que cumple', sel.i >= 0 ? CAL[sel.i] + ' cobre THHN (por ampacidad: ' + CAL[sel.iA] + '; por caída: ' + CAL[sel.iV] + ')' : 'Ninguno hasta 750 kcmil: use conductores en paralelo', 'máx(calibre por ampacidad, calibre por caída)', { big: true });
         if (sel.i >= 0) s.num('dvr', 'Caída con ese calibre', EP.caida(v.I, v.L, v.V, k, sel.i, 0.85), '%', 2, 'ΔV = 100 k I L (R cos φ + X sen φ) / V', null);
@@ -1786,7 +1791,7 @@ EP.FUENTE = {"HP": [0.5, 0.75, 1, 1.5, 2, 3, 5, 7.5, 10, 15, 20, 25, 30, 40, 50,
         if (T >= 225) s.nota('Con 225 kVA o más lo usual es servicio en media tensión con tarifa MTHD.');
       } },
     { id: 'E08', a: 0, t: 'Corriente de cortocircuito', kw: 'cortocircuito corto circuito falla capacidad interruptiva ka kaic breaker aguanta icc',
-      para: 'Saber la corriente de falla en el secundario y al final de un cable, para elegir la capacidad interruptiva.', base: 'I_cc = S / (√3 V Z%) (barra infinita); al final del cable con Z_cable = √3 L R / V (método punto a punto simplificado).',
+      para: 'Saber la corriente de falla en el secundario y al final de un cable, para elegir la capacidad interruptiva.', base: 'I_cc = S / (√3 V Z%) (barra infinita); al final del cable se suma su impedancia Z_c = L · √(R² + X²) (método punto a punto).',
       ins: [N('S', 'Capacidad del transformador', 'kVA', '', 150), N('V', 'Tensión secundaria', 'V', '', 480), N('Z', 'Impedancia del transformador', '%', 'Placa: 2–5.75 %.', 3), N('L', 'Longitud del cable hasta el tablero', 'm', '0 en bornes del transformador.', 30, { min: 0 }), S('c', 'Calibre del cable', CAL, '', '4/0 AWG')],
       calc: function (v, s) {
         var Zb = v.V * v.V / (v.S * 1000), Zt = Zb * v.Z / 100, Zc = Math.sqrt(Math.pow(C.R[v.c] * v.L / 1000, 2) + Math.pow(C.X[v.c] * v.L / 1000, 2));

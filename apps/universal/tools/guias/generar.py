@@ -8,7 +8,7 @@ from datos_a import LIBROS_A; from datos_b import LIBROS_B; from datos_c import 
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.normpath(f'{AQUI}/../../src/mod/guias')
-SALIDA = '/mnt/project-files/HERRAMIENTAS_DIA_A_DIA/GUIAS_BOLSILLO'
+SALIDA = os.environ.get('SALIDA_GUIAS', '/mnt/project-files/HERRAMIENTAS_DIA_A_DIA/GUIAS_BOLSILLO')
 PORTADAS = '/tmp/claude-0/cov'   # primera página de cada libro (pdftoppm -r 50 -f 1 -l 1 -jpeg)
 LIBROS = LIBROS_A + LIBROS_B + LIBROS_C
 PAG = json.load(open(f'{AQUI}/paginas_libro.json'))
