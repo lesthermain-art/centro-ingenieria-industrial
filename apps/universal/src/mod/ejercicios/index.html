@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banco de ejercicios resueltos</title>
+<meta name="theme-color" content="#0b0b0b">
+<link rel="stylesheet" href="../comun.css">
+<script src="../comun.js"></script>
+<style>
+body{padding-top:0}
+.top{position:sticky;top:0;z-index:10;background:rgba(11,11,11,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 calc(-1 * max(14px,env(safe-area-inset-left))) 14px;padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.top h1{font-size:19px;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.top h1 i{width:30px;height:30px;border-radius:8px;background:linear-gradient(145deg,var(--goldt),var(--gold2));display:grid;place-items:center;flex:none}
+.top h1 i svg{width:18px;height:18px;stroke:#111;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav button{flex:none;border:0;background:none;color:var(--mut);padding:10px 12px 12px;min-height:44px;font-weight:600;font-size:14.5px;border-bottom:2px solid transparent;cursor:pointer}
+.nav button.on{color:var(--gold);border-color:var(--gold)}
+.vista{display:none}.vista.on{display:block}
+.hero{border-radius:18px;padding:20px 18px;background:radial-gradient(120% 140% at 100% 0%,#3a2c0e 0%,#16130d 45%,#0e0d0b 100%);border:1px solid #3a3122;margin-bottom:16px}
+.hero h2{font-size:clamp(22px,5.4vw,32px);margin-bottom:8px}.hero p{color:#d8ccb0;margin:0 0 14px;max-width:62ch}
+.cif{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:14px}.cif div{font:700 24px/1 var(--fh);color:var(--goldt)}.cif span{display:block;font:500 12.5px var(--ff);color:var(--mut);margin-top:4px}
+.buscar{display:flex;gap:8px;align-items:center;background:#0b0b0b;border:1.5px solid var(--gold2);border-radius:14px;padding:4px 4px 4px 12px}
+.buscar svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:2;flex:none}
+.buscar input{border:0;background:none;min-height:44px;padding:8px 0}
+h3.sec{font-size:17px;margin:22px 0 10px;display:flex;align-items:baseline;gap:8px}h3.sec small{font:500 13px var(--ff);color:var(--mut)}
+.cursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.curso{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:12px;min-height:66px;color:var(--ink);cursor:pointer}
+.curso code{font:700 13px/1 var(--fh);background:#2a2214;color:var(--goldt);border-radius:9px;min-width:40px;height:40px;display:grid;place-items:center;flex:none}
+.curso .tx{flex:1}.curso b{display:block;font:600 15px/1.25 var(--fh)}.curso span{font-size:12.5px;color:var(--mut)}
+.barra{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}.barra i{display:block;height:100%;background:var(--gold)}
+.lista{display:flex;flex-direction:column;gap:8px}
+.ej{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:11px 12px;min-height:58px;color:var(--ink);cursor:pointer}
+.ej .tx{flex:1}.ej b{display:block;font-weight:600;font-size:15px;line-height:1.3}.ej span{font-size:12.5px;color:var(--mut)}
+.dif{display:inline-flex;gap:2px;flex:none}.dif i{width:7px;height:16px;border-radius:2px;background:var(--line)}.dif i.on{background:var(--gold)}
+.chk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;border:1.5px solid var(--line)}
+.chk.ok{background:#163a22;border-color:#2f7a45}.chk svg{width:14px;height:14px;stroke:#8fe0a6;fill:none;stroke-width:3}
+.enun{font-size:16.5px;line-height:1.6;margin:0 0 12px}
+.tag{display:inline-block;font:600 12px var(--ff);color:var(--gold);background:#2a2214;border-radius:999px;padding:4px 10px;margin:0 6px 8px 0}
+.datos td:nth-child(3){font-variant-numeric:tabular-nums;font-weight:600;color:var(--goldt);white-space:nowrap}
+.datos td:nth-child(2){font-family:var(--fh);white-space:nowrap}
+sub{font-size:.72em}
+.resp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 12px}
+.campo .fila{display:flex;gap:8px;align-items:center}.campo .fila input,.campo .fila select{flex:1}.campo .u{color:var(--mut);font-size:14px;flex:none;max-width:40%}
+.campo .sem-ok,.campo .sem-mal,.campo .sem-alerta{align-self:flex-start;margin-top:2px}
+.paso{border-left:3px solid var(--gold2);padding:4px 0 10px 12px;margin:0 0 12px}
+.paso h4{margin:0 0 4px;font:600 14.5px var(--fh);color:var(--goldt)}
+.paso .f{font:600 15px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:#0e0d0b;border:1px solid var(--line);border-radius:10px;padding:8px 10px;overflow-x:auto}
+.paso .donde{font-size:13.5px;color:var(--mut);margin:6px 0 0}.paso .donde b{color:#e6dcc4;font-weight:600}
+.paso .donde ul{margin:2px 0 0;padding-left:18px}
+.paso .s{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#d8ccb0;margin-top:6px;overflow-wrap:anywhere}
+.paso .r{margin-top:6px;font:700 18px var(--fh);color:var(--goldt);font-variant-numeric:tabular-nums}
+.paso .t{font-size:14.5px;color:#e6dcc4;overflow-wrap:anywhere}
+.opc{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:8px 14px;min-height:42px;font-size:14px;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.exbar{position:sticky;top:96px;z-index:5;display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:12px}
+.exbar b{font:700 18px var(--fh);color:var(--goldt);font-variant-numeric:tabular-nums}
+.exbar .sp{flex:1}
+.puntos{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.puntos button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);font-weight:600;cursor:pointer}
+.puntos button.r{border-color:var(--gold2);color:var(--goldt)}.puntos button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.puntos button.ok{background:#163a22;color:#8fe0a6;border-color:#2f7a45}.puntos button.mal{background:#43191a;color:#ffaaa3;border-color:#7a2f2f}.puntos button.med{background:#3d2d0f;color:#ffd27a;border-color:#7a5a1f}
+.nota-grande{font:700 64px/1 var(--fh);color:var(--goldt);font-variant-numeric:tabular-nums}
+.nota-grande small{font-size:22px;color:var(--mut)}
+details.sol{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#100f0d}
+details.sol>summary{cursor:pointer;padding:12px;min-height:44px;font-weight:600;color:var(--goldt);list-style:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>div{padding:0 12px 4px}
+.vacio{border:1px dashed var(--line);border-radius:14px;padding:20px;text-align:center;color:var(--mut)}
+.mini{font-size:12.5px;color:var(--mut)}
+.conf{display:none;margin-top:10px}.conf.on{display:flex}
+.cod{font:600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--goldt);background:#0e0d0b;border:1px dashed var(--gold2);border-radius:10px;padding:6px 10px;display:inline-block;user-select:all}
+@media(max-width:420px){.btns .btn{flex:1 1 auto}.nota-grande{font-size:54px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <h1><i><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12l3 3 5-6"/></svg></i>Banco de ejercicios resueltos</h1>
+ <nav class="nav" id="nav">
+  <button data-v="inicio" class="on">Inicio</button>
+  <button data-v="practica">Practicar</button>
+  <button data-v="examen">Examen</button>
+  <button data-v="historial">Mi avance</button>
+ </nav>
+</header>
+
+<!-- INICIO -->
+<section class="vista on" id="v-inicio">
+ <div class="hero">
+  <h2>Practique, resuelva y califíquese</h2>
+  <p>Ejercicios de los 19 libros con datos nuevos cada vez, solución paso a paso con fórmula y «Donde:», y modo examen con nota automática.</p>
+  <div class="cif" id="cifras"></div>
+  <label class="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+   <input id="q" type="search" placeholder="¿Qué tema quiere practicar? Ej.: OEE, EOQ, IGSS, VAN" aria-label="Buscar ejercicio" autocomplete="off"></label>
+ </div>
+ <div id="resq"></div>
+ <div class="btns" style="margin-bottom:6px">
+  <button class="btn" id="b-rapido">Ejercicio al azar</button>
+  <button class="btn s" data-ir="examen">Hacer un examen</button>
+ </div>
+ <h3 class="sec">Cursos <small>toque un curso para ver sus ejercicios</small></h3>
+ <div class="cursos" id="cursos"></div>
+</section>
+
+<!-- PRÁCTICA: lista de un curso -->
+<section class="vista" id="v-practica">
+ <div id="practica-sel" class="card">
+  <div class="campo"><label for="selCurso">Curso a practicar</label>
+   <select id="selCurso"></select><small>Elija el libro; abajo aparecen sus ejercicios.</small></div>
+ </div>
+ <div class="lista" id="listaEj"></div>
+</section>
+
+<!-- EJERCICIO -->
+<section class="vista" id="v-ejercicio">
+ <div class="btns" style="margin-bottom:10px"><button class="btn s" id="e-volver">← Volver a la lista</button></div>
+ <div id="ejercicio"></div>
+</section>
+
+<!-- EXAMEN: configuración -->
+<section class="vista" id="v-examen">
+ <div class="card">
+  <h2>Nuevo examen</h2>
+  <p class="nota" style="margin-top:0">Cada pregunta trae datos generados al momento; la nota se calcula sola con tolerancia de ±1 % en las respuestas numéricas.</p>
+  <div class="campo"><label>Cursos que entran en el examen</label><div class="opc" id="exCursos"></div><small>Toque para incluir o quitar. Sin selección entran los 19 cursos.</small></div>
+  <div class="campo"><label>Número de preguntas</label><div class="opc" id="exN"></div></div>
+  <div class="campo"><label>Tiempo límite</label><div class="opc" id="exT"></div></div>
+  <div class="campo"><label>Dificultad</label><div class="opc" id="exD"></div></div>
+  <div class="btns"><button class="btn" id="exIniciar">Iniciar examen</button></div>
+ </div>
+ <div class="card">
+  <h3>Repetir un examen por su código</h3>
+  <div class="campo"><label for="exCod">Código del examen</label><input id="exCod" placeholder="" autocomplete="off" spellcheck="false"><small>El código aparece al terminar cada examen (ej.: 1k3f9a-10-7ffff-0-20). El mismo código genera las mismas preguntas y datos.</small></div>
+  <div class="btns"><button class="btn s" id="exRepetir">Abrir examen</button></div>
+  <div id="exCodMsg" class="mini"></div>
+ </div>
+ <div id="exPendiente"></div>
+</section>
+
+<!-- EXAMEN en curso -->
+<section class="vista" id="v-rindiendo">
+ <div class="exbar"><span>Pregunta <b id="exNum"></b></span><span class="sp"></span><span id="exReloj" aria-live="off"></span></div>
+ <div class="puntos" id="exPuntos"></div>
+ <div id="exPregunta"></div>
+ <div class="btns" style="margin-top:12px"><button class="btn s" id="exAnt">← Anterior</button><button class="btn s" id="exSig">Siguiente →</button><span style="flex:1"></span><button class="btn" id="exFin">Terminar y calificar</button></div>
+ <div class="conf card" id="exConf" style="align-items:center;gap:10px;flex-wrap:wrap"><span id="exConfTxt"></span><button class="btn" id="exSi">Sí, calificar</button><button class="btn s" id="exNo">Seguir respondiendo</button></div>
+</section>
+
+<!-- RESULTADO -->
+<section class="vista" id="v-resultado"><div id="resultado"></div></section>
+
+<!-- HISTORIAL -->
+<section class="vista" id="v-historial"><div id="historial"></div></section>
+</div>
+
+<script src="motor.js"></script>
+<script src="banco1.js"></script>
+<script src="banco2.js"></script>
+<script src="banco3.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var F = EJ.F, LIM_APROBAR = 61;
+  var enHub = false; try { enHub = parent !== window && !!parent.CIU_HUB; } catch (e) {}
+  function esc(t) { return String(t === undefined || t === null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* símbolos con subíndice: C_P → C<sub>P</sub> */
+  function sym(t) { return esc(t).replace(/([\p{L}\p{N}%̄̿ΔΣ])_([\p{L}\p{N}+\-áéíóú]+)/gu, '$1<sub>$2</sub>'); }
+  function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function dif(n) { return '<span class="dif" title="Dificultad ' + n + ' de 3">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= n ? 'on' : '') + '"></i>'; }).join('') + '</span>'; }
+  var stats = CIU.ls('stats') || {}; /* id → {i: intentos, ok: aciertos} */
+  function marca(id, ok) { var s = stats[id] || { i: 0, ok: 0 }; s.i++; if (ok) s.ok++; stats[id] = s; CIU.ls('stats', stats); }
+  function porCurso(c) { return EJ.lista.filter(function (p) { return p.c === c; }); }
+  function avance(c) { var l = porCurso(c), h = l.filter(function (p) { return stats[p.id] && stats[p.id].ok; }).length; return [h, l.length]; }
+
+  /* ---------------- navegación ---------------- */
+  var vistaActual = 'inicio';
+  function ver(v, sinHash) {
+    vistaActual = v; $$('.vista').forEach(function (s) { s.classList.toggle('on', s.id === 'v-' + v); });
+    var tab = { inicio: 'inicio', practica: 'practica', ejercicio: 'practica', examen: 'examen', rindiendo: 'examen', resultado: 'examen', historial: 'historial' }[v];
+    $$('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === tab); });
+    if (v === 'inicio') pintarInicio(); if (v === 'historial') pintarHistorial(); if (v === 'examen') pintarPendiente();
+    if (!sinHash) { try { history.replaceState(null, '', '#' + v); } catch (e) {} }
+    window.scrollTo(0, 0);
+  }
+  $$('#nav button').forEach(function (b) { b.onclick = function () { if (b.dataset.v === 'practica') abrirCurso($('#selCurso').value); else ver(b.dataset.v); }; });
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-ir]'); if (b) ver(b.dataset.ir); });
+
+  /* ---------------- inicio ---------------- */
+  function pintarInicio() {
+    var hechos = EJ.lista.filter(function (p) { return stats[p.id] && stats[p.id].ok; }).length, hist = CIU.ls('historial') || [];
+    $('#cifras').innerHTML = '<div>' + EJ.lista.length + '<span>ejercicios tipo</span></div><div>19<span>cursos</span></div><div>' + hechos + '<span>resueltos bien</span></div><div>' + hist.length + '<span>exámenes</span></div>';
+    $('#cursos').innerHTML = EJ.cursos.map(function (c) { var a = avance(c.id); return '<button class="curso" data-c="' + c.id + '"><code>' + c.n + '</code><span class="tx"><b>' + esc(c.t) + '</b><span>' + a[1] + ' ejercicios · ' + a[0] + ' resueltos</span><span class="barra"><i style="width:' + Math.round(a[0] / a[1] * 100) + '%"></i></span></span></button>'; }).join('');
+  }
+  $('#cursos').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (b) abrirCurso(b.dataset.c); });
+  $('#q').addEventListener('input', function () {
+    var q = norm(this.value.trim()); if (!q) { $('#resq').innerHTML = ''; return; }
+    var pal = q.split(/\s+/), hits = EJ.lista.filter(function (p) { var t = norm(p.t + ' ' + p.tema + ' ' + EJ.curso[p.c].t + ' ' + p.id); return pal.every(function (w) { return t.indexOf(w) >= 0; }); }).slice(0, 20);
+    $('#resq').innerHTML = '<h3 class="sec">Resultados <small>' + hits.length + '</small></h3>' + (hits.length ? '<div class="lista">' + hits.map(itemEj).join('') + '</div>' : '<div class="vacio">No hay ejercicios con ese tema. Pruebe con otra palabra.</div>');
+  });
+  $('#resq').addEventListener('click', clicEj);
+  $('#b-rapido').onclick = function () { var p = EJ.lista[Math.floor(Math.random() * EJ.lista.length)]; abrirEj(p.id); };
+
+  /* ---------------- práctica ---------------- */
+  $('#selCurso').innerHTML = EJ.cursos.map(function (c) { return '<option value="' + c.id + '">Libro ' + c.n + ' · ' + esc(c.t) + '</option>'; }).join('');
+  $('#selCurso').onchange = function () { abrirCurso(this.value); };
+  function itemEj(p) { var ok = stats[p.id] && stats[p.id].ok; return '<button class="ej" data-ej="' + p.id + '"><span class="chk ' + (ok ? 'ok' : '') + '">' + (ok ? '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>' : '') + '</span><span class="tx"><b>' + esc(p.t) + '</b><span>Libro ' + EJ.curso[p.c].n + ' · ' + esc(p.tema) + '</span></span>' + dif(p.dif) + '</button>'; }
+  function clicEj(e) { var b = e.target.closest('[data-ej]'); if (b) abrirEj(b.dataset.ej); }
+  function abrirCurso(c) {
+    c = c || 'b01'; $('#selCurso').value = c; CIU.ls('curso', c);
+    var temas = {}; porCurso(c).forEach(function (p) { (temas[p.tema] = temas[p.tema] || []).push(p); });
+    $('#listaEj').innerHTML = Object.keys(temas).map(function (t) { return '<h3 class="sec">' + esc(t) + '</h3>' + temas[t].map(itemEj).join(''); }).join('') +
+      (enHub ? '<div class="btns" style="margin-top:14px"><button class="btn s" id="irLibro">Abrir el libro ' + EJ.curso[c].n + '</button></div>' : '');
+    var il = $('#irLibro'); if (il) il.onclick = function () { CIU.irLibro(c, 1); };
+    ver('practica', true); try { history.replaceState(null, '', '#curso-' + c); } catch (e) {}
+  }
+  $('#listaEj').addEventListener('click', clicEj);
+
+  /* ---------------- render de un ejercicio ---------------- */
+  function nombre(o, s) { return (o.vars[s] || [s])[0]; }
+  function htmlDatos(o) {
+    if (!o.datos || !o.datos.length) return '';
+    return '<div class="scroll"><table class="datos"><thead><tr><th>Dato</th><th>Símbolo</th><th>Valor</th><th>Unidad</th></tr></thead><tbody>' +
+      o.datos.map(function (d) { return '<tr><td>' + esc(nombre(o, d[0])) + '</td><td>' + sym(d[0]) + '</td><td>' + (Math.abs(d[1]) < 1e-3 && d[1] !== 0 ? d[1].toExponential(3) : F(d[1], d[3])) + '</td><td>' + esc(d[2] || '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+  function htmlPasos(o) {
+    return o.pasos.map(function (p, i) {
+      var h = '<div class="paso"><h4>Paso ' + (i + 1) + ' · ' + esc(p.t) + '</h4>';
+      if (p.f) {
+        h += '<div class="f">' + sym(p.f) + '</div>';
+        var ss = EJ.simbolos(p.f, o.vars);
+        if (ss.length) h += '<div class="donde"><b>Donde:</b><ul>' + ss.map(function (k) { return '<li>' + sym(k) + ' = ' + esc(o.vars[k][0]) + (o.vars[k][1] ? ' (' + esc(o.vars[k][1]) + ')' : '') + '</li>'; }).join('') + '</ul></div>';
+      }
+      if (p.s) h += '<div class="s">' + esc(p.s) + '</div>';
+      if (p.v !== undefined) h += '<div class="r">= ' + F(p.v, p.d) + ' ' + esc(p.u || '') + '</div>';
+      if (p.txt) h += '<div class="t">' + esc(p.txt) + (p.ok !== undefined ? ' <span class="' + (p.ok ? 'sem-ok' : 'sem-mal') + '">' + (p.ok ? 'Cumple' : 'No cumple') + '</span>' : '') + '</div>';
+      return h + '</div>';
+    }).join('');
+  }
+  function etiquetaRes(o, r) { return r.n || (nombre(o, r.s) + ' (' + r.s + ')'); }
+  function htmlCampos(o, pref, valores) {
+    return '<div class="resp">' + o.res.map(function (r, k) {
+      var idc = pref + k, v = valores ? (valores[k] === undefined ? '' : valores[k]) : '';
+      var lab = r.n ? esc(r.n) : esc(nombre(o, r.s)) + ' (' + sym(r.s) + ')';
+      var ctrl = r.op ? '<select id="' + idc + '"><option value="">Elija una opción</option>' + r.op.map(function (t, j) { return '<option value="' + j + '"' + (String(v) === String(j) ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>'
+        : '<input id="' + idc + '" inputmode="decimal" autocomplete="off" value="' + esc(v) + '" placeholder="">' + (r.u ? '<span class="u">' + esc(r.u) + '</span>' : '');
+      var nota = r.op ? 'Seleccione la conclusión según el criterio.' : 'Escriba el resultado en ' + (r.u || 'la unidad indicada') + (r.d !== undefined ? ', con ' + r.d + ' decimal' + (r.d === 1 ? '' : 'es') : '') + '. Se acepta ±' + ((r.tol === undefined ? 0.01 : r.tol) * 100) + ' %.';
+      return '<div class="campo"><label for="' + idc + '">' + lab + '</label><div class="fila">' + ctrl + '</div><small>' + nota + '</small><span id="' + idc + 's"></span></div>';
+    }).join('') + '</div>';
+  }
+  function leerCampos(o, pref) { return o.res.map(function (r, k) { var e = document.getElementById(pref + k); return e ? e.value : ''; }); }
+  function califica(o, vals) { return o.res.map(function (r, k) { return EJ.revisar(r, vals[k]); }); }
+  function textoCorrecto(r) { return r.op ? r.op[r.v] : F(r.v, r.d) + ' ' + (r.u || ''); }
+  function pintarSem(o, pref, res, mostrarCorrecta) {
+    o.res.forEach(function (r, k) { var e = document.getElementById(pref + k + 's'); if (!e) return; var x = res[k];
+      e.className = x === null ? 'sem-alerta' : x ? 'sem-ok' : 'sem-mal';
+      e.textContent = x === null ? 'Sin respuesta' + (mostrarCorrecta ? ' · correcta: ' + textoCorrecto(r) : '') : x ? 'Correcto' : 'Incorrecto' + (mostrarCorrecta ? ' · correcta: ' + textoCorrecto(r) : ''); });
+  }
+
+  var actual = null;
+  function abrirEj(id, seed) {
+    var p = EJ.porId[id]; if (!p) return; seed = seed === undefined ? EJ.semilla() : seed;
+    var o = EJ.instancia(id, seed); actual = o; $('#selCurso').value = p.c;
+    $('#ejercicio').innerHTML = '<div class="card"><span class="tag">Libro ' + EJ.curso[p.c].n + ' · ' + esc(EJ.curso[p.c].t) + '</span><span class="tag">' + esc(p.tema) + '</span>' + dif(p.dif) +
+      '<h2 style="margin-top:6px">' + esc(p.t) + '</h2><p class="enun">' + esc(o.enun) + '</p>' + htmlDatos(o) + '</div>' +
+      '<div class="card"><h3>Su respuesta</h3>' + htmlCampos(o, 'r') +
+      '<div class="btns"><button class="btn" id="e-comp">Comprobar</button><button class="btn s" id="e-sol">Ver solución</button><button class="btn s" id="e-nuevo">Nuevos datos</button><button class="btn s" id="e-sig">Siguiente ejercicio</button></div></div>' +
+      '<div class="card" id="e-solucion" hidden><h3>Solución paso a paso</h3>' + htmlPasos(o) +
+      '<div class="btns"><button class="btn s" id="e-inf">Exportar informe (PDF / Excel)</button></div><p class="mini">Código del ejercicio: <span class="cod">' + id + '/' + o.seed.toString(36) + '</span></p></div>';
+    $('#e-comp').onclick = function () { var res = califica(o, leerCampos(o, 'r')); pintarSem(o, 'r', res, false); var todo = res.every(function (x) { return x === true; }); if (res.some(function (x) { return x !== null; })) marca(id, todo); CIU.toast(todo ? '¡Todo correcto!' : 'Revise las respuestas marcadas'); };
+    $('#e-sol').onclick = function () { var s = $('#e-solucion'); s.hidden = false; pintarSem(o, 'r', califica(o, leerCampos(o, 'r')), true); s.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    $('#e-nuevo').onclick = function () { abrirEj(id); };
+    $('#e-sig').onclick = function () { var l = porCurso(p.c), k = l.indexOf(p); abrirEj(l[(k + 1) % l.length].id); };
+    $('#e-inf').onclick = function () { informeEj(o); };
+    ver('ejercicio', true); try { history.replaceState(null, '', '#ej-' + id); } catch (e) {}
+  }
+  $('#e-volver').onclick = function () { abrirCurso($('#selCurso').value); };
+
+  function formulaDe(o, s) { var st = o.pasos.filter(function (p) { return p.f && p.f.indexOf(s + ' =') === 0; }).pop(); return st ? st.f : ''; }
+  function pasosTexto(o) { return o.pasos.map(function (p, i) { return 'Paso ' + (i + 1) + ' · ' + p.t + ': ' + (p.f ? p.f + ' → ' : '') + (p.s ? p.s : '') + (p.v !== undefined ? ' = ' + F(p.v, p.d) + ' ' + (p.u || '') : '') + (p.txt ? ' ' + p.txt : ''); }); }
+  function informeEj(o) {
+    CIU.informe({ titulo: o.p.t, subtitulo: 'Libro ' + EJ.curso[o.p.c].n + ' · ' + EJ.curso[o.p.c].t + ' · ' + o.p.tema,
+      datos: (o.datos || []).map(function (d) { return [nombre(o, d[0]), d[0], F(d[1], d[3]), d[2] || '']; }),
+      resultados: o.res.filter(function (r) { return !r.op; }).map(function (r) { return [nombre(o, r.s), r.s, F(r.v, r.d), r.u || '', formulaDe(o, r.s)]; }),
+      verificacion: o.pasos.filter(function (p) { return p.ok !== undefined; }).map(function (p) { return [p.txt, p.ok ? 'ok' : 'mal', p.t]; }),
+      pasos: [o.enun].concat(pasosTexto(o)) });
+  }
+
+  /* ---------------- examen ---------------- */
+  var cfg = { c: [], n: 10, t: 20, d: 0 };
+  $('#exCursos').innerHTML = EJ.cursos.map(function (c, i) { return '<button class="chip" data-i="' + i + '">' + c.n + ' · ' + esc(c.t) + '</button>'; }).join('');
+  $('#exN').innerHTML = [5, 10, 15, 20].map(function (n) { return '<button class="chip" data-n="' + n + '">' + n + ' preguntas</button>'; }).join('');
+  $('#exT').innerHTML = [[0, 'Sin límite'], [10, '10 min'], [20, '20 min'], [30, '30 min'], [45, '45 min'], [60, '60 min']].map(function (t) { return '<button class="chip" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+  $('#exD').innerHTML = [[0, 'Todas'], [1, 'Básica'], [2, 'Intermedia'], [3, 'Avanzada']].map(function (t) { return '<button class="chip" data-d="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+  function pintarCfg() {
+    $$('#exCursos .chip').forEach(function (b) { b.classList.toggle('on', cfg.c.indexOf(+b.dataset.i) >= 0); });
+    $$('#exN .chip').forEach(function (b) { b.classList.toggle('on', +b.dataset.n === cfg.n); });
+    $$('#exT .chip').forEach(function (b) { b.classList.toggle('on', +b.dataset.t === cfg.t); });
+    $$('#exD .chip').forEach(function (b) { b.classList.toggle('on', +b.dataset.d === cfg.d); });
+  }
+  $('#exCursos').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b) return; var i = +b.dataset.i, k = cfg.c.indexOf(i); if (k >= 0) cfg.c.splice(k, 1); else cfg.c.push(i); pintarCfg(); };
+  $('#exN').onclick = function (e) { var b = e.target.closest('[data-n]'); if (b) { cfg.n = +b.dataset.n; pintarCfg(); } };
+  $('#exT').onclick = function (e) { var b = e.target.closest('[data-t]'); if (b) { cfg.t = +b.dataset.t; pintarCfg(); } };
+  $('#exD').onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) { cfg.d = +b.dataset.d; pintarCfg(); } };
+  pintarCfg();
+
+  /* código: semilla-n-máscaraCursos-dificultad-minutos (base 36) */
+  function codigo(x) { var m = x.c.length ? x.c.reduce(function (s, i) { return s | (1 << i); }, 0) : (1 << 19) - 1; return [x.seed.toString(36), x.n, m.toString(36), x.d, x.t].join('-'); }
+  function deCodigo(t) { var p = String(t).trim().toLowerCase().split('-'); if (p.length !== 5) return null; var seed = parseInt(p[0], 36), n = +p[1], m = parseInt(p[2], 36), d = +p[3], tt = +p[4];
+    if (!isFinite(seed) || !(n >= 1 && n <= 40) || !(m > 0) || !(d >= 0 && d <= 3) || !(tt >= 0 && tt <= 240)) return null;
+    var c = []; for (var i = 0; i < 19; i++) if (m & (1 << i)) c.push(i); if (c.length === 19) c = []; return { seed: seed >>> 0, n: n, c: c, d: d, t: tt }; }
+  function armar(x) {
+    var cur = x.c.length ? x.c.map(function (i) { return EJ.cursos[i].id; }) : EJ.cursos.map(function (c) { return c.id; });
+    var pool = EJ.lista.filter(function (p) { return cur.indexOf(p.c) >= 0 && (!x.d || p.dif === x.d); });
+    if (!pool.length) pool = EJ.lista.filter(function (p) { return cur.indexOf(p.c) >= 0; });
+    var r = EJ.rng(x.seed), orden = [], q = [];
+    /* reparte entre cursos para que no se repita el mismo tema mientras haya otros */
+    while (q.length < x.n) { if (!orden.length) orden = r.mezcla(pool); var p = orden.shift(); q.push({ id: p.id, s: (r.f() * 4294967296) >>> 0 }); }
+    return q;
+  }
+  var ex = null, reloj = null;
+  function iniciar(x) {
+    x.seed = x.seed === undefined ? EJ.semilla() : x.seed;
+    ex = { cfg: x, cod: codigo(x), q: armar(x), resp: [], i: 0, ini: Date.now(), fin: x.t ? Date.now() + x.t * 60000 : 0 };
+    ex.q.forEach(function () { ex.resp.push([]); }); guardarEx(); ver('rindiendo', true); mostrarPregunta(); arrancarReloj();
+  }
+  function guardarEx() { CIU.ls('enCurso', ex); }
+  $('#exIniciar').onclick = function () { iniciar({ c: cfg.c.slice(), n: cfg.n, t: cfg.t, d: cfg.d }); };
+  $('#exRepetir').onclick = function () { var x = deCodigo($('#exCod').value); if (!x) { $('#exCodMsg').innerHTML = '<span class="sem-mal">Código no válido</span> Revise que tenga 5 partes separadas por guiones.'; return; } $('#exCodMsg').textContent = ''; iniciar(x); };
+  function pintarPendiente() {
+    var p = CIU.ls('enCurso');
+    $('#exPendiente').innerHTML = p && p.q ? '<div class="card"><h3>Examen sin terminar</h3><p class="nota">' + p.q.length + ' preguntas · iniciado ' + new Date(p.ini).toLocaleString('es-GT') + '</p><div class="btns"><button class="btn" id="exSeguir">Continuar examen</button><button class="btn s" id="exDescartar">Descartar</button></div></div>' : '';
+    if (p && p.q) { $('#exSeguir').onclick = function () { ex = p; ver('rindiendo', true); mostrarPregunta(); arrancarReloj(); }; $('#exDescartar').onclick = function () { CIU.ls('enCurso', null); pintarPendiente(); }; }
+  }
+  function instEx(k) { return EJ.instancia(ex.q[k].id, ex.q[k].s); }
+  function guardarResp() { if (!ex || !ex.cur) return; ex.resp[ex.i] = leerCampos(ex.cur, 'x'); guardarEx(); pintarPuntos(); }
+  function respondida(k) { return (ex.resp[k] || []).some(function (v) { return v !== '' && v !== undefined; }); }
+  function pintarPuntos() { $('#exPuntos').innerHTML = ex.q.map(function (q, k) { return '<button class="' + (k === ex.i ? 'on' : respondida(k) ? 'r' : '') + '" data-k="' + k + '" aria-label="Pregunta ' + (k + 1) + '">' + (k + 1) + '</button>'; }).join(''); }
+  $('#exPuntos').onclick = function (e) { var b = e.target.closest('[data-k]'); if (b) { guardarResp(); ex.i = +b.dataset.k; mostrarPregunta(); } };
+  function mostrarPregunta() {
+    var o = instEx(ex.i); ex.cur = o; $('#exNum').textContent = (ex.i + 1) + ' de ' + ex.q.length;
+    $('#exPregunta').innerHTML = '<div class="card"><span class="tag">Libro ' + EJ.curso[o.p.c].n + ' · ' + esc(o.p.tema) + '</span>' + dif(o.p.dif) + '<h2 style="margin-top:6px">' + esc(o.p.t) + '</h2><p class="enun">' + esc(o.enun) + '</p>' + htmlDatos(o) + '</div><div class="card"><h3>Respuesta</h3>' + htmlCampos(o, 'x', ex.resp[ex.i]) + '</div>';
+    $$('#exPregunta input,#exPregunta select').forEach(function (e) { e.addEventListener('change', guardarResp); e.addEventListener('input', function () { clearTimeout(guardarResp.t); guardarResp.t = setTimeout(guardarResp, 400); }); });
+    $('#exAnt').disabled = ex.i === 0; $('#exSig').disabled = ex.i === ex.q.length - 1; $('#exConf').classList.remove('on'); pintarPuntos(); window.scrollTo(0, 0);
+  }
+  $('#exAnt').onclick = function () { guardarResp(); if (ex.i > 0) { ex.i--; mostrarPregunta(); } };
+  $('#exSig').onclick = function () { guardarResp(); if (ex.i < ex.q.length - 1) { ex.i++; mostrarPregunta(); } };
+  $('#exFin').onclick = function () { guardarResp(); var f = ex.q.filter(function (q, k) { return !respondida(k); }).length; $('#exConfTxt').textContent = f ? 'Hay ' + f + ' pregunta(s) sin responder. ¿Calificar de todos modos?' : '¿Calificar el examen ahora?'; $('#exConf').classList.add('on'); $('#exConf').scrollIntoView({ block: 'nearest' }); };
+  $('#exNo').onclick = function () { $('#exConf').classList.remove('on'); };
+  $('#exSi').onclick = function () { calificar(false); };
+  function arrancarReloj() {
+    clearInterval(reloj); var e = $('#exReloj');
+    function tic() { if (!ex) return; if (ex.fin) { var s = Math.max(0, Math.round((ex.fin - Date.now()) / 1000)); e.innerHTML = '⏱ <b>' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + '</b>'; e.style.color = s < 60 ? 'var(--bad)' : ''; if (s <= 0) { guardarResp(); calificar(true); } } else { var t = Math.round((Date.now() - ex.ini) / 1000); e.innerHTML = '⏱ ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); } }
+    tic(); reloj = setInterval(tic, 1000);
+  }
+  function calificar(porTiempo) {
+    clearInterval(reloj); if (!ex) return;
+    var det = ex.q.map(function (q, k) { var o = instEx(k), r = califica(o, ex.resp[k] || []), ok = r.filter(function (x) { return x === true; }).length; marca(q.id, ok === r.length); return { o: o, r: r, pts: ok / r.length }; });
+    var nota = det.reduce(function (s, d) { return s + d.pts; }, 0) / det.length * 100, dur = Math.round((Date.now() - ex.ini) / 1000);
+    var reg = { f: Date.now(), cod: ex.cod, n: ex.q.length, nota: nota, dur: dur, cursos: ex.cfg.c.length ? ex.cfg.c.map(function (i) { return EJ.cursos[i].n; }).join(', ') : 'Todos' };
+    var h = CIU.ls('historial') || []; h.unshift(reg); CIU.ls('historial', h.slice(0, 200)); CIU.ls('enCurso', null);
+    var fin = ex; ex = null; pintarResultado(fin, det, nota, dur, porTiempo); ver('resultado', true); try { history.replaceState(null, '', '#resultado'); } catch (e) {}
+  }
+  function mmss(s) { return Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; }
+  function pintarResultado(x, det, nota, dur, porTiempo) {
+    var ap = nota >= LIM_APROBAR;
+    $('#resultado').innerHTML = '<div class="card" style="text-align:center"><p class="nota" style="margin:0 0 6px">' + (porTiempo ? 'Se acabó el tiempo · ' : '') + x.q.length + ' preguntas · ' + mmss(dur) + '</p><div class="nota-grande">' + F(nota, 1) + '<small> / 100</small></div>' +
+      '<p style="margin:10px 0"><span class="' + (ap ? 'sem-ok' : 'sem-mal') + '">' + (ap ? 'Aprobado' : 'No aprobado') + '</span> <span class="mini">criterio: ≥ ' + LIM_APROBAR + ' puntos</span></p>' +
+      '<p class="mini">Código para repetir este mismo examen: <span class="cod">' + x.cod + '</span></p>' +
+      '<div class="btns" style="justify-content:center"><button class="btn" id="rInf">Exportar resultado</button><button class="btn s" id="rHoja">Exportar examen con solucionario</button><button class="btn s" data-ir="examen">Nuevo examen</button></div></div>' +
+      '<h3 class="sec">Revisión pregunta por pregunta</h3>' + det.map(function (d, k) {
+        var o = d.o, cls = d.pts === 1 ? 'sem-ok' : d.pts === 0 ? 'sem-mal' : 'sem-alerta';
+        return '<div class="card"><p style="margin:0 0 6px"><span class="' + cls + '">' + F(d.pts * 100 / x.q.length, 2) + ' de ' + F(100 / x.q.length, 2) + ' pts</span> <span class="mini">Pregunta ' + (k + 1) + ' · Libro ' + EJ.curso[o.p.c].n + '</span></p><h3>' + esc(o.p.t) + '</h3><p class="enun">' + esc(o.enun) + '</p>' +
+          '<div class="scroll"><table><thead><tr><th>Resultado</th><th>Su respuesta</th><th>Correcta</th><th></th></tr></thead><tbody>' + o.res.map(function (r, j) { var v = (x.resp[k] || [])[j]; var su = r.op ? (v === '' || v === undefined ? '—' : r.op[+v]) : (v === '' || v === undefined ? '—' : v + ' ' + (r.u || '')); var z = d.r[j]; return '<tr><td>' + esc(etiquetaRes(o, r)) + '</td><td>' + esc(su) + '</td><td>' + esc(textoCorrecto(r)) + '</td><td><span class="' + (z === null ? 'sem-alerta' : z ? 'sem-ok' : 'sem-mal') + '">' + (z === null ? 'Vacía' : z ? 'Bien' : 'Mal') + '</span></td></tr>'; }).join('') + '</tbody></table></div>' +
+          '<details class="sol"><summary>Ver solución paso a paso</summary><div>' + htmlPasos(o) + '</div></details></div>';
+      }).join('');
+    $('#rInf').onclick = function () {
+      CIU.informe({ titulo: 'Resultado de examen', subtitulo: 'Banco de ejercicios resueltos · cursos: ' + (x.cfg.c.length ? x.cfg.c.map(function (i) { return EJ.cursos[i].n; }).join(', ') : 'todos') + ' · código ' + x.cod,
+        datos: [['Preguntas', 'n', x.q.length, ''], ['Duración', 't', mmss(dur), ''], ['Tiempo límite', 'T', x.cfg.t ? x.cfg.t + ' min' : 'sin límite', '']],
+        resultados: [['Nota', 'N', F(nota, 1), '/100', 'N = Σ(aciertos de cada pregunta ÷ resultados pedidos) ÷ n × 100']],
+        verificacion: [['Nota ' + F(nota, 1) + ' puntos', ap ? 'ok' : 'mal', 'Aprobado con ≥ ' + LIM_APROBAR]],
+        tablas: [{ titulo: 'Detalle por pregunta', columnas: ['#', 'Libro', 'Ejercicio', 'Puntos', 'Máximo'], filas: det.map(function (d, k) { return [k + 1, EJ.curso[d.o.p.c].n, d.o.p.t, F(d.pts * 100 / x.q.length, 2), F(100 / x.q.length, 2)]; }) }] });
+    };
+    $('#rHoja').onclick = function () {
+      var pasos = []; det.forEach(function (d, k) { pasos.push('PREGUNTA ' + (k + 1) + ' · ' + d.o.p.t + ': ' + d.o.enun); pasosTexto(d.o).forEach(function (t) { pasos.push(t); }); });
+      CIU.informe({ titulo: 'Examen con solucionario', subtitulo: 'Código ' + x.cod + ' · ' + x.q.length + ' preguntas',
+        tablas: [{ titulo: 'Clave de respuestas', columnas: ['#', 'Ejercicio', 'Resultado', 'Respuesta correcta'], filas: [].concat.apply([], det.map(function (d, k) { return d.o.res.map(function (r) { return [k + 1, d.o.p.t, etiquetaRes(d.o, r), textoCorrecto(r)]; }); })) }],
+        pasos: pasos });
+    };
+  }
+
+  /* ---------------- historial / avance ---------------- */
+  function pintarHistorial() {
+    var h = CIU.ls('historial') || [], prom = h.length ? h.reduce(function (s, x) { return s + x.nota; }, 0) / h.length : null;
+    var html = '<div class="card"><h2>Mi avance</h2><div class="cif" style="margin:8px 0 0"><div>' + h.length + '<span>exámenes</span></div><div>' + (prom === null ? '—' : F(prom, 1)) + '<span>nota promedio</span></div><div>' + EJ.lista.filter(function (p) { return stats[p.id] && stats[p.id].ok; }).length + '/' + EJ.lista.length + '<span>ejercicios dominados</span></div></div></div>';
+    html += '<h3 class="sec">Avance por curso</h3><div class="card"><div class="scroll"><table><thead><tr><th>Curso</th><th>Dominados</th><th>Intentos</th><th>Aciertos</th></tr></thead><tbody>' + EJ.cursos.map(function (c) { var l = porCurso(c.id), a = avance(c.id), it = 0, ok = 0; l.forEach(function (p) { if (stats[p.id]) { it += stats[p.id].i; ok += stats[p.id].ok; } }); return '<tr><td>' + c.n + ' · ' + esc(c.t) + '</td><td>' + a[0] + ' / ' + a[1] + '</td><td>' + it + '</td><td>' + (it ? '<span class="' + (ok / it >= 0.61 ? 'sem-ok' : 'sem-mal') + '">' + F(ok / it * 100, 0) + ' %</span>' : '—') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    html += '<h3 class="sec">Exámenes</h3>' + (h.length ? '<div class="card"><div class="scroll"><table><thead><tr><th>Fecha</th><th>Cursos</th><th>Preguntas</th><th>Nota</th><th>Código</th></tr></thead><tbody>' + h.map(function (x) { return '<tr><td>' + new Date(x.f).toLocaleString('es-GT', { dateStyle: 'short', timeStyle: 'short' }) + '</td><td>' + esc(x.cursos) + '</td><td>' + x.n + '</td><td><span class="' + (x.nota >= LIM_APROBAR ? 'sem-ok' : 'sem-mal') + '">' + F(x.nota, 1) + '</span></td><td><button class="chip" data-cod="' + esc(x.cod) + '">Repetir</button></td></tr>'; }).join('') + '</tbody></table></div><div class="btns"><button class="btn s" id="hExp">Exportar historial</button><button class="btn s" id="hBorrar">Borrar historial</button></div><div class="conf" id="hConf" style="gap:8px;align-items:center;flex-wrap:wrap"><span>¿Borrar todos los exámenes y el avance?</span><button class="btn" id="hSi">Sí, borrar</button><button class="btn s" id="hNo">No</button></div></div>' : '<div class="vacio">Aún no ha hecho exámenes. Empiece en la pestaña Examen.</div>');
+    $('#historial').innerHTML = html;
+    $$('#historial [data-cod]').forEach(function (b) { b.onclick = function () { var x = deCodigo(b.dataset.cod); if (x) iniciar(x); }; });
+    var e = $('#hExp'); if (e) e.onclick = function () { CIU.informe({ titulo: 'Historial de exámenes', subtitulo: 'Banco de ejercicios resueltos', resultados: [['Nota promedio', 'N̄', F(prom, 1), '/100', 'N̄ = ΣN ÷ exámenes']], tablas: [{ titulo: 'Exámenes', columnas: ['Fecha', 'Cursos', 'Preguntas', 'Nota', 'Código'], filas: h.map(function (x) { return [new Date(x.f).toLocaleString('es-GT'), x.cursos, x.n, F(x.nota, 1), x.cod]; }) }] }); };
+    var b = $('#hBorrar'); if (b) { b.onclick = function () { $('#hConf').classList.add('on'); }; $('#hNo').onclick = function () { $('#hConf').classList.remove('on'); }; $('#hSi').onclick = function () { CIU.ls('historial', null); CIU.ls('stats', null); stats = {}; pintarHistorial(); CIU.toast('Historial borrado'); }; }
+  }
+
+  /* ---------------- arranque por ancla ---------------- */
+  function rutear() {
+    var h = decodeURIComponent((location.hash || '').slice(1));
+    if (/^curso-b\d\d$/.test(h)) return abrirCurso(h.slice(6));
+    var m = h.match(/^ej-(b\d\d-[\w-]+?)(?:\/([0-9a-z]+))?$/); if (m && EJ.porId[m[1]]) return abrirEj(m[1], m[2] ? parseInt(m[2], 36) : undefined);
+    if (/^examen-b\d\d$/.test(h)) { var i = EJ.cursos.findIndex(function (c) { return c.id === h.slice(7); }); cfg.c = i >= 0 ? [i] : []; pintarCfg(); return ver('examen', true); }
+    if (['inicio', 'practica', 'examen', 'historial'].indexOf(h) >= 0) return h === 'practica' ? abrirCurso(CIU.ls('curso') || 'b01') : ver(h, true);
+    if (h === 'rindiendo') { var p = CIU.ls('enCurso'); if (p && p.q) { ex = p; ver('rindiendo', true); mostrarPregunta(); return arrancarReloj(); } }
+    ver('inicio', true);
+  }
+  window.addEventListener('hashchange', rutear);
+  rutear();
+})();
+</script>
+</body>
+</html>
