@@ -129,6 +129,7 @@ async function pdf(inf, cab){
     y = doc.lastAutoTable.finalY + 18; };
   if (meta.length) tabla('Datos del informe', ['Campo', 'Detalle'], meta, {columnStyles:{0:{cellWidth:110, fontStyle:'bold'}}});
   if (inf.para) { doc.setFont(fuente, 'normal'); doc.setFontSize(9); doc.setTextColor(60, 60, 60); const l = doc.splitTextToSize('Para qué sirve: ' + inf.para, W - 2 * M); doc.text(l, M, y); y += l.length * 12 + 10; }
+  if (inf.base) { doc.setFont(fuente, 'normal'); doc.setFontSize(9); doc.setTextColor(60, 60, 60); const l = doc.splitTextToSize('Base teórica: ' + inf.base, W - 2 * M); doc.text(l, M, y); y += l.length * 12 + 10; }
   tabla('Datos de entrada', ['Dato', 'Símbolo', 'Valor', 'Unidad'], inf.datos, {columnStyles:{0:{cellWidth:250}, 2:{halign:'right'}}});
   tabla('Resultados', ['Resultado', 'Símbolo', 'Valor', 'Unidad', 'Fórmula'], inf.resultados, {columnStyles:{0:{cellWidth:150}, 2:{halign:'right', fontStyle:'bold'}, 4:{cellWidth:170, textColor:[90, 80, 60]}}});
   tabla('Verificación (semáforo)', ['Criterio', 'Estado', 'Detalle'], inf.verificacion.map(v => [v[0], EST[v[1]] || v[1], v[2]]), {columnStyles:{1:{cellWidth:78, halign:'center', fontStyle:'bold'}},
@@ -165,6 +166,7 @@ async function excel(inf, cab){
   const meta = [['Proyecto', cab.proyecto], ['Cliente', cab.cliente], ['Responsable', cab.responsable], ['Fecha', hoy()]].filter(x => x[1]);
   if (meta.length) { seccion('Datos del informe'); meta.forEach(([a, b]) => { ws.getCell(r, 1).value = a; ws.getCell(r, 1).font = {bold:true}; ws.mergeCells(r, 2, r, 5); ws.getCell(r, 2).value = b; [1, 2].forEach(i => borde(ws.getCell(r, i))); r++; }); r++; }
   if (inf.para) { ws.mergeCells(r, 1, r, 5); const c = ws.getCell(r, 1); c.value = 'Para qué sirve: ' + inf.para; c.alignment = {wrapText:true, vertical:'top'}; c.font = {italic:true, size:10, color:{argb:'FF555555'}}; ws.getRow(r).height = Math.max(18, Math.ceil(inf.para.length / 130) * 14); r += 2; }
+  if (inf.base) { ws.mergeCells(r, 1, r, 5); const c = ws.getCell(r, 1); c.value = 'Base teórica: ' + inf.base; c.alignment = {wrapText:true, vertical:'top'}; c.font = {italic:true, size:10, color:{argb:'FF555555'}}; ws.getRow(r).height = Math.max(18, Math.ceil(inf.base.length / 130) * 14); r += 2; }
   if (inf.datos.length) { seccion('Datos de entrada', ['Dato', 'Símbolo', 'Valor', 'Unidad', '']); inf.datos.forEach(d => filaT(d.concat(''))); r++; }
   if (inf.resultados.length) { seccion('Resultados', ['Resultado', 'Símbolo', 'Valor', 'Unidad', 'Fórmula']); inf.resultados.forEach(d => filaT(d, {bold:true})); r++; }
   if (inf.verificacion.length) { seccion('Verificación (semáforo)', ['Criterio', 'Estado', 'Detalle', '', '']);

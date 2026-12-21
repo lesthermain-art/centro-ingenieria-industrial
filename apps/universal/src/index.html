@@ -469,7 +469,7 @@ $('#c-inf').onclick = () => {
 const calcPorCodigo = (code, k) => { const ok = c => !k || c.k === k; return CALCS.find(c => c.code === code && ok(c)) || CALCS.find(c => nz(c.code).trim() === nz(code).trim() && ok(c)) || (k ? calcPorCodigo(code) : null); };
 window.CIU_HUB = {
  toast, informe:o => CIU_INFORME.abrir(Object.assign({subtitulo:modAct ? modAct.t : ''}, o)),
- irCalc:(code, k) => { const c = calcPorCodigo(String(code), k ? String(k) : ''); if (c) abrirCalc(c); else toast('No encontré la calculadora ' + code); },
+ irCalc:(code, k) => { code = String(code); if (!k && code.includes('|')) [k, code] = code.split('|'); const c = calcPorCodigo(code, k ? String(k) : ''); if (c) abrirCalc(c); else toast('No encontré la calculadora ' + code); },
  irLibro:(b, p) => { if (LIB[b]) ir('l-' + b + '-p' + (+p || 1)); else toast('No encontré ese libro'); }
 };
 
