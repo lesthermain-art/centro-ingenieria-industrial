@@ -1,0 +1,12 @@
+{"id":"tablero","t":"Tablero de planta diario","s":"OEE, producción contra plan, paros y semáforos por turno y línea, desde el celular",
+ "icono":"pro","orden":2,
+ "buscar":[
+  {"t":"Tablero de planta del día","k":"tablero kpi indicadores planta turno linea dashboard","h":"#tablero"},
+  {"t":"Registrar turno: producción, plan y paros","k":"registro captura produccion piezas defectuosas paro turno","h":"#registrar"},
+  {"t":"OEE del turno (disponibilidad, rendimiento, calidad)","k":"oee eficiencia global equipo disponibilidad rendimiento calidad nakajima","h":"#registrar"},
+  {"t":"Producción contra plan","k":"cumplimiento del plan programa real vs plan","h":"#tablero"},
+  {"t":"Pareto de paros","k":"paros tiempos muertos causas pareto 80 20 averias","h":"#tablero"},
+  {"t":"MTTR y MTBF de la línea","k":"tiempo medio reparacion entre fallas mantenimiento","h":"#tablero"},
+  {"t":"Historial de turnos","k":"historial registros tendencia oee por dia","h":"#historial"},
+  {"t":"Teoría del OEE y las seis grandes pérdidas","k":"teoria formulas oee seis grandes perdidas iso 22400","h":"#guia"}
+ ]}

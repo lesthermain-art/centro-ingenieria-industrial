@@ -10,7 +10,7 @@
     id: id,
     ls: function(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ciu:' + id + ':' + k) || 'null'); if (v === null) localStorage.removeItem('ciu:' + id + ':' + k); else localStorage.setItem('ciu:' + id + ':' + k, JSON.stringify(v)); } catch (e) { return null; } },
     informe: function(o){ if (hub) return hub.informe(o); toast('Abra el módulo desde la app para exportar el informe'); },
-    irCalc: function(c){ if (hub) hub.irCalc(c); },
+    irCalc: function(c, pagina){ if (hub) hub.irCalc(c, pagina); },
     irLibro: function(b, p){ if (hub) hub.irLibro(b, p || 1); },
     toast: toast
   };

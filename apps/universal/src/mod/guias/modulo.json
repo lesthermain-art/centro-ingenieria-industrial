@@ -1,0 +1,1429 @@
+{
+ "id": "guias",
+ "t": "Guías de bolsillo",
+ "s": "264 fórmulas clave de los 19 libros, con «donde» y valores guía",
+ "icono": "M6 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M9 7h6M9 11h6",
+ "orden": 4,
+ "buscar": [
+  {
+   "t": "Guías de bolsillo: todas las fórmulas clave",
+   "k": "formulario resumen formulas donde variables unidades",
+   "h": "#inicio"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 1 · Solucionario del ingeniero industrial",
+   "k": "formulas Gestión, planilla, finanzas, producción, seguridad y logística · Guatemala",
+   "h": "#b01"
+  },
+  {
+   "t": "Cuota patronal (fórmula, Libro 1)",
+   "k": "C_pat = 0.1267 · S Planilla y prestaciones (Guatemala)",
+   "h": "#b01-0-0"
+  },
+  {
+   "t": "Cuota laboral IGSS (fórmula, Libro 1)",
+   "k": "C_lab = 0.0483 · S Planilla y prestaciones (Guatemala)",
+   "h": "#b01-0-1"
+  },
+  {
+   "t": "Aguinaldo o Bono 14 proporcional (fórmula, Libro 1)",
+   "k": "P = Sp · d/365 Planilla y prestaciones (Guatemala)",
+   "h": "#b01-0-2"
+  },
+  {
+   "t": "Indemnización por tiempo de servicio (fórmula, Libro 1)",
+   "k": "I = S6 · (1 + 1/6 + 1/6) · D/365 Planilla y prestaciones (Guatemala)",
+   "h": "#b01-0-3"
+  },
+  {
+   "t": "Vacaciones pendientes (fórmula, Libro 1)",
+   "k": "V = S/30 · dv Planilla y prestaciones (Guatemala)",
+   "h": "#b01-0-4"
+  },
+  {
+   "t": "Horas extra (fórmula, Libro 1)",
+   "k": "HE = S/(30 · hj) · 1.5 · he Planilla y prestaciones (Guatemala)",
+   "h": "#b01-0-5"
+  },
+  {
+   "t": "ISR del asalariado (anual) (fórmula, Libro 1)",
+   "k": "RI = Y − DP − IGSS − IVA_pl ; ISR = 0.05·RI  si RI ≤ 300 000;  15 000 + 0.07·(RI − 300 000)  si RI > 300 000 Planilla y prestaciones (Guatemala)",
+   "h": "#b01-0-6"
+  },
+  {
+   "t": "Liquidez corriente (fórmula, Libro 1)",
+   "k": "LC = AC/PC Contabilidad y finanzas",
+   "h": "#b01-1-0"
+  },
+  {
+   "t": "Prueba ácida (fórmula, Libro 1)",
+   "k": "PA = (AC − Inv)/PC Contabilidad y finanzas",
+   "h": "#b01-1-1"
+  },
+  {
+   "t": "Endeudamiento (fórmula, Libro 1)",
+   "k": "E = PT/AT · 100 Contabilidad y finanzas",
+   "h": "#b01-1-2"
+  },
+  {
+   "t": "Rentabilidad sobre patrimonio (fórmula, Libro 1)",
+   "k": "ROE = UN/PAT · 100 Contabilidad y finanzas",
+   "h": "#b01-1-3"
+  },
+  {
+   "t": "Punto de equilibrio (fórmula, Libro 1)",
+   "k": "Qe = CF/(P − CVu) Contabilidad y finanzas",
+   "h": "#b01-1-4"
+  },
+  {
+   "t": "Valor futuro con interés compuesto (fórmula, Libro 1)",
+   "k": "F = P · (1 + i)^n Contabilidad y finanzas",
+   "h": "#b01-1-5"
+  },
+  {
+   "t": "Productividad parcial (fórmula, Libro 1)",
+   "k": "Pr = (Producción)/(Recurso empleado) Producción, calidad y logística",
+   "h": "#b01-2-0"
+  },
+  {
+   "t": "Eficiencia general de los equipos (fórmula, Libro 1)",
+   "k": "OEE = D · R · C Producción, calidad y logística",
+   "h": "#b01-2-1"
+  },
+  {
+   "t": "Tiempo estándar (fórmula, Libro 1)",
+   "k": "TE = TO · V/100 · (1 + S) Producción, calidad y logística",
+   "h": "#b01-2-2"
+  },
+  {
+   "t": "Lote económico (fórmula, Libro 1)",
+   "k": "EOQ = √((2 · D · S)/H) Producción, calidad y logística",
+   "h": "#b01-2-3"
+  },
+  {
+   "t": "Punto de reorden (fórmula, Libro 1)",
+   "k": "ROP = d · L + SS Producción, calidad y logística",
+   "h": "#b01-2-4"
+  },
+  {
+   "t": "Índice de frecuencia de accidentes (fórmula, Libro 1)",
+   "k": "IF = (N · 10^6)/HHT Producción, calidad y logística",
+   "h": "#b01-2-5"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 2 · Física e ingeniería aplicada",
+   "k": "formulas Mecánica, fluidos, calor, electricidad, materiales y máquinas con aplicación en planta",
+   "h": "#b02"
+  },
+  {
+   "t": "Segunda ley de Newton (fórmula, Libro 2)",
+   "k": "F = m · a Mecánica y máquinas",
+   "h": "#b02-0-0"
+  },
+  {
+   "t": "Trabajo y potencia (fórmula, Libro 2)",
+   "k": "W = F · d · cos θ ; P = W/t Mecánica y máquinas",
+   "h": "#b02-0-1"
+  },
+  {
+   "t": "Energía cinética y potencial (fórmula, Libro 2)",
+   "k": "Ec = 1/2 m v^2 ; Ep = m g h Mecánica y máquinas",
+   "h": "#b02-0-2"
+  },
+  {
+   "t": "Potencia en un eje (fórmula, Libro 2)",
+   "k": "P = (T · n)/(9 550) Mecánica y máquinas",
+   "h": "#b02-0-3"
+  },
+  {
+   "t": "Relación de transmisión (fórmula, Libro 2)",
+   "k": "i = n1/n2 = D2/D1 = Z2/Z1 Mecánica y máquinas",
+   "h": "#b02-0-4"
+  },
+  {
+   "t": "Velocidad tangencial (fórmula, Libro 2)",
+   "k": "v = (π · D · n)/60 Mecánica y máquinas",
+   "h": "#b02-0-5"
+  },
+  {
+   "t": "Fricción (fórmula, Libro 2)",
+   "k": "Fr = μ · N Mecánica y máquinas",
+   "h": "#b02-0-6"
+  },
+  {
+   "t": "Presión hidrostática (fórmula, Libro 2)",
+   "k": "p = ρ · g · h Fluidos",
+   "h": "#b02-1-0"
+  },
+  {
+   "t": "Continuidad (fórmula, Libro 2)",
+   "k": "Q = A · v = A1v1 = A2v2 Fluidos",
+   "h": "#b02-1-1"
+  },
+  {
+   "t": "Bernoulli con pérdidas (fórmula, Libro 2)",
+   "k": "p1/ρg + (v1^2)/2g + z1 + Hb = p2/ρg + (v2^2)/2g + z2 + hf Fluidos",
+   "h": "#b02-1-2"
+  },
+  {
+   "t": "Número de Reynolds (fórmula, Libro 2)",
+   "k": "Re = (ρ · v · D)/μ Fluidos",
+   "h": "#b02-1-3"
+  },
+  {
+   "t": "Darcy-Weisbach (fórmula, Libro 2)",
+   "k": "hf = f · L/D · (v^2)/2g Fluidos",
+   "h": "#b02-1-4"
+  },
+  {
+   "t": "Potencia hidráulica de una bomba (fórmula, Libro 2)",
+   "k": "P = (ρ · g · Q · H)/η Fluidos",
+   "h": "#b02-1-5"
+  },
+  {
+   "t": "Calor sensible (fórmula, Libro 2)",
+   "k": "Q = m · c · ΔT Calor y termodinámica",
+   "h": "#b02-2-0"
+  },
+  {
+   "t": "Conducción (Fourier) (fórmula, Libro 2)",
+   "k": "q = (k · A · ΔT)/e Calor y termodinámica",
+   "h": "#b02-2-1"
+  },
+  {
+   "t": "Convección y radiación (fórmula, Libro 2)",
+   "k": "qc = h · A · ΔT ; qr = ε · σ · A · (Ts^4 − Ta^4) Calor y termodinámica",
+   "h": "#b02-2-2"
+  },
+  {
+   "t": "Dilatación lineal (fórmula, Libro 2)",
+   "k": "ΔL = α · L0 · ΔT Calor y termodinámica",
+   "h": "#b02-2-3"
+  },
+  {
+   "t": "Gas ideal (fórmula, Libro 2)",
+   "k": "p · V = n · R · T Calor y termodinámica",
+   "h": "#b02-2-4"
+  },
+  {
+   "t": "Eficiencia de Carnot y COP (fórmula, Libro 2)",
+   "k": "ηC = 1 − Tf/Tc ; COP = Qf/W Calor y termodinámica",
+   "h": "#b02-2-5"
+  },
+  {
+   "t": "Ley de Ohm y potencia (fórmula, Libro 2)",
+   "k": "V = I · R ; P = V · I = I^2R Electricidad y materiales",
+   "h": "#b02-3-0"
+  },
+  {
+   "t": "Resistencia de un conductor (fórmula, Libro 2)",
+   "k": "R = (ρ · L)/A Electricidad y materiales",
+   "h": "#b02-3-1"
+  },
+  {
+   "t": "Resistencias en serie y en paralelo (fórmula, Libro 2)",
+   "k": "Rs = ΣRi ; 1/Rp = Σ1/Ri Electricidad y materiales",
+   "h": "#b02-3-2"
+  },
+  {
+   "t": "Esfuerzo y deformación (fórmula, Libro 2)",
+   "k": "σ = F/A ; ε = ΔL/L ; E = σ/ε Electricidad y materiales",
+   "h": "#b02-3-3"
+  },
+  {
+   "t": "Factor de seguridad (fórmula, Libro 2)",
+   "k": "FS = σy/(σ_trabajo) Electricidad y materiales",
+   "h": "#b02-3-4"
+  },
+  {
+   "t": "Flecha de viga simplemente apoyada (fórmula, Libro 2)",
+   "k": "δ = (P · L^3)/(48 · E · I) Electricidad y materiales",
+   "h": "#b02-3-5"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 3 · Energía eléctrica industrial",
+   "k": "formulas Tarifas, conductores, protecciones, tierra, motores, factor de potencia y solar · Guatemala",
+   "h": "#b03"
+  },
+  {
+   "t": "Potencia activa trifásica (fórmula, Libro 3)",
+   "k": "P = √(3) · VL · I · FP Potencia y corriente",
+   "h": "#b03-0-0"
+  },
+  {
+   "t": "Triángulo de potencias (fórmula, Libro 3)",
+   "k": "S = √(P^2 + Q^2) ; FP = P/S Potencia y corriente",
+   "h": "#b03-0-1"
+  },
+  {
+   "t": "Corriente de un motor trifásico (fórmula, Libro 3)",
+   "k": "I = (P_hp · 746)/(√(3) · V · η · FP) Potencia y corriente",
+   "h": "#b03-0-2"
+  },
+  {
+   "t": "Demanda máxima (fórmula, Libro 3)",
+   "k": "D_máx = Σ P_inst · FD Potencia y corriente",
+   "h": "#b03-0-3"
+  },
+  {
+   "t": "Capacidad del transformador (fórmula, Libro 3)",
+   "k": "ST = (D_máx)/FP · (1 + r) Potencia y corriente",
+   "h": "#b03-0-4"
+  },
+  {
+   "t": "Corriente de diseño del circuito de un motor (fórmula, Libro 3)",
+   "k": "Id = 1.25 · I_pc Conductores y protecciones",
+   "h": "#b03-1-0"
+  },
+  {
+   "t": "Caída de tensión trifásica (fórmula, Libro 3)",
+   "k": "ΔV = √(3) · I · L · (R cos φ + X sen φ) ; ΔV% = ΔV/VL · 100 Conductores y protecciones",
+   "h": "#b03-1-1"
+  },
+  {
+   "t": "Caída de tensión monofásica (fórmula, Libro 3)",
+   "k": "ΔV = 2 · I · L · R Conductores y protecciones",
+   "h": "#b03-1-2"
+  },
+  {
+   "t": "Corriente de cortocircuito en el secundario (fórmula, Libro 3)",
+   "k": "I_cc = (ST · 1 000)/(√(3) · VL · Z%/100) Conductores y protecciones",
+   "h": "#b03-1-3"
+  },
+  {
+   "t": "Regulación de tensión (NTSD) (fórmula, Libro 3)",
+   "k": "ΔV% = (V_medida − V_nominal)/(V_nominal) · 100 Conductores y protecciones",
+   "h": "#b03-1-4"
+  },
+  {
+   "t": "Banco de capacitores (fórmula, Libro 3)",
+   "k": "Qc = P · (tan φ1 − tan φ2) Factor de potencia, tierra y energía",
+   "h": "#b03-2-0"
+  },
+  {
+   "t": "Resistencia de una varilla de tierra (Dwight) (fórmula, Libro 3)",
+   "k": "R = ρ/(2π L) · [ln(4L)/a − 1] Factor de potencia, tierra y energía",
+   "h": "#b03-2-1"
+  },
+  {
+   "t": "Energía consumida (fórmula, Libro 3)",
+   "k": "E = P · h · FC Factor de potencia, tierra y energía",
+   "h": "#b03-2-2"
+  },
+  {
+   "t": "Número de paneles solares (fórmula, Libro 3)",
+   "k": "N = Ed/(HSP · Pp · PR) Factor de potencia, tierra y energía",
+   "h": "#b03-2-3"
+  },
+  {
+   "t": "Alumbrado por el método de lúmenes (fórmula, Libro 3)",
+   "k": "N = (E · A)/(Φ · CU · FM) Factor de potencia, tierra y energía",
+   "h": "#b03-2-4"
+  },
+  {
+   "t": "Arranque estrella-triángulo (fórmula, Libro 3)",
+   "k": "IY = IΔ/3 ; TY = TΔ/3 Factor de potencia, tierra y energía",
+   "h": "#b03-2-5"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 4 · Diseño de plantas industriales",
+   "k": "formulas Localización, distribución, almacenes, naves, servicios y evacuación",
+   "h": "#b04"
+  },
+  {
+   "t": "Centro de gravedad (fórmula, Libro 4)",
+   "k": "X = (Σ xi · Vi)/(Σ Vi) ; Y = (Σ yi · Vi)/(Σ Vi) Localización",
+   "h": "#b04-0-0"
+  },
+  {
+   "t": "Factores ponderados (fórmula, Libro 4)",
+   "k": "Pj = Σ wi · c_ij Localización",
+   "h": "#b04-0-1"
+  },
+  {
+   "t": "Carga-distancia (fórmula, Libro 4)",
+   "k": "LD = Σ l_ij · d_ij Localización",
+   "h": "#b04-0-2"
+  },
+  {
+   "t": "Superficie de gravitación (fórmula, Libro 4)",
+   "k": "Sg = Ss · N Distribución en planta (Guerchet)",
+   "h": "#b04-1-0"
+  },
+  {
+   "t": "Superficie de evolución (fórmula, Libro 4)",
+   "k": "Se = (Ss + Sg) · k ; k = (h_EM)/(2 · h_EE) Distribución en planta (Guerchet)",
+   "h": "#b04-1-1"
+  },
+  {
+   "t": "Superficie total (fórmula, Libro 4)",
+   "k": "ST = n · (Ss + Sg + Se) Distribución en planta (Guerchet)",
+   "h": "#b04-1-2"
+  },
+  {
+   "t": "Posiciones de rack (fórmula, Libro 4)",
+   "k": "Np = (I_máx)/up Almacenes, servicios y evacuación",
+   "h": "#b04-2-0"
+  },
+  {
+   "t": "Número de andenes (fórmula, Libro 4)",
+   "k": "Na = (Ch · tc)/(60 · η) Almacenes, servicios y evacuación",
+   "h": "#b04-2-1"
+  },
+  {
+   "t": "Ventilación por renovaciones (fórmula, Libro 4)",
+   "k": "Q = (V · ACH)/60 Almacenes, servicios y evacuación",
+   "h": "#b04-2-2"
+  },
+  {
+   "t": "Escorrentía pluvial (método racional) (fórmula, Libro 4)",
+   "k": "Q = (C · I · A)/360 Almacenes, servicios y evacuación",
+   "h": "#b04-2-3"
+  },
+  {
+   "t": "Carga de ocupantes (fórmula, Libro 4)",
+   "k": "O = A/f Almacenes, servicios y evacuación",
+   "h": "#b04-2-4"
+  },
+  {
+   "t": "Ancho de salidas (fórmula, Libro 4)",
+   "k": "W = O · ks Almacenes, servicios y evacuación",
+   "h": "#b04-2-5"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 5 · Pozos mecánicos y artesanales",
+   "k": "formulas Demanda, hidrogeología, diseño, bomba, motor, cable y costos · Guatemala",
+   "h": "#b05"
+  },
+  {
+   "t": "Caudal medio diario (fórmula, Libro 5)",
+   "k": "Qm = (P · dot)/(86 400) Demanda y acuífero",
+   "h": "#b05-0-0"
+  },
+  {
+   "t": "Caudal de bombeo (fórmula, Libro 5)",
+   "k": "Qb = Qm · FMD · 24/tb Demanda y acuífero",
+   "h": "#b05-0-1"
+  },
+  {
+   "t": "Caudal específico (fórmula, Libro 5)",
+   "k": "q = Q/s Demanda y acuífero",
+   "h": "#b05-0-2"
+  },
+  {
+   "t": "Transmisividad (Cooper-Jacob) (fórmula, Libro 5)",
+   "k": "T = (2.3 · Q)/(4π · Δs) Demanda y acuífero",
+   "h": "#b05-0-3"
+  },
+  {
+   "t": "Longitud mínima de rejilla (fórmula, Libro 5)",
+   "k": "Lr = Q/(Aa · ve · 0.5) Diseño del pozo",
+   "h": "#b05-1-0"
+  },
+  {
+   "t": "Velocidad de enfriamiento del motor (fórmula, Libro 5)",
+   "k": "v = Q/(π/4(Dc^2 − Dm^2)) Diseño del pozo",
+   "h": "#b05-1-1"
+  },
+  {
+   "t": "Desinfección con cloro (fórmula, Libro 5)",
+   "k": "m = (V · C)/(10 · %Cl) Diseño del pozo",
+   "h": "#b05-1-2"
+  },
+  {
+   "t": "Carga dinámica total (fórmula, Libro 5)",
+   "k": "CDT = ND + hf + h_acc + pd/9.81 + Δz Hidráulica y equipo de bombeo",
+   "h": "#b05-2-0"
+  },
+  {
+   "t": "Hazen-Williams (fórmula, Libro 5)",
+   "k": "hf = (10.67 · L · Q^(1.852))/(C^(1.852) · D^(4.87)) Hidráulica y equipo de bombeo",
+   "h": "#b05-2-1"
+  },
+  {
+   "t": "Potencia de la bomba (fórmula, Libro 5)",
+   "k": "P = (Q · CDT)/(76 · η) Hidráulica y equipo de bombeo",
+   "h": "#b05-2-2"
+  },
+  {
+   "t": "Caída de tensión en el cable sumergible (fórmula, Libro 5)",
+   "k": "ΔV% = (√(3) · I · L · R)/V · 100 Hidráulica y equipo de bombeo",
+   "h": "#b05-2-3"
+  },
+  {
+   "t": "Costo de energía de bombeo (fórmula, Libro 5)",
+   "k": "CE = (0.746 · P)/ηm · h · t Hidráulica y equipo de bombeo",
+   "h": "#b05-2-4"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 6 · Variadores, tableros y PLC para bombeo",
+   "k": "formulas Motor a frecuencia variable, leyes de afinidad, PID, golpe de ariete y arranques",
+   "h": "#b06"
+  },
+  {
+   "t": "Velocidad síncrona (fórmula, Libro 6)",
+   "k": "ns = (120 · f)/p Motor de inducción",
+   "h": "#b06-0-0"
+  },
+  {
+   "t": "Deslizamiento (fórmula, Libro 6)",
+   "k": "s = (ns − n)/ns · 100 Motor de inducción",
+   "h": "#b06-0-1"
+  },
+  {
+   "t": "Relación V/f constante (fórmula, Libro 6)",
+   "k": "V/f = Vn/fn Motor de inducción",
+   "h": "#b06-0-2"
+  },
+  {
+   "t": "Par nominal (fórmula, Libro 6)",
+   "k": "Tn = (9 550 · P)/n Motor de inducción",
+   "h": "#b06-0-3"
+  },
+  {
+   "t": "Leyes de afinidad (fórmula, Libro 6)",
+   "k": "Q2/Q1 = n2/n1 ; H2/H1 = (n2/n1)^2 ; P2/P1 = (n2/n1)^3 Bomba con variador",
+   "h": "#b06-1-0"
+  },
+  {
+   "t": "Frecuencia mínima con carga estática (fórmula, Libro 6)",
+   "k": "f_mín = fn · √((H_est)/H0) Bomba con variador",
+   "h": "#b06-1-1"
+  },
+  {
+   "t": "Ahorro de energía con variador (fórmula, Libro 6)",
+   "k": "AE = (P1 − P2) · h · t Bomba con variador",
+   "h": "#b06-1-2"
+  },
+  {
+   "t": "Sobrepresión de Joukowsky (fórmula, Libro 6)",
+   "k": "ΔH = (a · Δv)/g Golpe de ariete, tanque y tablero",
+   "h": "#b06-2-0"
+  },
+  {
+   "t": "Tiempo crítico de cierre (fórmula, Libro 6)",
+   "k": "Tc = (2 · L)/a Golpe de ariete, tanque y tablero",
+   "h": "#b06-2-1"
+  },
+  {
+   "t": "Volumen del tanque de presión (fórmula, Libro 6)",
+   "k": "VT = (Q · tm)/FA ; FA = (p_off − p_on)/(p_off + p_atm) Golpe de ariete, tanque y tablero",
+   "h": "#b06-2-2"
+  },
+  {
+   "t": "Selección del variador (fórmula, Libro 6)",
+   "k": "I_VFD ≥ 1.1 · In Golpe de ariete, tanque y tablero",
+   "h": "#b06-2-3"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 7 · Mantenimiento industrial",
+   "k": "formulas Indicadores, confiabilidad, Weibull, rodamientos, vibraciones, aislamiento y costos",
+   "h": "#b07"
+  },
+  {
+   "t": "Tiempo medio entre fallas (fórmula, Libro 7)",
+   "k": "MTBF = TO/Nf Indicadores",
+   "h": "#b07-0-0"
+  },
+  {
+   "t": "Tiempo medio para reparar (fórmula, Libro 7)",
+   "k": "MTTR = (Σ tr)/Nf Indicadores",
+   "h": "#b07-0-1"
+  },
+  {
+   "t": "Disponibilidad inherente (fórmula, Libro 7)",
+   "k": "A = MTBF/(MTBF + MTTR) · 100 Indicadores",
+   "h": "#b07-0-2"
+  },
+  {
+   "t": "Cumplimiento del preventivo (fórmula, Libro 7)",
+   "k": "CP = (OT_ejec)/(OT_prog) · 100 Indicadores",
+   "h": "#b07-0-3"
+  },
+  {
+   "t": "Backlog (fórmula, Libro 7)",
+   "k": "B = (HH_pend)/(HH_disp) Indicadores",
+   "h": "#b07-0-4"
+  },
+  {
+   "t": "Confiabilidad exponencial (fórmula, Libro 7)",
+   "k": "R(t) = e^(−λt) ; λ = 1/MTBF Confiabilidad",
+   "h": "#b07-1-0"
+  },
+  {
+   "t": "Confiabilidad de Weibull (fórmula, Libro 7)",
+   "k": "R(t) = e^(−(t/η)^β) Confiabilidad",
+   "h": "#b07-1-1"
+  },
+  {
+   "t": "Sistemas en serie y en paralelo (fórmula, Libro 7)",
+   "k": "Rs = Π Ri ; Rp = 1 − Π(1 − Ri) Confiabilidad",
+   "h": "#b07-1-2"
+  },
+  {
+   "t": "Número de prioridad de riesgo (AMEF) (fórmula, Libro 7)",
+   "k": "NPR = S · O · D Confiabilidad",
+   "h": "#b07-1-3"
+  },
+  {
+   "t": "Vida nominal de un rodamiento (fórmula, Libro 7)",
+   "k": "L_10h = (10^6)/(60 · n) · (C/P)^p Rodamientos, vibraciones y pruebas",
+   "h": "#b07-2-0"
+  },
+  {
+   "t": "Cantidad de grasa de reengrase (fórmula, Libro 7)",
+   "k": "G = 0.005 · D · B Rodamientos, vibraciones y pruebas",
+   "h": "#b07-2-1"
+  },
+  {
+   "t": "Desbalance residual permitido (fórmula, Libro 7)",
+   "k": "U = (9 549 · G · m)/n Rodamientos, vibraciones y pruebas",
+   "h": "#b07-2-2"
+  },
+  {
+   "t": "Índice de polarización (fórmula, Libro 7)",
+   "k": "IP = (R_10)/R1 Rodamientos, vibraciones y pruebas",
+   "h": "#b07-2-3"
+  },
+  {
+   "t": "Severidad de vibración (fórmula, Libro 7)",
+   "k": "v_RMS = (v_pico)/(√(2)) Rodamientos, vibraciones y pruebas",
+   "h": "#b07-2-4"
+  },
+  {
+   "t": "Costo de una falla (fórmula, Libro 7)",
+   "k": "Cf = C_MO + C_rep + tp · Cp Costos",
+   "h": "#b07-3-0"
+  },
+  {
+   "t": "Costo anual equivalente para reemplazo (fórmula, Libro 7)",
+   "k": "CAE = (I − VR) · (i(1+i)^n)/((1+i)^n − 1) + VR · i + CO Costos",
+   "h": "#b07-3-1"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 8 · Calidad y Six Sigma",
+   "k": "formulas Estadística, control estadístico, capacidad, Six Sigma, medición y muestreo",
+   "h": "#b08"
+  },
+  {
+   "t": "Media y desviación estándar (fórmula, Libro 8)",
+   "k": "x̄ = (Σ xi)/n ; s = √((Σ(xi − x̄)^2)/(n − 1)) Estadística básica",
+   "h": "#b08-0-0"
+  },
+  {
+   "t": "Tamaño de muestra para estimar una media (fórmula, Libro 8)",
+   "k": "n = ((Z · σ)/E)^2 Estadística básica",
+   "h": "#b08-0-1"
+  },
+  {
+   "t": "Intervalo de confianza de la media (fórmula, Libro 8)",
+   "k": "x̄ ± t_α/2, n−1 · s/(√(n)) Estadística básica",
+   "h": "#b08-0-2"
+  },
+  {
+   "t": "Carta X̄-R (fórmula, Libro 8)",
+   "k": "LC_X̄ = X̿ ± A2 · R̄ ; LCSR = D4 · R̄ ; LCIR = D3 · R̄ Cartas de control",
+   "h": "#b08-1-0"
+  },
+  {
+   "t": "Desviación estándar estimada (fórmula, Libro 8)",
+   "k": "σ̂ = (R̄)/d2 Cartas de control",
+   "h": "#b08-1-1"
+  },
+  {
+   "t": "Carta p (fracción defectuosa) (fórmula, Libro 8)",
+   "k": "LC = p̄ ± 3 · √((p̄(1 − p̄))/n) Cartas de control",
+   "h": "#b08-1-2"
+  },
+  {
+   "t": "Carta c (defectos por unidad) (fórmula, Libro 8)",
+   "k": "LC = c̄ ± 3 · √(c̄) Cartas de control",
+   "h": "#b08-1-3"
+  },
+  {
+   "t": "Índice Cp (fórmula, Libro 8)",
+   "k": "Cp = (LES − LEI)/6σ Capacidad del proceso",
+   "h": "#b08-2-0"
+  },
+  {
+   "t": "Índice Cpk (fórmula, Libro 8)",
+   "k": "C_pk = mín((LES − μ)/3σ, (μ − LEI)/3σ) Capacidad del proceso",
+   "h": "#b08-2-1"
+  },
+  {
+   "t": "Defectos por millón de oportunidades (fórmula, Libro 8)",
+   "k": "DPMO = (D · 10^6)/(N · O) Capacidad del proceso",
+   "h": "#b08-2-2"
+  },
+  {
+   "t": "Nivel sigma (fórmula, Libro 8)",
+   "k": "Zc = Z_(1 − DPMO/10^6) + 1.5 Capacidad del proceso",
+   "h": "#b08-2-3"
+  },
+  {
+   "t": "Rendimiento encadenado (fórmula, Libro 8)",
+   "k": "RTY = Π Yi Capacidad del proceso",
+   "h": "#b08-2-4"
+  },
+  {
+   "t": "Repetibilidad y reproducibilidad (fórmula, Libro 8)",
+   "k": "%GRR = (σ_GRR)/(σ_total) · 100 ; σ_GRR = √(σ_EV^2 + σ_AV^2) Medición, costos y muestreo",
+   "h": "#b08-3-0"
+  },
+  {
+   "t": "Costo total de la calidad (fórmula, Libro 8)",
+   "k": "COQ = CP + CE + C_FI + C_FE Medición, costos y muestreo",
+   "h": "#b08-3-1"
+  },
+  {
+   "t": "Probabilidad de aceptación de un lote (fórmula, Libro 8)",
+   "k": "Pa = Σ_d=0^c (n!)/(d!(n − d)!) p^d(1 − p)^(n−d) Medición, costos y muestreo",
+   "h": "#b08-3-2"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 9 · Lean Manufacturing",
+   "k": "formulas Takt, Little, VSM, OEE, balanceo, kanban, SMED y flujo",
+   "h": "#b09"
+  },
+  {
+   "t": "Takt time (fórmula, Libro 9)",
+   "k": "T_takt = TD/D Ritmo y flujo",
+   "h": "#b09-0-0"
+  },
+  {
+   "t": "Ley de Little (fórmula, Libro 9)",
+   "k": "WIP = TH · LT Ritmo y flujo",
+   "h": "#b09-0-1"
+  },
+  {
+   "t": "Eficiencia del ciclo del proceso (fórmula, Libro 9)",
+   "k": "PCE = (T_VA)/LT · 100 Ritmo y flujo",
+   "h": "#b09-0-2"
+  },
+  {
+   "t": "Pitch (fórmula, Libro 9)",
+   "k": "Pitch = T_takt · n_emp Ritmo y flujo",
+   "h": "#b09-0-3"
+  },
+  {
+   "t": "OEE (fórmula, Libro 9)",
+   "k": "OEE = D · R · C Equipos y trabajo",
+   "h": "#b09-1-0"
+  },
+  {
+   "t": "Operadores necesarios (fórmula, Libro 9)",
+   "k": "N = (Σ TC)/(T_takt) Equipos y trabajo",
+   "h": "#b09-1-1"
+  },
+  {
+   "t": "Eficiencia del balanceo (fórmula, Libro 9)",
+   "k": "Eb = (Σ ti)/(N · TC_máx) · 100 Equipos y trabajo",
+   "h": "#b09-1-2"
+  },
+  {
+   "t": "Reducción del cambio (SMED) (fórmula, Libro 9)",
+   "k": "%R = (T_antes − T_después)/(T_antes) · 100 Equipos y trabajo",
+   "h": "#b09-1-3"
+  },
+  {
+   "t": "Número de kanbans (fórmula, Libro 9)",
+   "k": "N = (D · L · (1 + α))/C Sistema pull",
+   "h": "#b09-2-0"
+  },
+  {
+   "t": "Intervalo de lote (EPEI) (fórmula, Libro 9)",
+   "k": "EPEI = (Σ t_cambio)/(T_disp − Σ (Di · TCi)) Sistema pull",
+   "h": "#b09-2-1"
+  },
+  {
+   "t": "Inventario de supermercado (fórmula, Libro 9)",
+   "k": "Is = D · (L + EPEI) + SS Sistema pull",
+   "h": "#b09-2-2"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 10 · Seguridad e higiene industrial",
+   "k": "formulas AG 229-2014: siniestralidad, ruido, iluminación, estrés térmico, ventilación y carga",
+   "h": "#b10"
+  },
+  {
+   "t": "Índice de frecuencia (fórmula, Libro 10)",
+   "k": "IF = (Na · 10^6)/HHT Indicadores de siniestralidad",
+   "h": "#b10-0-0"
+  },
+  {
+   "t": "Índice de gravedad (fórmula, Libro 10)",
+   "k": "IG = (DP · 10^3)/HHT Indicadores de siniestralidad",
+   "h": "#b10-0-1"
+  },
+  {
+   "t": "Índice de incidencia (fórmula, Libro 10)",
+   "k": "II = (Na · 10^3)/Nt Indicadores de siniestralidad",
+   "h": "#b10-0-2"
+  },
+  {
+   "t": "Tasa de casos registrables (OSHA) (fórmula, Libro 10)",
+   "k": "TRIR = (Nc · 200 000)/HHT Indicadores de siniestralidad",
+   "h": "#b10-0-3"
+  },
+  {
+   "t": "Nivel de riesgo (fórmula, Libro 10)",
+   "k": "NR = P · C Indicadores de siniestralidad",
+   "h": "#b10-0-4"
+  },
+  {
+   "t": "Tiempo permitido de exposición (fórmula, Libro 10)",
+   "k": "T = 8/(2^((L − 85)/3)) Ruido",
+   "h": "#b10-1-0"
+  },
+  {
+   "t": "Dosis de ruido (fórmula, Libro 10)",
+   "k": "D = Σ Ci/Ti · 100 Ruido",
+   "h": "#b10-1-1"
+  },
+  {
+   "t": "Suma de niveles sonoros (fórmula, Libro 10)",
+   "k": "LT = 10 · log(Σ 10^(Li/10)) Ruido",
+   "h": "#b10-1-2"
+  },
+  {
+   "t": "Nivel equivalente de 8 h (fórmula, Libro 10)",
+   "k": "L_EX,8h = 10 · log(1/8 Σ ti · 10^(Li/10)) Ruido",
+   "h": "#b10-1-3"
+  },
+  {
+   "t": "WBGT interior y exterior (fórmula, Libro 10)",
+   "k": "WBGT_int = 0.7 T_bh + 0.3 Tg ; WBGT_ext = 0.7 T_bh + 0.2 Tg + 0.1 T_bs Ambiente térmico, iluminación y aire",
+   "h": "#b10-2-0"
+  },
+  {
+   "t": "Iluminancia media (fórmula, Libro 10)",
+   "k": "Em = (N · Φ · CU · FM)/A Ambiente térmico, iluminación y aire",
+   "h": "#b10-2-1"
+  },
+  {
+   "t": "Ventilación por dilución (fórmula, Libro 10)",
+   "k": "Q = (G · K)/(C_lím) Ambiente térmico, iluminación y aire",
+   "h": "#b10-2-2"
+  },
+  {
+   "t": "Exposición a mezclas químicas (fórmula, Libro 10)",
+   "k": "Em = Σ Ci/TLVi Ambiente térmico, iluminación y aire",
+   "h": "#b10-2-3"
+  },
+  {
+   "t": "Límite de peso recomendado (NIOSH) (fórmula, Libro 10)",
+   "k": "RWL = LC · HM · VM · DM · AM · FM · CM Carga física y emergencias",
+   "h": "#b10-3-0"
+  },
+  {
+   "t": "Índice de levantamiento (fórmula, Libro 10)",
+   "k": "LI = L/RWL Carga física y emergencias",
+   "h": "#b10-3-1"
+  },
+  {
+   "t": "Tiempo de evacuación (fórmula, Libro 10)",
+   "k": "te = td + d/v + O/(W · Fs) Carga física y emergencias",
+   "h": "#b10-3-2"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 11 · Logística y cadena de suministro",
+   "k": "formulas Pronósticos, inventarios, almacenes, transporte e indicadores",
+   "h": "#b11"
+  },
+  {
+   "t": "Promedio móvil (fórmula, Libro 11)",
+   "k": "F_t+1 = (Σ_i=0^(n−1) A_t−i)/n Pronósticos",
+   "h": "#b11-0-0"
+  },
+  {
+   "t": "Suavizamiento exponencial (fórmula, Libro 11)",
+   "k": "F_t+1 = α · At + (1 − α) · Ft Pronósticos",
+   "h": "#b11-0-1"
+  },
+  {
+   "t": "Errores de pronóstico (fórmula, Libro 11)",
+   "k": "MAD = (Σ|At − Ft|)/n ; MAPE = 100/n Σ(|At − Ft|)/At Pronósticos",
+   "h": "#b11-0-2"
+  },
+  {
+   "t": "Señal de rastreo (fórmula, Libro 11)",
+   "k": "TS = (Σ(At − Ft))/MAD Pronósticos",
+   "h": "#b11-0-3"
+  },
+  {
+   "t": "Lote económico (EOQ) (fórmula, Libro 11)",
+   "k": "EOQ = √(2DS/H) ; H = i · C Inventarios",
+   "h": "#b11-1-0"
+  },
+  {
+   "t": "Costo total anual (fórmula, Libro 11)",
+   "k": "CT = D · C + D/Q · S + Q/2 · H Inventarios",
+   "h": "#b11-1-1"
+  },
+  {
+   "t": "Stock de seguridad (fórmula, Libro 11)",
+   "k": "SS = Z · σd · √(L) Inventarios",
+   "h": "#b11-1-2"
+  },
+  {
+   "t": "Rotación y cobertura (fórmula, Libro 11)",
+   "k": "R = CMV/(Ī) ; DI = 365/R Inventarios",
+   "h": "#b11-1-3"
+  },
+  {
+   "t": "Clasificación ABC (fórmula, Libro 11)",
+   "k": "%Acumk = (Σ_i≤k Vi)/(Σ Vi) · 100 Inventarios",
+   "h": "#b11-1-4"
+  },
+  {
+   "t": "Peso cobrable aéreo (fórmula, Libro 11)",
+   "k": "Pv = (L · A · H)/(6 000) ; Pc = máx(P_real, Pv) Almacén, transporte e indicadores",
+   "h": "#b11-2-0"
+  },
+  {
+   "t": "Costo por tonelada-kilómetro (fórmula, Libro 11)",
+   "k": "C_tkm = (C_viaje)/(t · km) Almacén, transporte e indicadores",
+   "h": "#b11-2-1"
+  },
+  {
+   "t": "Entregas perfectas (OTIF) (fórmula, Libro 11)",
+   "k": "OTIF = (Pedidos a tiempo y completos)/(Pedidos totales) · 100 Almacén, transporte e indicadores",
+   "h": "#b11-2-2"
+  },
+  {
+   "t": "Nivel de servicio por unidades (fill rate) (fórmula, Libro 11)",
+   "k": "FR = (Unidades despachadas)/(Unidades pedidas) · 100 Almacén, transporte e indicadores",
+   "h": "#b11-2-3"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 12 · Ingeniería económica",
+   "k": "formulas Valor del dinero, VAN, TIR, WACC, depreciación LAT, inflación y reemplazo · Guatemala",
+   "h": "#b12"
+  },
+  {
+   "t": "Valor futuro y presente (fórmula, Libro 12)",
+   "k": "F = P(1 + i)^n ; P = F/((1 + i)^n) Interés y equivalencia",
+   "h": "#b12-0-0"
+  },
+  {
+   "t": "Tasa efectiva (fórmula, Libro 12)",
+   "k": "i_ef = (1 + r/m)^m − 1 Interés y equivalencia",
+   "h": "#b12-0-1"
+  },
+  {
+   "t": "Cuota de un crédito (anualidad) (fórmula, Libro 12)",
+   "k": "A = P · (i(1 + i)^n)/((1 + i)^n − 1) Interés y equivalencia",
+   "h": "#b12-0-2"
+  },
+  {
+   "t": "Tasa real (Fisher) (fórmula, Libro 12)",
+   "k": "(1 + i) = (1 + ir) · (1 + π) Interés y equivalencia",
+   "h": "#b12-0-3"
+  },
+  {
+   "t": "Valor actual neto (fórmula, Libro 12)",
+   "k": "VAN = −I0 + Σ_t=1^n FCt/((1 + TMAR)^t) Evaluación de proyectos",
+   "h": "#b12-1-0"
+  },
+  {
+   "t": "Tasa interna de retorno (fórmula, Libro 12)",
+   "k": "0 = −I0 + Σ_t=1^n FCt/((1 + TIR)^t) Evaluación de proyectos",
+   "h": "#b12-1-1"
+  },
+  {
+   "t": "Relación beneficio/costo (fórmula, Libro 12)",
+   "k": "B/C = (VP(beneficios))/(VP(costos)) Evaluación de proyectos",
+   "h": "#b12-1-2"
+  },
+  {
+   "t": "Costo de capital promedio ponderado (fórmula, Libro 12)",
+   "k": "WACC = E/VKe + D/VKd(1 − t) Evaluación de proyectos",
+   "h": "#b12-1-3"
+  },
+  {
+   "t": "Periodo de recuperación descontado (fórmula, Libro 12)",
+   "k": "Σ_t=1^(PR) FCt/((1 + i)^t) ≥ I0 Evaluación de proyectos",
+   "h": "#b12-1-4"
+  },
+  {
+   "t": "Depreciación en línea recta (fórmula, Libro 12)",
+   "k": "D = (C − VR)/n   o   D = C · %LAT Impuestos, depreciación y reemplazo",
+   "h": "#b12-2-0"
+  },
+  {
+   "t": "Flujo de caja después de impuestos (fórmula, Libro 12)",
+   "k": "FCDI = (I − C − D) · (1 − t) + D Impuestos, depreciación y reemplazo",
+   "h": "#b12-2-1"
+  },
+  {
+   "t": "Costo anual uniforme equivalente (fórmula, Libro 12)",
+   "k": "CAUE = I0 · (A/P, i, n) − VR · (A/F, i, n) + CO Impuestos, depreciación y reemplazo",
+   "h": "#b12-2-2"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 13 · Investigación de operaciones y simulación",
+   "k": "formulas Programación lineal, redes, colas, decisiones, inventarios y simulación",
+   "h": "#b13"
+  },
+  {
+   "t": "Modelo general (fórmula, Libro 13)",
+   "k": "Máx (o mín) Z = Σ cj xj   s.a.  Σ a_ij xj ≤ bi;  xj ≥ 0 Programación lineal",
+   "h": "#b13-0-0"
+  },
+  {
+   "t": "Precio sombra (fórmula, Libro 13)",
+   "k": "yi = ΔZ/Δbi Programación lineal",
+   "h": "#b13-0-1"
+  },
+  {
+   "t": "Holgura total (CPM) (fórmula, Libro 13)",
+   "k": "HT = IL − IP = TL − TP Redes y proyectos",
+   "h": "#b13-1-0"
+  },
+  {
+   "t": "Tiempo esperado PERT (fórmula, Libro 13)",
+   "k": "te = (a + 4m + b)/6 ; σ^2 = ((b − a)/6)^2 Redes y proyectos",
+   "h": "#b13-1-1"
+  },
+  {
+   "t": "Probabilidad de terminar a tiempo (fórmula, Libro 13)",
+   "k": "Z = (T − Σ te)/(√(Σ σ^2)) Redes y proyectos",
+   "h": "#b13-1-2"
+  },
+  {
+   "t": "Cola M/M/1 (fórmula, Libro 13)",
+   "k": "ρ = λ/μ ; L = ρ/(1 − ρ) ; Lq = (ρ^2)/(1 − ρ) Teoría de colas",
+   "h": "#b13-2-0"
+  },
+  {
+   "t": "Tiempos en M/M/1 (fórmula, Libro 13)",
+   "k": "W = 1/(μ − λ) ; Wq = λ/(μ(μ − λ)) Teoría de colas",
+   "h": "#b13-2-1"
+  },
+  {
+   "t": "Utilización con s servidores (fórmula, Libro 13)",
+   "k": "ρ = λ/(s · μ) Teoría de colas",
+   "h": "#b13-2-2"
+  },
+  {
+   "t": "Valor esperado (fórmula, Libro 13)",
+   "k": "VEk = Σ pj · v_kj Decisiones, inventarios y simulación",
+   "h": "#b13-3-0"
+  },
+  {
+   "t": "Valor esperado de la información perfecta (fórmula, Libro 13)",
+   "k": "VEIP = VE_c/IP − VE_máx Decisiones, inventarios y simulación",
+   "h": "#b13-3-1"
+  },
+  {
+   "t": "Modelo del vendedor de periódicos (fórmula, Libro 13)",
+   "k": "P(D ≤ Q^*) = Cu/(Cu + Co) Decisiones, inventarios y simulación",
+   "h": "#b13-3-2"
+  },
+  {
+   "t": "Estado estable de Markov (fórmula, Libro 13)",
+   "k": "π = π · P ; Σ πi = 1 Decisiones, inventarios y simulación",
+   "h": "#b13-3-3"
+  },
+  {
+   "t": "Réplicas de simulación (fórmula, Libro 13)",
+   "k": "n = ((Z · s)/E)^2 Decisiones, inventarios y simulación",
+   "h": "#b13-3-4"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 14 · Analítica de datos",
+   "k": "formulas Estadística, regresión, control y KPI con Excel, Power BI y Python",
+   "h": "#b14"
+  },
+  {
+   "t": "Coeficiente de variación (fórmula, Libro 14)",
+   "k": "CV = s/(x̄) · 100 Estadística descriptiva",
+   "h": "#b14-0-0"
+  },
+  {
+   "t": "Puntaje z (fórmula, Libro 14)",
+   "k": "z = (x − x̄)/s Estadística descriptiva",
+   "h": "#b14-0-1"
+  },
+  {
+   "t": "Atípicos por rango intercuartílico (fórmula, Libro 14)",
+   "k": "RIC = Q3 − Q1 ; límites = Q1 − 1.5·RIC  y  Q3 + 1.5·RIC Estadística descriptiva",
+   "h": "#b14-0-2"
+  },
+  {
+   "t": "Percentil (fórmula, Libro 14)",
+   "k": "Pk = x_(k(n−1)/100 + 1) Estadística descriptiva",
+   "h": "#b14-0-3"
+  },
+  {
+   "t": "Correlación de Pearson (fórmula, Libro 14)",
+   "k": "r = (Σ(x − x̄)(y − ȳ))/(√(Σ(x − x̄)^2 · Σ(y − ȳ)^2)) Relación entre variables",
+   "h": "#b14-1-0"
+  },
+  {
+   "t": "Regresión lineal simple (fórmula, Libro 14)",
+   "k": "ŷ = a + b·x ; b = (Σ(x − x̄)(y − ȳ))/(Σ(x − x̄)^2) ; a = ȳ − b·x̄ Relación entre variables",
+   "h": "#b14-1-1"
+  },
+  {
+   "t": "Coeficiente de determinación (fórmula, Libro 14)",
+   "k": "R^2 = 1 − (Σ(y − ŷ)^2)/(Σ(y − ȳ)^2) Relación entre variables",
+   "h": "#b14-1-2"
+  },
+  {
+   "t": "Error de un pronóstico (fórmula, Libro 14)",
+   "k": "MAPE = 100/n Σ (|y − ŷ|)/y Relación entre variables",
+   "h": "#b14-1-3"
+  },
+  {
+   "t": "OEE en DAX (fórmula, Libro 14)",
+   "k": "OEE = DIVIDE([Piezas buenas] · [Ciclo ideal], [Tiempo planificado]) Indicadores de planta (KPI)",
+   "h": "#b14-2-0"
+  },
+  {
+   "t": "Rendimiento a la primera (fórmula, Libro 14)",
+   "k": "FPY = (Unidades buenas a la primera)/(Unidades que entraron) · 100 Indicadores de planta (KPI)",
+   "h": "#b14-2-1"
+  },
+  {
+   "t": "Variación contra el período anterior (fórmula, Libro 14)",
+   "k": "Δ% = (V_actual − V_anterior)/(V_anterior) · 100 Indicadores de planta (KPI)",
+   "h": "#b14-2-2"
+  },
+  {
+   "t": "Límites de una carta de individuales (fórmula, Libro 14)",
+   "k": "LC = x̄ ± 2.66 · RM̄ Indicadores de planta (KPI)",
+   "h": "#b14-2-3"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 15 · Gestión de proyectos",
+   "k": "formulas Cronograma, PERT, valor ganado, compresión, riesgos y precios unitarios · Guatemala",
+   "h": "#b15"
+  },
+  {
+   "t": "Pase hacia adelante y hacia atrás (fórmula, Libro 15)",
+   "k": "IT = máx(TT_pred) ; TT = IT + d ; TL = mín(IL_suc) ; IL = TL − d Cronograma",
+   "h": "#b15-0-0"
+  },
+  {
+   "t": "Holguras (fórmula, Libro 15)",
+   "k": "HT = IL − IT ; HL = mín(IT_suc) − TT Cronograma",
+   "h": "#b15-0-1"
+  },
+  {
+   "t": "Duración PERT (fórmula, Libro 15)",
+   "k": "te = (O + 4M + P)/6 ; σ = (P − O)/6 Cronograma",
+   "h": "#b15-0-2"
+  },
+  {
+   "t": "Pendiente de costo para comprimir (fórmula, Libro 15)",
+   "k": "k = (Cc − Cn)/(Tn − Tc) Cronograma",
+   "h": "#b15-0-3"
+  },
+  {
+   "t": "Variaciones (fórmula, Libro 15)",
+   "k": "CV = EV − AC ; SV = EV − PV Valor ganado",
+   "h": "#b15-1-0"
+  },
+  {
+   "t": "Índices de desempeño (fórmula, Libro 15)",
+   "k": "CPI = EV/AC ; SPI = EV/PV Valor ganado",
+   "h": "#b15-1-1"
+  },
+  {
+   "t": "Pronóstico al término (fórmula, Libro 15)",
+   "k": "EAC = BAC/CPI ; ETC = EAC − AC ; VAC = BAC − EAC Valor ganado",
+   "h": "#b15-1-2"
+  },
+  {
+   "t": "Índice para completar (fórmula, Libro 15)",
+   "k": "TCPI = (BAC − EV)/(BAC − AC) Valor ganado",
+   "h": "#b15-1-3"
+  },
+  {
+   "t": "Precio unitario (fórmula, Libro 15)",
+   "k": "PU = CD · (1 + %Ind + %Util) · (1 + %Imp) Costos, riesgos y equipo",
+   "h": "#b15-2-0"
+  },
+  {
+   "t": "Valor monetario esperado del riesgo (fórmula, Libro 15)",
+   "k": "VME = P · I Costos, riesgos y equipo",
+   "h": "#b15-2-1"
+  },
+  {
+   "t": "Reajuste por fórmula polinómica (fórmula, Libro 15)",
+   "k": "R = M0 · (a(M1)/M0 + b(O1)/O0 + c(E1)/E0 + d) − M0 Costos, riesgos y equipo",
+   "h": "#b15-2-2"
+  },
+  {
+   "t": "Canales de comunicación (fórmula, Libro 15)",
+   "k": "Nc = (n(n − 1))/2 Costos, riesgos y equipo",
+   "h": "#b15-2-3"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 16 · Métodos, estudio del trabajo y ergonomía",
+   "k": "formulas Productividad, cronometraje, suplementos, muestreo, MTM, curvas de aprendizaje y balanceo",
+   "h": "#b16"
+  },
+  {
+   "t": "Productividad (fórmula, Libro 16)",
+   "k": "P = (Unidades producidas)/(Horas-hombre) Productividad y tiempos",
+   "h": "#b16-0-0"
+  },
+  {
+   "t": "Tiempo normal (fórmula, Libro 16)",
+   "k": "TN = TO · V/100 Productividad y tiempos",
+   "h": "#b16-0-1"
+  },
+  {
+   "t": "Tiempo estándar (fórmula, Libro 16)",
+   "k": "TE = TN · (1 + S) Productividad y tiempos",
+   "h": "#b16-0-2"
+  },
+  {
+   "t": "Número de observaciones (Westinghouse) (fórmula, Libro 16)",
+   "k": "n = ((40√(n'Σx^2 − (Σx)^2))/Σx)^2 Productividad y tiempos",
+   "h": "#b16-0-3"
+  },
+  {
+   "t": "Eficiencia del operario (fórmula, Libro 16)",
+   "k": "E = (TE · Unidades producidas)/(Tiempo trabajado) · 100 Productividad y tiempos",
+   "h": "#b16-0-4"
+  },
+  {
+   "t": "Tamaño del muestreo del trabajo (fórmula, Libro 16)",
+   "k": "n = (Z^2 · p(1 − p))/(e^2) Muestreo y tiempos predeterminados",
+   "h": "#b16-1-0"
+  },
+  {
+   "t": "Tiempo estándar por muestreo (fórmula, Libro 16)",
+   "k": "TE = (T · p · V/100)/N · (1 + S) Muestreo y tiempos predeterminados",
+   "h": "#b16-1-1"
+  },
+  {
+   "t": "Conversión MTM (fórmula, Libro 16)",
+   "k": "1 TMU = 0.000 01 h = 0.036 s Muestreo y tiempos predeterminados",
+   "h": "#b16-1-2"
+  },
+  {
+   "t": "Curva de aprendizaje (fórmula, Libro 16)",
+   "k": "Tn = T1 · n^b ; b = (log(r))/(log(2)) Aprendizaje, máquinas y líneas",
+   "h": "#b16-2-0"
+  },
+  {
+   "t": "Máquinas por operario (fórmula, Libro 16)",
+   "k": "N = (l + m)/(l + w) Aprendizaje, máquinas y líneas",
+   "h": "#b16-2-1"
+  },
+  {
+   "t": "Máquinas necesarias (fórmula, Libro 16)",
+   "k": "NM = (TE · Q)/(T_disp · η) Aprendizaje, máquinas y líneas",
+   "h": "#b16-2-2"
+  },
+  {
+   "t": "Eficiencia del balanceo (fórmula, Libro 16)",
+   "k": "E = (Σ ti)/(N · C) · 100 Aprendizaje, máquinas y líneas",
+   "h": "#b16-2-3"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 17 · Planeación y control de la producción",
+   "k": "formulas Pronósticos, capacidad, plan agregado, MPS, MRP y programación del taller",
+   "h": "#b17"
+  },
+  {
+   "t": "Utilización y eficiencia (fórmula, Libro 17)",
+   "k": "U = (Producción real)/(Capacidad de diseño) ; E = (Producción real)/(Capacidad efectiva) Capacidad",
+   "h": "#b17-0-0"
+  },
+  {
+   "t": "Capacidad requerida (fórmula, Libro 17)",
+   "k": "CR = Σ (t_prep,i + pi · Qi) Capacidad",
+   "h": "#b17-0-1"
+  },
+  {
+   "t": "Plan agregado (costo total) (fórmula, Libro 17)",
+   "k": "CT = Σ (CrRt + CxOt + CcHt + CdFt + CiIt + CsSt) Capacidad",
+   "h": "#b17-0-2"
+  },
+  {
+   "t": "Inventario proyectado del MPS (fórmula, Libro 17)",
+   "k": "It = I_t−1 + MPSt − máx(Pronósticot, Pedidost) Programa maestro y MRP",
+   "h": "#b17-1-0"
+  },
+  {
+   "t": "Disponible para prometer (fórmula, Libro 17)",
+   "k": "ATP = I0 + MPS1 − Σ Pedidos hasta el siguiente MPS Programa maestro y MRP",
+   "h": "#b17-1-1"
+  },
+  {
+   "t": "Necesidades netas (MRP) (fórmula, Libro 17)",
+   "k": "NNt = NBt − RPt − I_t−1 + SS Programa maestro y MRP",
+   "h": "#b17-1-2"
+  },
+  {
+   "t": "Cantidad periódica de pedido (POQ) (fórmula, Libro 17)",
+   "k": "P = EOQ/(d̄) Programa maestro y MRP",
+   "h": "#b17-1-3"
+  },
+  {
+   "t": "Regla de Johnson (2 máquinas) (fórmula, Libro 17)",
+   "k": "Si mín(t_1j, t_2j) está en la máquina 1 → al inicio; si está en la 2 → al final Programación del taller",
+   "h": "#b17-2-0"
+  },
+  {
+   "t": "Medidas de una secuencia (fórmula, Libro 17)",
+   "k": "TFP = (Σ Fj)/n ; RP = (Σ máx(0, Fj − dj))/n Programación del taller",
+   "h": "#b17-2-1"
+  },
+  {
+   "t": "Razón crítica (fórmula, Libro 17)",
+   "k": "RC = (Fecha de entrega − Hoy)/(Trabajo restante) Programación del taller",
+   "h": "#b17-2-2"
+  },
+  {
+   "t": "Ley de Little en el taller (fórmula, Libro 17)",
+   "k": "WIP = TH · CT Programación del taller",
+   "h": "#b17-2-3"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 18 · Costos industriales y contabilidad gerencial",
+   "k": "formulas Costeo, CIF, ABC, estándar, CVU, precios e impuestos · Guatemala",
+   "h": "#b18"
+  },
+  {
+   "t": "Costo primo y de conversión (fórmula, Libro 18)",
+   "k": "CP = MD + MOD ; CC = MOD + CIF Costo de producción",
+   "h": "#b18-0-0"
+  },
+  {
+   "t": "Costo de lo vendido (fórmula, Libro 18)",
+   "k": "CV = II_PT + CPT − IF_PT ; CPT = II_PP + (MD + MOD + CIF) − IF_PP Costo de producción",
+   "h": "#b18-0-1"
+  },
+  {
+   "t": "Tasa predeterminada de CIF (fórmula, Libro 18)",
+   "k": "TP = (CIF presupuestados)/(Base presupuestada) Costo de producción",
+   "h": "#b18-0-2"
+  },
+  {
+   "t": "Costo real de una hora de trabajo (fórmula, Libro 18)",
+   "k": "Ch = (S · (1 + 0.1267 + f_prest) + B)/(h_efectivas) Costo de producción",
+   "h": "#b18-0-3"
+  },
+  {
+   "t": "Unidades equivalentes (promedio ponderado) (fórmula, Libro 18)",
+   "k": "UE = UT + IF · %A Costeo por procesos, ABC y estándar",
+   "h": "#b18-1-0"
+  },
+  {
+   "t": "Tasa de actividad (ABC) (fórmula, Libro 18)",
+   "k": "TA = (Costo del grupo de actividad)/(Inductor total) Costeo por procesos, ABC y estándar",
+   "h": "#b18-1-1"
+  },
+  {
+   "t": "Variaciones de materiales (fórmula, Libro 18)",
+   "k": "VP = (PR − PE) · CR ; VC = (CR − CE) · PE Costeo por procesos, ABC y estándar",
+   "h": "#b18-1-2"
+  },
+  {
+   "t": "Variaciones de mano de obra (fórmula, Libro 18)",
+   "k": "VT = (TR − TE) · HR ; VE = (HR − HE) · TE Costeo por procesos, ABC y estándar",
+   "h": "#b18-1-3"
+  },
+  {
+   "t": "Punto de equilibrio (fórmula, Libro 18)",
+   "k": "PEu = CF/(P − CVu) ; PEQ = CF/RMC Costo-volumen-utilidad y precios",
+   "h": "#b18-2-0"
+  },
+  {
+   "t": "Ventas para una utilidad después de ISR (fórmula, Libro 18)",
+   "k": "Vu = (CF + UN/(1 − t))/(P − CVu) Costo-volumen-utilidad y precios",
+   "h": "#b18-2-1"
+  },
+  {
+   "t": "Margen de seguridad y apalancamiento (fórmula, Libro 18)",
+   "k": "MS = (V − PE)/V · 100 ; GAO = MC/UO Costo-volumen-utilidad y precios",
+   "h": "#b18-2-2"
+  },
+  {
+   "t": "Precio sobre costo con margen (fórmula, Libro 18)",
+   "k": "P = C/(1 − m) ; P_con IVA = P · 1.12 Costo-volumen-utilidad y precios",
+   "h": "#b18-2-3"
+  },
+  {
+   "t": "IVA a pagar (fórmula, Libro 18)",
+   "k": "IVA = 0.12 · Ventas − 0.12 · Compras Impuestos de Guatemala",
+   "h": "#b18-3-0"
+  },
+  {
+   "t": "ISR sobre utilidades (fórmula, Libro 18)",
+   "k": "ISR = 0.25 · Renta imponible Impuestos de Guatemala",
+   "h": "#b18-3-1"
+  },
+  {
+   "t": "Guía de bolsillo · Libro 19 · Comercio exterior y aduanas",
+   "k": "formulas Incoterms, valor en aduana, DAI e IVA, contenedores, fletes y precio de exportación · Guatemala",
+   "h": "#b19"
+  },
+  {
+   "t": "Valor CIF (fórmula, Libro 19)",
+   "k": "CIF = FOB + Flete + Seguro Valor en aduana y tributos",
+   "h": "#b19-0-0"
+  },
+  {
+   "t": "Prima de seguro (base FOB más flete) (fórmula, Libro 19)",
+   "k": "Seguro = (FOB + Flete) · (1 + m) · ts Valor en aduana y tributos",
+   "h": "#b19-0-1"
+  },
+  {
+   "t": "Derechos arancelarios (DAI) (fórmula, Libro 19)",
+   "k": "DAI = VA · TC · t_DAI Valor en aduana y tributos",
+   "h": "#b19-0-2"
+  },
+  {
+   "t": "IVA de importación (fórmula, Libro 19)",
+   "k": "IVA = 0.12 · (VA · TC + DAI) Valor en aduana y tributos",
+   "h": "#b19-0-3"
+  },
+  {
+   "t": "Costo puesto en bodega (fórmula, Libro 19)",
+   "k": "Cu = (VA · TC + DAI + Gastos locales)/N Valor en aduana y tributos",
+   "h": "#b19-0-4"
+  },
+  {
+   "t": "Peso volumétrico aéreo (fórmula, Libro 19)",
+   "k": "Pv = (L · A · H)/(6 000) ; Pc = máx(Pr, Pv) Carga y transporte",
+   "h": "#b19-1-0"
+  },
+  {
+   "t": "Tonelada flete marítima (LCL) (fórmula, Libro 19)",
+   "k": "W/M = máx(Peso/(1 000), Volumen) Carga y transporte",
+   "h": "#b19-1-1"
+  },
+  {
+   "t": "Cubicaje de contenedor (fórmula, Libro 19)",
+   "k": "N = mín((V_útil)/vu, (P_máx)/pu) Carga y transporte",
+   "h": "#b19-1-2"
+  },
+  {
+   "t": "Precio de exportación FOB (fórmula, Libro 19)",
+   "k": "P_FOB = (Cu + G_exp)/(1 − m) Precio y negociación",
+   "h": "#b19-2-0"
+  },
+  {
+   "t": "Precio CIF a partir de FOB (fórmula, Libro 19)",
+   "k": "P_CIF = (P_FOB + F)/(1 − ts(1 + m)) Precio y negociación",
+   "h": "#b19-2-1"
+  },
+  {
+   "t": "Costo financiero de la carta de crédito (fórmula, Libro 19)",
+   "k": "C_CC = M · (ca + cn) + M · i · d/360 Precio y negociación",
+   "h": "#b19-2-2"
+  },
+  {
+   "t": "Diferencial cambiario (fórmula, Libro 19)",
+   "k": "ΔQ = M · (TC_pago − TC_factura) Precio y negociación",
+   "h": "#b19-2-3"
+  }
+ ]
+}

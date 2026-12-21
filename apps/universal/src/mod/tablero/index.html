@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tablero de planta diario</title>
+<link rel="stylesheet" href="../comun.css">
+<script src="../comun.js"></script>
+<style>
+body{padding-top:0;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -14px 14px;padding:12px 14px 10px}
+.top .fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+.top h1{font-size:19px;margin:0;flex:1 1 auto}
+.top h1 span{display:block;font:500 12.5px var(--ff);color:var(--mut);margin-top:2px}
+.top input[type=date]{width:auto;min-height:40px;padding:6px 10px;color-scheme:dark}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#0e0d0b;border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;min-height:54px;font-size:11.5px;cursor:pointer;border-radius:10px}
+nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{color:var(--gold);background:#1a1813}
+@media(min-width:900px){nav.tabs{position:static;max-width:1100px;margin:0 auto 14px;border:1px solid var(--line);border-radius:14px;padding:4px}nav.tabs button{flex-direction:row;justify-content:center;gap:8px;font-size:14px;min-height:44px}body{padding-bottom:40px}}
+section.vista{display:none}section.vista.on{display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold2);font-weight:600}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filtros select{width:auto;flex:1 1 160px;max-width:280px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.gauge{width:150px;height:150px}
+.hero .fx{overflow-wrap:anywhere}
+.hero .big{font:700 44px var(--fh);color:var(--goldt);font-variant-numeric:tabular-nums;line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.kpi{background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi .n{font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between;gap:6px}
+.kpi .v{font:700 24px var(--fh);color:var(--ink);font-variant-numeric:tabular-nums;margin:4px 0 6px}
+.kpi .f{font:11.5px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--mut);margin-top:6px}
+.sem{white-space:nowrap}
+.sem::before{margin-right:4px}.sem-ok.sem::before{content:"✓"}.sem-mal.sem::before{content:"✕"}.sem-alerta.sem::before{content:"!"}
+.sem-nd{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;background:#24221d;color:var(--mut)}
+.ctit{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.ctit h2,.ctit h3{margin:0}
+.mini{background:none;border:1px solid var(--line);color:var(--goldt);border-radius:9px;padding:5px 10px;font-size:13px;cursor:pointer;min-height:34px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--ff);fill:var(--mut);font-size:12px}
+.chart .lab{fill:var(--ink)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.leg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+#tip{position:fixed;z-index:60;pointer-events:none;background:#1d1b17;border:1px solid var(--gold2);color:var(--ink);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.4;max-width:260px;opacity:0;transition:opacity .12s;box-shadow:0 6px 22px #0009}
+.vacio{text-align:center;padding:28px 14px;color:var(--mut)}
+.vacio b{display:block;color:var(--ink);font:600 18px var(--fh);margin-bottom:6px}
+.lineas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.lin{background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:12px}
+.lin h3{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:16px}
+.lin .met{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;margin:8px 0}
+.lin .met div{background:#12110e;border-radius:9px;padding:6px 2px}
+.lin .met small{display:block;color:var(--mut);font-size:11px}
+.lin .met b{font:700 16px var(--fh);font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#0e0d0b;border-radius:6px;position:relative;overflow:visible;margin:6px 0 2px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:6px}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.paro{display:grid;grid-template-columns:1fr 92px 44px;gap:6px;align-items:start;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px}
+.paro .nota-p{grid-column:1/3}
+.paro button{min-height:44px;background:none;border:1px solid var(--line);border-radius:10px;color:var(--bad);cursor:pointer;font-size:18px}
+.tipo{font-size:11.5px;color:var(--mut);grid-column:1/-1;margin-top:-2px}
+.err{color:#ffaaa3;font-size:12.5px;min-height:0}
+input.mal{border-color:var(--bad)}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 22px}
+.rs{border-top:1px solid var(--line);padding:10px 0}
+.rs .r1{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.rs .r1 b{font:700 20px var(--fh);color:var(--goldt);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rs .r1 .der{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.rs .fx{margin-top:4px;overflow-wrap:anywhere}
+.rs b.nd{color:var(--mut)!important;font-weight:500!important;font-size:15px!important}
+.donde{font-size:13px;color:var(--mut);margin:6px 0 0;padding-left:18px}
+.donde li{margin:2px 0}
+.hist td,.hist th{white-space:nowrap;font-size:13.5px}
+.hist tr.click{cursor:pointer}.hist tr.click:hover td{background:#17150f}
+.listaconf{display:flex;flex-direction:column;gap:8px}
+.itemconf{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.itemconf small{color:var(--mut)}
+.fx3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+@media(max-width:560px){.fx3{grid-template-columns:1fr 1fr}.fx3 .campo:first-child{grid-column:1/-1}}
+.modal{position:fixed;inset:0;z-index:70;background:#000b;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .card{max-width:440px;width:100%}
+textarea{min-height:120px;font:12.5px ui-monospace,Menlo,Consolas,monospace}
+.teo p{margin:0 0 10px}.teo h3{margin-top:14px;color:var(--gold)}
+.eq{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#0e0d0b;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--goldt);overflow-x:auto}
+[hidden]{display:none!important}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="fila">
+  <h1>Tablero de planta <span id="t-planta">Producción del día · OEE · paros</span></h1>
+  <label class="vis" for="fecha">Fecha del tablero</label>
+  <input type="date" id="fecha">
+ </div>
+</header>
+<nav class="tabs" aria-label="Secciones">
+ <button data-v="tablero"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Tablero</button>
+ <button data-v="registrar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Registrar</button>
+ <button data-v="historial"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historial</button>
+ <button data-v="guia"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg>Teoría</button>
+ <button data-v="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1z"/></svg>Ajustes</button>
+</nav>
+<main class="wrap">
+
+<!-- ======================= TABLERO ======================= -->
+<section class="vista" id="v-tablero" aria-label="Tablero">
+ <div class="chips" id="periodo" role="group" aria-label="Periodo">
+  <button class="chip" data-p="1">Día</button><button class="chip" data-p="7">7 días</button><button class="chip" data-p="30">30 días</button><button class="chip" data-p="mes">Mes</button>
+ </div>
+ <div class="filtros">
+  <label class="vis" for="f-linea">Línea</label><select id="f-linea"></select>
+  <label class="vis" for="f-turno">Turno</label><select id="f-turno"></select>
+  <button class="btn s" id="b-informe" type="button">Informe</button>
+  <button class="btn s" id="b-compartir" type="button">Compartir resumen</button>
+ </div>
+ <div id="tab-cuerpo"></div>
+</section>
+
+<!-- ======================= REGISTRAR ======================= -->
+<section class="vista" id="v-registrar" aria-label="Registrar turno">
+ <div class="card">
+  <h2>Registrar turno</h2>
+  <div class="fx3">
+   <div class="campo"><label for="r-linea">Línea o máquina del registro</label><select id="r-linea"></select></div>
+   <div class="campo"><label for="r-fecha">Fecha del turno</label><input type="date" id="r-fecha" style="color-scheme:dark"></div>
+   <div class="campo"><label for="r-turno">Turno</label><select id="r-turno"></select></div>
+  </div>
+  <p class="nota" id="r-estado"></p>
+ </div>
+ <div class="card" id="r-datos"></div>
+ <div class="card">
+  <div class="ctit"><h3>Paros del turno</h3><span class="nota" id="r-parostot"></span></div>
+  <p class="nota" style="margin-top:0">Anote cada paro con su causa y duración. Las causas marcadas como <b>planificadas</b> se restan del tiempo planificado; las <b>no planificadas</b> bajan la disponibilidad.</p>
+  <div id="r-paros"></div>
+  <button class="btn s" type="button" id="r-addparo">+ Agregar paro</button>
+ </div>
+ <div class="card">
+  <div class="ctit"><h3>Resultados del turno</h3><button class="mini" type="button" id="r-verdonde">Donde:</button></div>
+  <div class="resgrid" id="r-res"></div>
+  <ul class="donde" id="r-donde" hidden></ul>
+ </div>
+ <div class="btns" style="margin-bottom:16px">
+  <button class="btn" type="button" id="r-guardar">Guardar turno</button>
+  <button class="btn s" type="button" id="r-limpiar">Limpiar</button>
+  <button class="btn s" type="button" id="r-borrar" hidden>Borrar este registro</button>
+ </div>
+</section>
+
+<!-- ======================= HISTORIAL ======================= -->
+<section class="vista" id="v-historial" aria-label="Historial">
+ <div class="card">
+  <div class="ctit"><h2>Historial de turnos</h2><span class="nota" id="h-cuenta"></span></div>
+  <div class="filtros">
+   <label class="vis" for="h-linea">Línea</label><select id="h-linea"></select>
+   <label class="vis" for="h-desde">Desde</label><input type="date" id="h-desde" style="width:auto;color-scheme:dark">
+   <label class="vis" for="h-hasta">Hasta</label><input type="date" id="h-hasta" style="width:auto;color-scheme:dark">
+  </div>
+  <div class="scroll"><table class="hist" id="h-tabla"></table></div>
+  <p class="nota">Toque una fila para abrirla y corregirla.</p>
+ </div>
+</section>
+
+<!-- ======================= TEORÍA ======================= -->
+<section class="vista teo" id="v-guia" aria-label="Teoría">
+ <div class="card">
+  <h2>¿Para qué sirve este tablero?</h2>
+  <p>Registra cada turno de cada línea desde el celular y muestra en el momento la <b>eficiencia global del equipo (OEE)</b>, el <b>cumplimiento del plan de producción</b>, los <b>paros</b> ordenados por Pareto y los indicadores de mantenimiento <b>MTTR</b> y <b>MTBF</b>, con semáforos contra metas de referencia. Sirve para la reunión diaria de arranque de turno, el reporte a gerencia y para decidir dónde atacar primero las pérdidas.</p>
+  <p class="nota">Base: Nakajima, S. (1988) <i>Introduction to TPM</i>; ISO 22400-2:2014 (indicadores clave de operaciones de manufactura); Libro 9 Lean, Libro 7 Mantenimiento y Libro 17 Planeación y control de la producción de su biblioteca.</p>
+  <div class="btns"><button class="btn s" type="button" data-libro="b17">Abrir Libro 17</button><button class="btn s" type="button" data-libro="b09">Abrir Libro 9 Lean</button><button class="btn s" type="button" data-libro="b07">Abrir Libro 7 Mantenimiento</button></div>
+ </div>
+ <div class="card">
+  <h3>1. Tiempos del turno</h3>
+  <div class="eq">TPO = TT − PP<br>TO = TPO − PNP</div>
+  <ul class="donde"><li>TT: duración total del turno (min)</li><li>PP: paros planificados: comida, mantenimiento programado, limpieza, sin programa (min)</li><li>TPO: tiempo planificado de operación (min)</li><li>PNP: paros no planificados: averías, preparación, esperas (min)</li><li>TO: tiempo de operación real (min)</li></ul>
+  <h3>2. Disponibilidad</h3>
+  <div class="eq">A = TO ÷ TPO</div>
+  <ul class="donde"><li>A: disponibilidad (%)</li><li>TO: tiempo de operación (min)</li><li>TPO: tiempo planificado de operación (min)</li></ul>
+  <h3>3. Rendimiento</h3>
+  <div class="eq">P = (Ci × N ÷ 60) ÷ TO</div>
+  <ul class="donde"><li>P: rendimiento o eficiencia de velocidad (%)</li><li>Ci: tiempo de ciclo ideal de la línea (s/pieza)</li><li>N: piezas producidas en total, buenas y defectuosas (piezas)</li><li>60: conversión de segundos a minutos (s/min)</li><li>TO: tiempo de operación (min)</li></ul>
+  <p class="nota">Un rendimiento mayor de 100 % indica que el ciclo ideal está mal declarado o que el contador falló: el tablero lo marca para revisar.</p>
+  <h3>4. Calidad</h3>
+  <div class="eq">B = N − D<br>Q = B ÷ N</div>
+  <ul class="donde"><li>B: piezas buenas a la primera (piezas)</li><li>D: piezas defectuosas, rechazo y reproceso (piezas)</li><li>Q: índice de calidad (%)</li></ul>
+  <h3>5. OEE</h3>
+  <div class="eq">OEE = A × P × Q = (Ci × B ÷ 60) ÷ TPO</div>
+  <ul class="donde"><li>OEE: eficiencia global del equipo (%)</li><li>A, P, Q: disponibilidad, rendimiento y calidad (fracción)</li></ul>
+  <p>Para varias líneas o días el tablero suma tiempos y piezas antes de dividir (no promedia porcentajes), como indica ISO 22400-2.</p>
+  <h3>6. Producción contra plan y desperdicio</h3>
+  <div class="eq">CP = B ÷ Plan<br>Desp = D ÷ N</div>
+  <ul class="donde"><li>CP: cumplimiento del plan (%)</li><li>Plan: piezas programadas para el turno (piezas)</li><li>Desp: tasa de desperdicio (%)</li></ul>
+  <h3>7. Mantenimiento</h3>
+  <div class="eq">MTTR = PNP ÷ nf<br>MTBF = TO ÷ nf</div>
+  <ul class="donde"><li>MTTR: tiempo medio para reparar (min/paro)</li><li>MTBF: tiempo medio entre paros no planificados (min)</li><li>nf: número de paros no planificados (paros)</li></ul>
+ </div>
+ <div class="card">
+  <h3>Las seis grandes pérdidas y dónde caen</h3>
+  <div class="scroll"><table>
+   <tr><th>Pérdida</th><th>Factor que baja</th><th>Se registra como</th></tr>
+   <tr><td>Averías de equipo</td><td>Disponibilidad</td><td>Paro no planificado: falla mecánica o eléctrica</td></tr>
+   <tr><td>Preparación y ajustes</td><td>Disponibilidad</td><td>Paro no planificado: cambio de formato, arranque</td></tr>
+   <tr><td>Microparos y marcha en vacío</td><td>Rendimiento</td><td>Sale solo en P (o como paro si dura más de 5 min)</td></tr>
+   <tr><td>Velocidad reducida</td><td>Rendimiento</td><td>Sale solo en P</td></tr>
+   <tr><td>Defectos y reproceso</td><td>Calidad</td><td>Piezas defectuosas</td></tr>
+   <tr><td>Arranque y rendimiento inicial</td><td>Calidad</td><td>Piezas defectuosas del arranque</td></tr>
+  </table></div>
+ </div>
+ <div class="card">
+  <h3>Criterios de los semáforos</h3>
+  <p><span class="sem-ok sem">Cumple</span> el valor alcanza la meta. <span class="sem-alerta sem">Cerca</span> está por debajo de la meta, dentro de la tolerancia. <span class="sem-mal sem">No cumple</span> está por debajo de la meta menos la tolerancia.</p>
+  <p class="nota">Metas de referencia de clase mundial (Nakajima): OEE 85 %, disponibilidad 90 %, rendimiento 95 %, calidad 99,9 %. Puede cambiarlas en Ajustes según su planta.</p>
+ </div>
+</section>
+
+<!-- ======================= AJUSTES ======================= -->
+<section class="vista" id="v-ajustes" aria-label="Ajustes">
+ <div class="card">
+  <h2>Planta</h2>
+  <div class="campo"><label for="a-planta">Nombre de la planta o área</label><input id="a-planta" maxlength="60" placeholder="Guía: Planta de envasado, nave 2"><small>Texto · aparece en el encabezado y en los informes</small></div>
+ </div>
+ <div class="card">
+  <h2>Líneas o máquinas</h2>
+  <p class="nota" style="margin-top:0">Registre cada línea con su ciclo ideal de diseño; se propone al registrar cada turno.</p>
+  <div class="listaconf" id="a-lineas"></div>
+  <div class="fx3" style="margin-top:12px">
+   <div class="campo"><label for="a-lnom">Nombre de la línea o máquina</label><input id="a-lnom" maxlength="40" placeholder="Guía: Llenadora 1"><small>Texto · máximo 40 caracteres</small></div>
+   <div class="campo"><label for="a-lci">Tiempo de ciclo ideal</label><input id="a-lci" type="number" inputmode="decimal" step="any" min="0" placeholder="Guía: 1.5"><small>s/pieza · velocidad de placa del fabricante</small></div>
+   <div class="campo"><label for="a-ltt">Duración habitual del turno</label><input id="a-ltt" type="number" inputmode="decimal" step="any" min="1" max="1440" placeholder="Guía: 480"><small>min · 8 h = 480 min</small></div>
+  </div>
+  <p class="err" id="a-lerr"></p>
+  <button class="btn" type="button" id="a-ladd">Agregar línea</button>
+ </div>
+ <div class="card">
+  <h2>Turnos</h2>
+  <div class="campo"><label for="a-turnos">Nombres de los turnos, separados por coma</label><input id="a-turnos" placeholder="Guía: Mañana, Tarde, Noche"><small>Texto · se usan en el registro y los filtros</small></div>
+ </div>
+ <div class="card">
+  <h2>Metas de los semáforos</h2>
+  <div class="grid" id="a-metas"></div>
+  <p class="nota">Las metas vienen con los valores de referencia de clase mundial; ajústelas a su planta.</p>
+ </div>
+ <div class="card">
+  <h2>Catálogo de causas de paro</h2>
+  <div class="listaconf" id="a-causas"></div>
+  <div class="fx3" style="margin-top:12px">
+   <div class="campo"><label for="a-cnom">Nombre de la causa de paro</label><input id="a-cnom" maxlength="60" placeholder="Guía: Atasco en etiquetadora"><small>Texto</small></div>
+   <div class="campo"><label for="a-ctipo">Tipo de paro</label><select id="a-ctipo"><option value="np">No planificado</option><option value="p">Planificado</option></select><small>Planificado no baja la disponibilidad</small></div>
+   <div class="campo" style="justify-content:flex-end"><button class="btn" type="button" id="a-cadd">Agregar causa</button></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Datos</h2>
+  <p class="nota" style="margin-top:0">Los datos se guardan en este dispositivo. Copie un respaldo para pasarlos a otro celular o computadora.</p>
+  <div class="btns"><button class="btn s" type="button" id="a-copiar">Copiar respaldo</button><button class="btn s" type="button" id="a-pegar">Restaurar respaldo</button><button class="btn s" type="button" id="a-borrar" style="color:#ffaaa3;border-color:#6b2a26">Borrar todos los datos</button></div>
+  <p class="nota" id="a-uso"></p>
+ </div>
+</section>
+</main>
+
+<div id="tip" role="tooltip"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-tit"><div class="card"><h3 id="m-tit"></h3><div id="m-cuerpo"></div><div class="btns" id="m-btns" style="margin-top:12px"></div></div></div>
+
+<script>
+'use strict';
+/* =============== Datos =============== */
+const V = 1;
+const CAUSAS_BASE = [
+ ['Falla mecánica', 'np'], ['Falla eléctrica o de control', 'np'], ['Cambio de formato o preparación (setup)', 'np'],
+ ['Ajustes y arranque', 'np'], ['Falta de material o insumos', 'np'], ['Falta de personal', 'np'],
+ ['Falta de servicios: energía, aire, agua, vapor', 'np'], ['Problema de calidad en línea', 'np'], ['Microparos y atascos', 'np'],
+ ['Mantenimiento preventivo programado', 'p'], ['Limpieza o sanitización programada', 'p'], ['Comida y pausas programadas', 'p'],
+ ['Reunión, capacitación o prueba programada', 'p'], ['Sin pedido o sin programa', 'p']];
+const METAS = [
+ ['oee', 'Meta de OEE', '%', 85, 'Clase mundial: 85 %'], ['a', 'Meta de disponibilidad', '%', 90, 'Clase mundial: 90 %'],
+ ['p', 'Meta de rendimiento', '%', 95, 'Clase mundial: 95 %'], ['q', 'Meta de calidad', '%', 99.9, 'Clase mundial: 99,9 %'],
+ ['cp', 'Meta de cumplimiento del plan', '%', 95, 'Referencia usual: 95 %'], ['tol', 'Tolerancia del semáforo ámbar', 'puntos %', 5, 'Referencia: 5 puntos']];
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function nuevo() {
+  const m = {}; METAS.forEach(x => m[x[0]] = x[3]);
+  return { v: V, cfg: { planta: '', turnos: ['Turno 1', 'Turno 2', 'Turno 3'], metas: m, lineas: [], causas: CAUSAS_BASE.map(c => ({ id: uid(), n: c[0], t: c[1] })) }, reg: [] };
+}
+let D = CIU.ls('datos');
+if (!D || D.v !== V || !D.cfg) D = nuevo();
+const guardar = () => { CIU.ls('datos', D); };
+
+/* =============== Utilidades =============== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => { if (v === '' || v == null) return null; const n = typeof v === 'number' ? v : parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
+const NF = (d) => new Intl.NumberFormat('es-GT', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+const fn = (x, d = 1) => x == null || !isFinite(x) ? '—' : NF(d).format(x);
+const fp = (x, d = 1) => x == null || !isFinite(x) ? '—' : NF(d).format(x * 100) + ' %';
+const hoy = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const addDias = (f, n) => { const d = new Date(f + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const fCorta = f => { const [y, m, d] = f.split('-'); return d + '/' + m; };
+const fLarga = f => new Date(f + 'T12:00:00').toLocaleDateString('es-GT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const linea = id => D.cfg.lineas.find(l => l.id === id);
+const causa = id => D.cfg.causas.find(c => c.id === id);
+const meta = k => num(D.cfg.metas[k]);
+
+/* Semáforo: valor y meta en fracción (0-1); mayor es mejor */
+function sem(x, k) {
+  const m = meta(k), tol = (meta('tol') || 0) / 100;
+  if (x == null || m == null) return { c: 'sem-nd', t: 'Sin dato', e: '' };
+  const mm = m / 100;
+  if (x >= mm - 1e-9) return { c: 'sem-ok', t: 'Cumple', e: 'ok' };
+  if (x >= mm - tol) return { c: 'sem-alerta', t: 'Cerca', e: 'alerta' };
+  return { c: 'sem-mal', t: 'No cumple', e: 'mal' };
+}
+const semHTML = (x, k) => { const s = sem(x, k); return `<span class="${s.c} ${s.c === 'sem-nd' ? '' : 'sem'}">${s.t}</span>`; };
+const semIco = { ok: '🟢', alerta: '🟡', mal: '🔴', '': '⚪' };
+
+/* =============== Cálculo de un turno =============== */
+function calc(r) {
+  const o = { pp: 0, pnp: 0, nf: 0, avisos: [] };
+  (r.paros || []).forEach(p => { const m = num(p.m); if (m == null || m < 0) return; const c = causa(p.c); if (c && c.t === 'p') o.pp += m; else { o.pnp += m; o.nf++; } });
+  const TT = num(r.tt), N = num(r.n), Dd = num(r.d), Ci = num(r.ci), PL = num(r.pl);
+  Object.assign(o, { TT, N, D: Dd, Ci, PL });
+  o.tpo = TT != null && TT > 0 ? TT - o.pp : null;
+  if (o.tpo != null && o.tpo <= 0) { o.avisos.push('Los paros planificados igualan o superan el turno'); o.tpo = null; }
+  o.to = o.tpo != null ? o.tpo - o.pnp : null;
+  if (o.to != null && o.to < 0) { o.avisos.push('Los paros superan el tiempo planificado'); o.to = null; }
+  o.a = o.tpo && o.to != null ? o.to / o.tpo : null;
+  o.p = Ci != null && Ci > 0 && N != null && o.to > 0 ? (Ci * N / 60) / o.to : null;
+  if (o.p != null && o.p > 1.0001) o.avisos.push('Rendimiento mayor de 100 %: revise el ciclo ideal o el contador');
+  o.b = N != null && Dd != null ? N - Dd : null;
+  if (o.b != null && o.b < 0) { o.avisos.push('Las defectuosas superan el total producido'); o.b = null; }
+  o.q = o.b != null && N > 0 ? o.b / N : null;
+  o.oee = o.a != null && o.p != null && o.q != null ? o.a * o.p * o.q : null;
+  o.cp = o.b != null && PL > 0 ? o.b / PL : null;
+  o.desp = Dd != null && N > 0 && o.b != null ? Dd / N : null;
+  o.mttr = o.nf > 0 ? o.pnp / o.nf : null;
+  o.mtbf = o.nf > 0 && o.to != null ? o.to / o.nf : null;
+  o.completo = o.oee != null && !o.avisos.length;
+  return o;
+}
+/* Agregado de varios turnos: suma tiempos y piezas y luego divide (ISO 22400-2) */
+function agregar(regs) {
+  const s = { tpo: 0, to: 0, ideal: 0, idealB: 0, N: 0, B: 0, D: 0, PL: 0, Bpl: 0, pnp: 0, pp: 0, nf: 0, n: 0, inc: 0 };
+  regs.forEach(r => {
+    const c = calc(r);
+    if (!c.completo) { s.inc++; return; }
+    s.n++; s.tpo += c.tpo; s.to += c.to; s.ideal += c.Ci * c.N / 60; s.idealB += c.Ci * c.b / 60; s.N += c.N; s.B += c.b; s.D += c.D; s.pnp += c.pnp; s.pp += c.pp; s.nf += c.nf;
+    if (c.PL > 0) { s.PL += c.PL; s.Bpl += c.b; }
+  });
+  const o = { ...s };
+  o.a = s.tpo > 0 ? s.to / s.tpo : null;
+  o.p = s.to > 0 ? s.ideal / s.to : null;
+  o.q = s.ideal > 0 ? s.idealB / s.ideal : null; /* calidad ponderada por tiempo ideal: OEE = Σ(Ci·B)/ΣTPO exacto */
+  o.oee = o.a != null && o.p != null && o.q != null ? o.a * o.p * o.q : null;
+  o.cp = s.PL > 0 ? s.Bpl / s.PL : null;
+  o.desp = s.N > 0 ? s.D / s.N : null;
+  o.mttr = s.nf > 0 ? s.pnp / s.nf : null;
+  o.mtbf = s.nf > 0 ? s.to / s.nf : null;
+  return o;
+}
+
+/* =============== Navegación =============== */
+const VISTAS = ['tablero', 'registrar', 'historial', 'guia', 'ajustes'];
+let vista = 'tablero';
+function ir(v, sinHash) {
+  if (!VISTAS.includes(v)) v = 'tablero';
+  vista = v;
+  $$('section.vista').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('nav.tabs button').forEach(b => { if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (!sinHash && location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  ({ tablero: pintarTablero, registrar: pintarRegistro, historial: pintarHist, guia: () => {}, ajustes: pintarAjustes })[v]();
+  window.scrollTo(0, 0);
+}
+$$('nav.tabs button').forEach(b => b.onclick = () => ir(b.dataset.v));
+function hashVista() { const h = location.hash.replace('#', ''); return h === 'oee' ? 'registrar' : h; }
+window.addEventListener('hashchange', () => ir(hashVista(), true));
+
+/* =============== Estado de filtros =============== */
+const F = { fecha: hoy(), per: '1', lin: '', tur: '' };
+$('#fecha').value = F.fecha;
+$('#fecha').onchange = e => { F.fecha = e.target.value || hoy(); if (vista === 'tablero') pintarTablero(); };
+$$('#periodo .chip').forEach(c => c.onclick = () => { F.per = c.dataset.p; pintarTablero(); });
+$('#f-linea').onchange = e => { F.lin = e.target.value; pintarTablero(); };
+$('#f-turno').onchange = e => { F.tur = e.target.value; pintarTablero(); };
+function rango() {
+  if (F.per === 'mes') return [F.fecha.slice(0, 8) + '01', F.fecha];
+  const n = parseInt(F.per, 10) || 1; return [addDias(F.fecha, -(n - 1)), F.fecha];
+}
+function optsLineas(sel, todas, val) {
+  sel.innerHTML = (todas ? '<option value="">Todas las líneas</option>' : '') + D.cfg.lineas.map(l => `<option value="${l.id}">${esc(l.n)}</option>`).join('');
+  if (val != null) sel.value = val;
+}
+function optsTurnos(sel, todos, val) {
+  sel.innerHTML = (todos ? '<option value="">Todos los turnos</option>' : '') + D.cfg.turnos.map(t => `<option>${esc(t)}</option>`).join('');
+  if (val != null) sel.value = val;
+}
+function filtrar(f1, f2, lin, tur) {
+  return D.reg.filter(r => r.f >= f1 && r.f <= f2 && (!lin || r.l === lin) && (!tur || r.t === tur));
+}
+function cabecera() { $('#t-planta').textContent = (D.cfg.planta ? D.cfg.planta + ' · ' : '') + fLarga(F.fecha); }
+
+/* =============== Gráficas (SVG propias) =============== */
+const tip = $('#tip');
+document.addEventListener('pointermove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.getAttribute('data-tip'); tip.style.opacity = 1;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(6, Math.min(innerWidth - w - 6, e.clientX + 12)) + 'px';
+  tip.style.top = Math.max(6, e.clientY - h - 12) + 'px';
+});
+document.addEventListener('pointerdown', e => { if (!(e.target.closest && e.target.closest('[data-tip]'))) tip.style.opacity = 0; });
+const W = el => Math.max(280, Math.min(1060, el.clientWidth || 600));
+
+function gauge(x) {
+  const r = 62, c = 2 * Math.PI * r, fr = x == null ? 0 : Math.max(0, Math.min(1, x)), m = (meta('oee') || 0) / 100;
+  const ang = m * 2 * Math.PI - Math.PI / 2, mx = 75 + Math.cos(ang) * r, my = 75 + Math.sin(ang) * r;
+  return `<svg class="gauge" viewBox="0 0 150 150" role="img" aria-label="OEE ${fp(x)} contra meta ${fn(m * 100)} %">
+   <circle cx="75" cy="75" r="${r}" fill="none" stroke="#24221d" stroke-width="12"/>
+   <circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(fr * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 75 75)"/>
+   <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5" fill="var(--ink)" stroke="#141311" stroke-width="2"><title>Meta ${fn(m * 100)} %</title></circle>
+   <text x="75" y="72" text-anchor="middle" style="font:700 26px var(--fh);fill:var(--goldt)">${x == null ? '—' : fn(x * 100, 1)}</text>
+   <text x="75" y="94" text-anchor="middle" style="font-size:12px;fill:var(--mut)">% OEE</text></svg>`;
+}
+
+/* Barras horizontales: items {lab, v, txt, tip, on(resaltar), ref(marca)} */
+function hbarras(el, items, o = {}) {
+  if (!items.length) { el.innerHTML = '<p class="vacio">Sin datos en el periodo.</p>'; return; }
+  const w = W(el), angosto = w < 560, lw = angosto ? 0 : Math.min(w * 0.36, 230), rw = o.rw || 96, bh = 16, gap = angosto ? 30 : 12, top = angosto ? 18 : 4;
+  const h = top + items.length * (bh + gap) - (angosto ? 12 : 0);
+  const max = Math.max(...items.map(i => Math.max(i.v || 0, i.ref || 0)), 1e-9), x0 = angosto ? 0 : lw + 10, bw = w - x0 - rw - 8;
+  const cmax = angosto ? Math.floor(w / 7) : Math.floor(lw / 6.6);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(o.titulo || '')}">`;
+  items.forEach((it, i) => {
+    const y = top + i * (bh + gap), len = Math.max(2, (it.v || 0) / max * bw);
+    const lab = it.lab.length > cmax ? it.lab.slice(0, cmax - 1) + '…' : it.lab;
+    s += `<g data-tip="${esc(it.tip || '')}"><rect x="0" y="${y - (angosto ? 18 : 5)}" width="${w}" height="${bh + (angosto ? 24 : 10)}" fill="transparent"/>
+      ${angosto ? `<text class="lab" x="0" y="${y - 5}">${esc(lab)}</text>` : `<text class="lab" x="${lw}" y="${y + bh / 2 + 4}" text-anchor="end">${esc(lab)}</text>`}
+      <rect x="${x0}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="#1f1d18"/>
+      <rect x="${x0}" y="${y}" width="${len.toFixed(1)}" height="${bh}" rx="4" fill="${it.on === false ? '#7a6431' : 'var(--gold)'}"/>
+      ${it.ref ? `<rect x="${(x0 + it.ref / max * bw - 1).toFixed(1)}" y="${y - 4}" width="2.5" height="${bh + 8}" fill="var(--ink)"/>` : ''}
+      <text x="${x0 + bw + 8}" y="${y + bh / 2 + 4}" style="fill:var(--ink)">${esc(it.txt)}</text></g>`;
+  });
+  el.innerHTML = s + '</svg>';
+}
+
+/* Línea de tendencia con meta y cruz al pasar el dedo */
+function linea_t(el, pts, metaFr, rot) {
+  const val = pts.filter(p => p.y != null);
+  if (val.length < 2) { el.innerHTML = '<p class="vacio">Se necesitan al menos 2 días con datos completos para ver la tendencia.</p>'; return; }
+  const w = W(el), h = 230, L = 40, R = 64, T = 14, B = 28, pw = w - L - R, ph = h - T - B;
+  const lo = Math.min(...val.map(p => p.y), metaFr == null ? 1 : metaFr), hi = Math.max(...val.map(p => p.y), metaFr || 0);
+  const ybot = Math.max(0, Math.floor((lo - 0.05) * 10) / 10), ytop = Math.max(ybot + 0.2, Math.ceil((hi + 0.02) * 10) / 10), pasoY = (ytop - ybot) > 0.6 ? 0.2 : 0.1;
+  const X = i => L + (pts.length === 1 ? pw / 2 : i / (pts.length - 1) * pw), Y = v => T + ph - (v - ybot) / (ytop - ybot) * ph;
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Tendencia de ${esc(rot)}">`;
+  for (let g = ybot; g <= ytop + 1e-9; g += pasoY) s += `<line x1="${L}" x2="${L + pw}" y1="${Y(g)}" y2="${Y(g)}" stroke="#24221d"/><text x="${L - 6}" y="${Y(g) + 4}" text-anchor="end">${fn(g * 100, 0)}</text>`;
+  const paso = Math.ceil(pts.length / Math.max(2, Math.floor(pw / 56)));
+  pts.forEach((p, i) => { if (i % paso === 0 || i === pts.length - 1) s += `<text x="${X(i)}" y="${h - 8}" text-anchor="middle">${fCorta(p.x)}</text>`; });
+  if (metaFr != null) s += `<line x1="${L}" x2="${L + pw}" y1="${Y(metaFr)}" y2="${Y(metaFr)}" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.2"/><text x="${L + 4}" y="${Y(metaFr) - 6}" style="fill:var(--ink)">Meta ${fn(metaFr * 100)} %</text>`;
+  let d = '', abierto = false;
+  pts.forEach((p, i) => { if (p.y == null) { abierto = false; return; } d += (abierto ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.y).toFixed(1); abierto = true; });
+  s += `<path d="${d}" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linejoin="round"/>`;
+  if (pts.length <= 40) pts.forEach((p, i) => { if (p.y != null) s += `<circle cx="${X(i)}" cy="${Y(p.y)}" r="4" fill="var(--gold)" stroke="#141311" stroke-width="2"/>`; });
+  const ult = [...pts].reverse().find(p => p.y != null), ui = pts.lastIndexOf(ult);
+  s += `<text x="${X(ui) + 8}" y="${Y(ult.y) - 8}" style="fill:var(--goldt);font-weight:600">${fn(ult.y * 100)} %</text>`;
+  s += `<line class="cruz" x1="0" x2="0" y1="${T}" y2="${T + ph}" stroke="var(--gold2)" stroke-width="1" opacity="0"/>`;
+  pts.forEach((p, i) => { const x1 = i === 0 ? L : (X(i - 1) + X(i)) / 2, x2 = i === pts.length - 1 ? L + pw : (X(i) + X(i + 1)) / 2;
+    s += `<rect class="hit" data-i="${i}" x="${x1}" y="${T}" width="${Math.max(1, x2 - x1)}" height="${ph}" fill="transparent" data-tip="${esc(fCorta(p.x) + ' · ' + rot + ': <b>' + (p.y == null ? 'sin dato' : fp(p.y)) + '</b>' + (p.extra || ''))}"/>`; });
+  el.innerHTML = s + '</svg>';
+  const cruz = $('.cruz', el);
+  $$('.hit', el).forEach(r => r.addEventListener('pointerenter', () => { cruz.setAttribute('x1', X(+r.dataset.i)); cruz.setAttribute('x2', X(+r.dataset.i)); cruz.setAttribute('opacity', 1); }));
+  $('svg', el).addEventListener('pointerleave', () => cruz.setAttribute('opacity', 0));
+}
+
+/* Barras verticales: real (oro) con marca del plan */
+function vbarras(el, pts) {
+  if (!pts.some(p => p.v != null)) { el.innerHTML = '<p class="vacio">Sin producción registrada en el periodo.</p>'; return; }
+  const w = W(el), h = 220, L = 52, R = 10, T = 12, B = 28, pw = w - L - R, ph = h - T - B;
+  const max = Math.max(...pts.map(p => Math.max(p.v || 0, p.ref || 0)), 1);
+  const paso = pw / pts.length, bw = Math.max(3, Math.min(34, paso - 2)), Y = v => T + ph - v / max * ph;
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Producción buena contra plan por día">`;
+  for (let k = 0; k <= 4; k++) { const v = max * k / 4; s += `<line x1="${L}" x2="${L + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#24221d"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${fn(v, 0)}</text>`; }
+  const pl = Math.ceil(pts.length / Math.max(2, Math.floor(pw / 56)));
+  pts.forEach((p, i) => {
+    const cx = L + paso * i + paso / 2;
+    if (i % pl === 0 || i === pts.length - 1) s += `<text x="${cx}" y="${h - 8}" text-anchor="middle">${fCorta(p.x)}</text>`;
+    const tipt = `${fCorta(p.x)}<br>Buenas: <b>${fn(p.v, 0)}</b> pzs<br>Plan: <b>${fn(p.ref, 0)}</b> pzs${p.cp != null ? '<br>Cumplimiento: <b>' + fp(p.cp) + '</b>' : ''}`;
+    s += `<g data-tip="${esc(tipt)}"><rect x="${cx - paso / 2}" y="${T}" width="${paso}" height="${ph}" fill="transparent"/>`;
+    if (p.v) { const y = Y(p.v), hh = T + ph - y; s += `<path d="M${cx - bw / 2} ${T + ph}V${y + Math.min(4, hh)}q0 -4 4 -4h${bw - 8}q4 0 4 4V${T + ph}z" fill="var(--gold)"/>`; }
+    if (p.ref) s += `<rect x="${cx - bw / 2 - 3}" y="${Y(p.ref) - 1.25}" width="${bw + 6}" height="2.5" fill="var(--ink)"/>`;
+    s += '</g>';
+  });
+  s += `<line x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}" stroke="#3a352a"/>`;
+  el.innerHTML = s + '</svg>';
+}
+function tablaHTML2(cols, filas) { return tablaHTML(cols, filas).replace('<table>', '<table class="hist">'); }
+function tablaHTML(cols, filas) {
+  return `<div class="scroll"><table><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${filas.map(f => `<tr>${f.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+}
+/* tarjeta de gráfica con botón Tabla */
+function tarjetaGraf(id, titulo, leyenda) {
+  return `<div class="card"><div class="ctit"><h3>${titulo}</h3><button class="mini" type="button" data-tabla="${id}" aria-pressed="false">Ver tabla</button></div>
+   <div class="chart" id="${id}"></div><div id="${id}-t" hidden></div>${leyenda ? `<div class="leg">${leyenda}</div>` : ''}</div>`;
+}
+const TABLAS = new Set();
+function reponerTablas() { TABLAS.forEach(id => { const b = $(`[data-tabla="${id}"]`); if (!b || !$('#' + id)) return; b.setAttribute('aria-pressed', true); b.textContent = 'Ver gráfica'; $('#' + id).hidden = true; $('#' + id + '-t').hidden = false; }); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tabla]'); if (!b) return;
+  const id = b.dataset.tabla, on = b.getAttribute('aria-pressed') !== 'true';
+  if (on) TABLAS.add(id); else TABLAS.delete(id);
+  b.setAttribute('aria-pressed', on); b.textContent = on ? 'Ver gráfica' : 'Ver tabla';
+  $('#' + id).hidden = on; $('#' + id + '-t').hidden = !on;
+});
+
+/* =============== Pareto de paros =============== */
+function pareto(regs) {
+  const m = new Map(); let tot = 0;
+  regs.forEach(r => (r.paros || []).forEach(p => { const v = num(p.m); if (!v || v <= 0) return; const c = causa(p.c); if (c && c.t === 'p') return;
+    const k = c ? c.n : 'Causa eliminada', t = c ? c.t : 'np'; const o = m.get(k) || { n: k, t, min: 0, cnt: 0 }; o.min += v; o.cnt++; m.set(k, o); tot += v; }));
+  const arr = [...m.values()].sort((a, b) => b.min - a.min); let acum = 0, cortado = false;
+  arr.forEach(o => { acum += o.min; o.pct = o.min / tot; o.acum = acum / tot; o.vital = !cortado; if (o.acum >= 0.8 - 1e-9) cortado = true; });
+  return { arr, tot };
+}
+
+/* =============== Tablero =============== */
+function kpi(nom, val, semk, x, f) {
+  return `<div class="kpi"><div class="n"><span>${nom}</span></div><div class="v">${val}</div>${semk ? semHTML(x, semk) : ''}${f ? `<div class="f">${f}</div>` : ''}</div>`;
+}
+function pintarTablero() {
+  cabecera();
+  $$('#periodo .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.p === F.per));
+  optsLineas($('#f-linea'), true, F.lin); optsTurnos($('#f-turno'), true, F.tur);
+  const cu = $('#tab-cuerpo');
+  if (!D.cfg.lineas.length) {
+    cu.innerHTML = `<div class="card vacio"><b>Empiece registrando sus líneas</b>Agregue cada línea o máquina con su tiempo de ciclo ideal; luego registre el primer turno.<div class="btns" style="justify-content:center;margin-top:14px"><button class="btn" type="button" onclick="ir('ajustes')">Configurar líneas</button></div></div>`;
+    return;
+  }
+  const [f1, f2] = rango(), regs = filtrar(f1, f2, F.lin, F.tur), A = agregar(regs);
+  if (!regs.length) {
+    cu.innerHTML = `<div class="card vacio"><b>Sin turnos registrados ${F.per === '1' ? 'este día' : 'en el periodo'}</b>${F.per === '1' ? fLarga(F.fecha) : fCorta(f1) + ' al ' + fCorta(f2)}<div class="btns" style="justify-content:center;margin-top:14px"><button class="btn" type="button" id="b-reg0">Registrar turno</button></div></div>`;
+    $('#b-reg0').onclick = () => { R.fecha = F.fecha; R.id = null; ir('registrar'); };
+    return;
+  }
+  const s = sem(A.oee, 'oee');
+  let h = `<div class="card"><div class="hero">${gauge(A.oee)}<div>
+    <div class="nota">${F.per === '1' ? 'OEE del día' : 'OEE del ' + fCorta(f1) + ' al ' + fCorta(f2)}${F.lin ? ' · ' + esc(linea(F.lin)?.n || '') : ''}${F.tur ? ' · ' + esc(F.tur) : ''}</div>
+    <div style="margin:8px 0">${semHTML(A.oee, 'oee')} <span class="nota">Meta ≥ ${fn(meta('oee'))} %</span></div>
+    <div class="fx">OEE = A × P × Q = ${fp(A.a)} × ${fp(A.p)} × ${fp(A.q)}</div>
+    <div class="nota">${A.n} turno(s) completos${A.inc ? ` · <span style="color:#ffd27a">${A.inc} incompleto(s) sin contar</span>` : ''}</div></div></div></div>`;
+  h += `<div class="kpis" style="margin-bottom:12px">
+   ${kpi('Disponibilidad', fp(A.a), 'a', A.a, `A = TO ÷ TPO = ${fn(A.to, 0)} ÷ ${fn(A.tpo, 0)} min`)}
+   ${kpi('Rendimiento', fp(A.p), 'p', A.p, `P = Σ(Ci×N÷60) ÷ TO = ${fn(A.ideal, 0)} ÷ ${fn(A.to, 0)} min`)}
+   ${kpi('Calidad', fp(A.q), 'q', A.q, A.n > 1 && new Set(regs.filter(r => calc(r).completo).map(r => num(r.ci))).size > 1 ? `Q = Σ(Ci×B÷60) ÷ Σ(Ci×N÷60) = ${fn(A.idealB, 0)} ÷ ${fn(A.ideal, 0)} min` : `Q = B ÷ N = ${fn(A.B, 0)} ÷ ${fn(A.N, 0)} pzs`)}
+   ${kpi('Cumplimiento del plan', fp(A.cp), 'cp', A.cp, `CP = B ÷ Plan = ${fn(A.Bpl, 0)} ÷ ${fn(A.PL, 0)} pzs`)}
+   ${kpi('Piezas buenas', fn(A.B, 0), null, null, `B = N − D = ${fn(A.N, 0)} − ${fn(A.D, 0)} pzs`)}
+   ${kpi('Desperdicio', fp(A.desp), null, null, `Desp = D ÷ N = ${fn(A.D, 0)} ÷ ${fn(A.N, 0)}`)}
+   ${kpi('Paros no planificados', fn(A.pnp, 0) + ' min', null, null, `nf = ${A.nf} paros · PP = ${fn(A.pp, 0)} min planificados`)}
+   ${kpi('MTTR', A.mttr == null ? '—' : fn(A.mttr) + ' min', null, null, `MTTR = PNP ÷ nf = ${fn(A.pnp, 0)} ÷ ${A.nf}`)}
+   ${kpi('MTBF', A.mtbf == null ? '—' : fn(A.mtbf) + ' min', null, null, `MTBF = TO ÷ nf = ${fn(A.to, 0)} ÷ ${A.nf}`)}
+  </div>`;
+  /* Por línea */
+  const porL = D.cfg.lineas.filter(l => !F.lin || l.id === F.lin).map(l => ({ l, a: agregar(regs.filter(r => r.l === l.id)), n: regs.filter(r => r.l === l.id).length }));
+  h += `<div class="card"><div class="ctit"><h3>Por línea</h3><span class="nota">Barra: piezas buenas · marca blanca: plan</span></div><div class="lineas">` + porL.map(({ l, a, n }) => {
+    const ancho = a.PL > 0 ? Math.min(100, a.Bpl / Math.max(a.Bpl, a.PL) * 100) : 0, mk = a.PL > 0 ? a.PL / Math.max(a.Bpl, a.PL) * 100 : null;
+    return `<div class="lin"><h3><span>${esc(l.n)}</span>${n ? semHTML(a.oee, 'oee') : '<span class="sem-nd">Sin registro</span>'}</h3>
+     <div class="met"><div><small>OEE</small><b>${fp(a.oee, 0)}</b></div><div><small>A</small><b>${fp(a.a, 0)}</b></div><div><small>P</small><b>${fp(a.p, 0)}</b></div><div><small>Q</small><b>${fp(a.q, 0)}</b></div></div>
+     <div class="nota" style="display:flex;justify-content:space-between"><span>Buenas ${fn(a.Bpl, 0)} / plan ${fn(a.PL, 0)}</span><span style="white-space:nowrap">${a.cp != null ? semHTML(a.cp, 'cp') : ''} ${fp(a.cp, 0)}</span></div>
+     <div class="bar" data-tip="${esc(l.n + '<br>Buenas: ' + fn(a.Bpl, 0) + ' pzs<br>Plan: ' + fn(a.PL, 0) + ' pzs')}"><i style="width:${ancho}%"></i>${mk != null ? `<u style="left:calc(${mk}% - 1px)"></u>` : ''}</div>
+     <div class="nota">Paros no planificados: ${fn(a.pnp, 0)} min · ${a.nf} paro(s)</div></div>`;
+  }).join('') + '</div></div>';
+  /* Distribución del tiempo */
+  const perdVel = A.to - A.ideal, perdCal = A.ideal - (A.N > 0 ? A.ideal * A.B / A.N : 0), prod = A.N > 0 ? A.ideal * A.B / A.N : 0;
+  const TT = A.tpo + A.pp;
+  const dist = [['Tiempo productivo (piezas buenas a ciclo ideal)', prod, true], ['Pérdida por paros no planificados', A.pnp], ['Pérdida de velocidad y microparos', Math.max(0, perdVel)], ['Pérdida por defectos', Math.max(0, perdCal)], ['Paros planificados', A.pp]];
+  h += tarjetaGraf('g-dist', 'Dónde se fue el tiempo del turno', '<span><i style="background:var(--gold)"></i>Tiempo productivo</span><span><i style="background:#7a6431"></i>Pérdidas y paros</span>');
+  /* Pareto */
+  const P = pareto(regs);
+  h += tarjetaGraf('g-par', `Pareto de paros no planificados · ${fn(P.tot, 0)} min${A.inc ? ' (incluye turnos incompletos)' : ''}`, '<span><i style="background:var(--gold)"></i>Causas que suman el 80 % (pocas vitales)</span><span><i style="background:#7a6431"></i>Resto</span>');
+  /* Tendencia */
+  const multi = F.per !== '1';
+  if (multi) {
+    h += `<div class="card"><div class="ctit"><h3>Tendencia diaria</h3><select id="g-met" style="width:auto;min-height:36px;padding:4px 10px">
+      <option value="oee">OEE</option><option value="a">Disponibilidad</option><option value="p">Rendimiento</option><option value="q">Calidad</option><option value="cp">Cumplimiento del plan</option></select><button class="mini" type="button" data-tabla="g-ten" aria-pressed="false">Ver tabla</button></div>
+      <div class="chart" id="g-ten"></div><div id="g-ten-t" hidden></div><div class="leg"><span><i style="background:var(--gold)"></i>Valor diario</span><span><i style="background:var(--ink);height:2px"></i>Meta</span></div></div>`;
+    h += tarjetaGraf('g-pvr', 'Producción buena contra plan por día', '<span><i style="background:var(--gold)"></i>Piezas buenas</span><span><i style="background:var(--ink);height:3px"></i>Plan</span>');
+  }
+  /* Paros del periodo */
+  const lp = []; regs.slice().sort((a, b) => a.f < b.f ? 1 : -1).forEach(r => (r.paros || []).forEach(p => { if (num(p.m) > 0) lp.push([fCorta(r.f), r.t, linea(r.l)?.n || '—', causa(p.c)?.n || 'Causa eliminada', causa(p.c)?.t === 'p' ? 'Planificado' : 'No planificado', fn(num(p.m), 0), p.x || ''] ); }));
+  h += `<details class="card" ${lp.length <= 8 ? 'open' : ''}><summary class="ctit" style="cursor:pointer"><h3>Registro de paros</h3><span class="nota">${lp.length} paro(s) · toque para ${lp.length <= 8 ? 'ocultar' : 'ver'}</span></summary>${lp.length ? tablaHTML2(['Fecha', 'Turno', 'Línea', 'Causa', 'Tipo', 'min', 'Nota'], lp.slice(0, 300)) : '<p class="nota">Sin paros registrados.</p>'}</details>`;
+  cu.innerHTML = h;
+  /* dibujar */
+  hbarras($('#g-dist'), dist.map(([n, v, on]) => ({ lab: n, v, on: !!on, txt: fn(v, 0) + ' min · ' + (TT > 0 ? fp(v / TT, 0) : '—'), tip: `${n}<br><b>${fn(v, 1)} min</b> · ${TT > 0 ? fp(v / TT) : '—'} del turno` })), { titulo: 'Distribución del tiempo', rw: 118 });
+  $('#g-dist-t').innerHTML = tablaHTML(['Concepto', 'min', '% del turno'], dist.map(([n, v]) => [n, fn(v), TT > 0 ? fp(v / TT) : '—']));
+  hbarras($('#g-par'), P.arr.slice(0, 12).map(o => ({ lab: o.n, v: o.min, on: o.vital, txt: `${fn(o.min, 0)} min · ${fp(o.acum, 0)}`, tip: `${esc(o.n)}<br>${o.t === 'p' ? 'Planificado' : 'No planificado'} · ${o.cnt} paro(s)<br><b>${fn(o.min, 0)} min</b> · ${fp(o.pct)} · acumulado ${fp(o.acum)}` })), { titulo: 'Pareto de paros', rw: 110 });
+  $('#g-par-t').innerHTML = tablaHTML(['Causa', 'Tipo', 'Paros', 'min', '%', '% acumulado'], P.arr.map(o => [o.n, o.t === 'p' ? 'Planificado' : 'No planificado', o.cnt, fn(o.min, 0), fp(o.pct), fp(o.acum)]));
+  if (multi) {
+    const dias = []; for (let f = f1; f <= f2; f = addDias(f, 1)) dias.push(f);
+    const porD = dias.map(f => ({ f, a: agregar(regs.filter(r => r.f === f)) }));
+    const pintarTen = () => {
+      const k = $('#g-met').value, nom = $('#g-met').selectedOptions[0].text;
+      linea_t($('#g-ten'), porD.map(d => ({ x: d.f, y: d.a[k] })), meta(k) / 100, nom);
+      $('#g-ten-t').innerHTML = tablaHTML(['Fecha', 'OEE', 'A', 'P', 'Q', 'CP', 'Buenas', 'Plan'], porD.map(d => [d.f, fp(d.a.oee), fp(d.a.a), fp(d.a.p), fp(d.a.q), fp(d.a.cp), fn(d.a.B, 0), fn(d.a.PL, 0)]));
+    };
+    $('#g-met').onchange = pintarTen; pintarTen();
+    vbarras($('#g-pvr'), porD.map(d => ({ x: d.f, v: d.a.n ? d.a.Bpl || d.a.B : null, ref: d.a.PL || null, cp: d.a.cp })));
+    $('#g-pvr-t').innerHTML = tablaHTML(['Fecha', 'Piezas buenas', 'Plan', 'Cumplimiento'], porD.map(d => [d.f, fn(d.a.B, 0), fn(d.a.PL, 0), fp(d.a.cp)]));
+  }
+  reponerTablas();
+}
+let rz, anchoPrev = innerWidth; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(innerWidth - anchoPrev) < 8) return; anchoPrev = innerWidth; if (vista === 'tablero') pintarTablero(); }, 200); });
+
+/* Resumen para compartir e informe */
+function resumenDatos() {
+  const [f1, f2] = rango(), regs = filtrar(f1, f2, F.lin, F.tur), A = agregar(regs), P = pareto(regs);
+  return { f1, f2, regs, A, P };
+}
+$('#b-compartir').onclick = async () => {
+  const { f1, f2, A, P } = resumenDatos();
+  const ico = k => semIco[sem(A[k], k).e];
+  const t = [`*Tablero de planta${D.cfg.planta ? ' · ' + D.cfg.planta : ''}*`, F.per === '1' ? fLarga(F.fecha) : `${fCorta(f1)} al ${fCorta(f2)}`,
+    (F.lin ? 'Línea: ' + (linea(F.lin)?.n || '') : 'Todas las líneas') + (F.tur ? ' · ' + F.tur : ''), '',
+    `${ico('oee')} OEE: ${fp(A.oee)} (meta ${fn(meta('oee'))} %)`, `${ico('a')} Disponibilidad: ${fp(A.a)}`, `${ico('p')} Rendimiento: ${fp(A.p)}`, `${ico('q')} Calidad: ${fp(A.q)}`,
+    `${ico('cp')} Plan: ${fn(A.Bpl, 0)} de ${fn(A.PL, 0)} pzs (${fp(A.cp)})`, `Paros no planificados: ${fn(A.pnp, 0)} min en ${A.nf} paro(s)`,
+    ...(P.arr.length ? ['', 'Principales paros:', ...P.arr.slice(0, 3).map((o, i) => `${i + 1}. ${o.n}: ${fn(o.min, 0)} min`)] : [])].join('\n');
+  try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(t); CIU.toast('Resumen copiado: péguelo en WhatsApp o correo'); } catch (e) { modalTexto('Resumen del tablero', t, 'Copie el texto:'); }
+};
+$('#b-informe').onclick = () => {
+  const { f1, f2, regs, A, P } = resumenDatos();
+  if (!regs.length) { CIU.toast('No hay turnos en el periodo'); return; }
+  const v = (k, nom) => [nom, sem(A[k], k).e || 'alerta', `Meta ≥ ${fn(meta(k))} % · obtenido ${fp(A[k])}`];
+  CIU.informe({
+    titulo: 'Tablero de planta' + (D.cfg.planta ? ' · ' + D.cfg.planta : ''),
+    subtitulo: (F.per === '1' ? fLarga(F.fecha) : `Del ${f1} al ${f2}`) + ' · ' + (F.lin ? linea(F.lin)?.n : 'Todas las líneas') + (F.tur ? ' · ' + F.tur : ''),
+    datos: [['Tiempo planificado de operación', 'TPO', fn(A.tpo, 0), 'min'], ['Paros planificados', 'PP', fn(A.pp, 0), 'min'], ['Paros no planificados', 'PNP', fn(A.pnp, 0), 'min'],
+      ['Número de paros no planificados', 'nf', String(A.nf), 'paros'], ['Piezas producidas', 'N', fn(A.N, 0), 'pzs'], ['Piezas defectuosas', 'D', fn(A.D, 0), 'pzs'], ['Plan de producción', 'Plan', fn(A.PL, 0), 'pzs']],
+    resultados: [['Tiempo de operación', 'TO', fn(A.to, 0), 'min', 'TO = TPO − PNP'], ['Disponibilidad', 'A', fp(A.a), '', 'A = TO ÷ TPO'], ['Rendimiento', 'P', fp(A.p), '', 'P = Σ(Ci × N ÷ 60) ÷ TO'],
+      ['Calidad', 'Q', fp(A.q), '', 'Q = B ÷ N'], ['Eficiencia global del equipo', 'OEE', fp(A.oee), '', 'OEE = A × P × Q'], ['Cumplimiento del plan', 'CP', fp(A.cp), '', 'CP = B ÷ Plan'],
+      ['Desperdicio', 'Desp', fp(A.desp), '', 'Desp = D ÷ N'], ['Tiempo medio para reparar', 'MTTR', fn(A.mttr), 'min', 'MTTR = PNP ÷ nf'], ['Tiempo medio entre paros', 'MTBF', fn(A.mtbf), 'min', 'MTBF = TO ÷ nf']],
+    verificacion: [v('oee', 'OEE'), v('a', 'Disponibilidad'), v('p', 'Rendimiento'), v('q', 'Calidad'), v('cp', 'Cumplimiento del plan')],
+    pasos: ['Se suman tiempos y piezas de todos los turnos completos antes de dividir (ISO 22400-2).', 'Los paros planificados se restan del turno; los no planificados bajan la disponibilidad.', `Turnos completos: ${A.n}${A.inc ? '; incompletos no contados: ' + A.inc : ''}.`],
+    tablas: [
+      { titulo: 'Turnos', columnas: ['Fecha', 'Turno', 'Línea', 'Plan', 'N', 'D', 'A', 'P', 'Q', 'OEE', 'CP'], filas: regs.slice().sort((a, b) => a.f < b.f ? -1 : 1).map(r => { const c = calc(r); return [r.f, r.t, linea(r.l)?.n || '—', fn(c.PL, 0), fn(c.N, 0), fn(c.D, 0), fp(c.a), fp(c.p), fp(c.q), fp(c.oee), fp(c.cp)]; }) },
+      { titulo: 'Pareto de paros', columnas: ['Causa', 'Tipo', 'Paros', 'min', '%', '% acumulado'], filas: P.arr.map(o => [o.n, o.t === 'p' ? 'Planificado' : 'No planificado', String(o.cnt), fn(o.min, 0), fp(o.pct), fp(o.acum)]) }]
+  });
+};
+
+/* =============== Registrar =============== */
+const CAMPOS = [
+  { k: 'tt', lab: 'Duración total del turno', u: 'min', g: '480 (turno de 8 h)', min: 1, max: 1440 },
+  { k: 'pl', lab: 'Producción planificada para el turno', u: 'piezas', g: 'la cantidad del programa del día', min: 0 },
+  { k: 'n', lab: 'Piezas producidas en total, buenas y defectuosas', u: 'piezas', g: 'lectura del contador al cierre', min: 0 },
+  { k: 'd', lab: 'Piezas defectuosas: rechazo y reproceso', u: 'piezas', g: '0 si no hubo defectos', min: 0 },
+  { k: 'ci', lab: 'Tiempo de ciclo ideal de la línea', u: 's/pieza', g: 'velocidad de diseño; 1,5 s = 2 400 pzs/h', min: 0.0001, max: 86400 }];
+const R = { id: null, fecha: null, lin: null, tur: null, borr: null };
+function regActual() { return D.reg.find(r => r.f === R.fecha && r.l === R.lin && r.t === R.tur); }
+function pintarRegistro() {
+  if (!D.cfg.lineas.length) {
+    $('#r-datos').innerHTML = `<div class="vacio"><b>Primero agregue sus líneas</b>El registro necesita al menos una línea con su ciclo ideal.<div class="btns" style="justify-content:center;margin-top:14px"><button class="btn" type="button" onclick="ir('ajustes')">Ir a Ajustes</button></div></div>`;
+    $('#r-paros').innerHTML = ''; $('#r-res').innerHTML = ''; return;
+  }
+  if (R.id) { const r = D.reg.find(x => x.id === R.id); if (r) { R.fecha = r.f; R.lin = r.l; R.tur = r.t; } R.id = null; }
+  R.fecha = R.fecha || F.fecha; R.lin = linea(R.lin) ? R.lin : (F.lin || D.cfg.lineas[0].id); R.tur = D.cfg.turnos.includes(R.tur) ? R.tur : (F.tur || D.cfg.turnos[0]);
+  optsLineas($('#r-linea'), false, R.lin); optsTurnos($('#r-turno'), false, R.tur); $('#r-fecha').value = R.fecha;
+  const ex = regActual(), l = linea(R.lin);
+  R.borr = ex ? JSON.parse(JSON.stringify(ex)) : { id: uid(), f: R.fecha, l: R.lin, t: R.tur, tt: l.tt ?? '', pl: '', n: '', d: '', ci: l.ci ?? '', resp: '', obs: '', paros: [] };
+  $('#r-estado').innerHTML = ex ? '<span class="sem-alerta">Editando</span> Ya hay un registro para esta línea, fecha y turno.' : '<span class="sem-nd">Nuevo</span> Llene los datos al cierre del turno. Los del ciclo y turno vienen de la línea.';
+  $('#r-borrar').hidden = !ex;
+  $('#r-datos').innerHTML = '<h3>Datos del turno</h3><div class="grid">' + CAMPOS.map(c => `<div class="campo"><label for="c-${c.k}">${c.lab}</label>
+     <input id="c-${c.k}" data-k="${c.k}" type="number" inputmode="decimal" step="any" min="${c.min}" ${c.max ? `max="${c.max}"` : ''} placeholder="Guía: ${esc(c.g.split(' ')[0])}" value="${esc(R.borr[c.k] ?? '')}">
+     <small>${c.u} · guía: ${esc(c.g)}</small><span class="err" id="e-${c.k}"></span></div>`).join('') +
+   `<div class="campo"><label for="c-resp">Responsable del turno</label><input id="c-resp" data-k="resp" maxlength="50" placeholder="Guía: nombre del supervisor" value="${esc(R.borr.resp)}"><small>Texto · opcional</small></div>
+    <div class="campo"><label for="c-obs">Observación breve del turno</label><input id="c-obs" data-k="obs" maxlength="140" placeholder="Guía: cambio de lote a las 10:00" value="${esc(R.borr.obs)}"><small>Texto · máximo 140 caracteres</small></div></div>`;
+  $$('#r-datos input').forEach(i => i.addEventListener('input', () => { R.borr[i.dataset.k] = i.value; validar(i); recalc(); }));
+  pintarParos(); recalc();
+}
+function validar(i) {
+  const c = CAMPOS.find(x => x.k === i.dataset.k); if (!c) return true;
+  const v = num(i.value), e = $('#e-' + c.k); let m = '';
+  if (i.value !== '' && v == null) m = 'Escriba solo números';
+  else if (v != null && v < c.min) m = `Debe ser mayor o igual a ${c.min === 0.0001 ? '0 (y distinto de 0)' : c.min}`;
+  else if (v != null && c.max && v > c.max) m = `Máximo ${c.max} ${c.u}`;
+  if (c.k === 'd' && v != null && num(R.borr.n) != null && v > num(R.borr.n)) m = 'No puede superar las piezas producidas';
+  i.classList.toggle('mal', !!m); e.textContent = m; return !m;
+}
+function pintarParos() {
+  const opts = sel => [['np', 'No planificados'], ['p', 'Planificados']].map(([t, n]) => `<optgroup label="${n}">` + D.cfg.causas.filter(c => c.t === t).map(c => `<option value="${c.id}" ${c.id === sel ? 'selected' : ''}>${esc(c.n)}</option>`).join('') + '</optgroup>').join('');
+  $('#r-paros').innerHTML = R.borr.paros.length ? R.borr.paros.map((p, i) => `<div class="paro" data-i="${i}">
+    <div><label class="vis" for="p-c${i}">Causa del paro ${i + 1}</label><select id="p-c${i}" data-f="c">${opts(p.c)}</select></div>
+    <div><label class="vis" for="p-m${i}">Duración del paro ${i + 1} en minutos</label><input id="p-m${i}" data-f="m" type="number" inputmode="decimal" step="any" min="0" placeholder="min" value="${esc(p.m)}"></div>
+    <button type="button" data-del="${i}" aria-label="Quitar paro ${i + 1}">×</button>
+    <div class="nota-p"><label class="vis" for="p-x${i}">Nota del paro ${i + 1}</label><input id="p-x${i}" data-f="x" maxlength="80" placeholder="Nota opcional: equipo, acción tomada" value="${esc(p.x)}"></div>
+    <div class="tipo">${causa(p.c)?.t === 'p' ? 'Planificado: se resta del tiempo planificado' : 'No planificado: baja la disponibilidad'} · minutos (guía: 15)</div></div>`).join('')
+    : '<p class="nota">Sin paros anotados. Si la línea paró, agregue cada paro.</p>';
+  $$('#r-paros .paro').forEach(d => {
+    const i = +d.dataset.i;
+    $$('[data-f]', d).forEach(x => x.addEventListener(x.tagName === 'SELECT' ? 'change' : 'input', () => {
+      R.borr.paros[i][x.dataset.f] = x.value;
+      if (x.dataset.f === 'c') $('.tipo', d).textContent = (causa(x.value)?.t === 'p' ? 'Planificado: se resta del tiempo planificado' : 'No planificado: baja la disponibilidad') + ' · minutos (guía: 15)';
+      if (x.dataset.f === 'm') x.classList.toggle('mal', x.value !== '' && (num(x.value) == null || num(x.value) < 0));
+      recalc();
+    }));
+    $('[data-del]', d).onclick = () => { R.borr.paros.splice(i, 1); pintarParos(); recalc(); };
+  });
+}
+$('#r-addparo').onclick = () => { R.borr.paros.push({ c: D.cfg.causas.find(c => c.t === 'np')?.id || D.cfg.causas[0]?.id, m: '', x: '' }); pintarParos(); const u = $$('#r-paros input[data-f=m]').pop(); u && u.focus(); };
+function fila(nom, sim, val, unid, semk, x, fx) {
+  const nd = val === '—';
+  return `<div class="rs"><div class="r1"><span>${nom} <span class="nota">(${sim})</span></span>
+   <span class="der">${semk && !nd ? semHTML(x, semk) : ''}<b class="${nd ? 'nd' : ''}">${nd ? 'Falta dato' : val + (unid ? ' ' + unid : '')}</b></span></div><div class="fx">${fx}</div></div>`;
+}
+function recalc() {
+  const c = calc(R.borr);
+  $('#r-parostot').textContent = `Planificados ${fn(c.pp, 0)} min · No planificados ${fn(c.pnp, 0)} min (${c.nf})`;
+  const s = (x, d = 0) => fn(x, d);
+  $('#r-res').innerHTML = (c.avisos.length ? `<div style="grid-column:1/-1;margin-bottom:6px">${c.avisos.map(a => `<span class="sem-mal sem">Revisar</span> <span class="nota">${esc(a)}</span>`).join('<br>')}</div>` : '') +
+    fila('Tiempo planificado de operación', 'TPO', s(c.tpo), 'min', null, null, `TPO = TT − PP = ${s(c.TT)} − ${s(c.pp)}`) +
+    fila('Tiempo de operación', 'TO', s(c.to), 'min', null, null, `TO = TPO − PNP = ${s(c.tpo)} − ${s(c.pnp)}`) +
+    fila('Disponibilidad', 'A', fp(c.a), '', 'a', c.a, `A = TO ÷ TPO = ${s(c.to)} ÷ ${s(c.tpo)}`) +
+    fila('Rendimiento', 'P', fp(c.p), '', 'p', c.p, `P = (Ci × N ÷ 60) ÷ TO = (${s(c.Ci, 3)} × ${s(c.N)} ÷ 60) ÷ ${s(c.to)}`) +
+    fila('Piezas buenas', 'B', s(c.b), 'pzs', null, null, `B = N − D = ${s(c.N)} − ${s(c.D)}`) +
+    fila('Calidad', 'Q', fp(c.q), '', 'q', c.q, `Q = B ÷ N = ${s(c.b)} ÷ ${s(c.N)}`) +
+    fila('Eficiencia global del equipo', 'OEE', fp(c.oee), '', 'oee', c.oee, `OEE = A × P × Q = ${fp(c.a)} × ${fp(c.p)} × ${fp(c.q)}`) +
+    fila('Cumplimiento del plan', 'CP', fp(c.cp), '', 'cp', c.cp, `CP = B ÷ Plan = ${s(c.b)} ÷ ${s(c.PL)}`) +
+    fila('Desperdicio', 'Desp', fp(c.desp), '', null, null, `Desp = D ÷ N = ${s(c.D)} ÷ ${s(c.N)}`) +
+    fila('Tiempo medio para reparar', 'MTTR', c.mttr == null ? '—' : fn(c.mttr), 'min', null, null, `MTTR = PNP ÷ nf = ${s(c.pnp)} ÷ ${c.nf}`) +
+    fila('Tiempo medio entre paros', 'MTBF', c.mtbf == null ? '—' : fn(c.mtbf), 'min', null, null, `MTBF = TO ÷ nf = ${s(c.to)} ÷ ${c.nf}`);
+}
+$('#r-donde').innerHTML = ['TT: duración total del turno (min)', 'PP: paros planificados (min)', 'PNP: paros no planificados (min)', 'nf: número de paros no planificados', 'TPO: tiempo planificado de operación (min)', 'TO: tiempo de operación (min)', 'Ci: tiempo de ciclo ideal (s/pieza)', 'N: piezas producidas en total (pzs)', 'D: piezas defectuosas (pzs)', 'B: piezas buenas (pzs)', 'Plan: piezas planificadas (pzs)', 'A, P, Q: disponibilidad, rendimiento y calidad (%)'].map(x => `<li>${x}</li>`).join('');
+$('#r-verdonde').onclick = () => { $('#r-donde').hidden = !$('#r-donde').hidden; };
+const cambiarClave = () => { R.fecha = $('#r-fecha').value || hoy(); R.lin = $('#r-linea').value; R.tur = $('#r-turno').value; pintarRegistro(); };
+$('#r-fecha').onchange = cambiarClave; $('#r-linea').onchange = cambiarClave; $('#r-turno').onchange = cambiarClave;
+$('#r-guardar').onclick = () => {
+  const malos = $$('#r-datos input[data-k]').filter(i => !validar(i));
+  if (malos.length) { malos[0].focus(); CIU.toast('Corrija los datos marcados en rojo'); return; }
+  const r = R.borr; r.f = R.fecha; r.l = R.lin; r.t = R.tur;
+  r.paros = r.paros.filter(p => num(p.m) > 0);
+  CAMPOS.forEach(c => { r[c.k] = r[c.k] === '' ? '' : num(r[c.k]); });
+  const i = D.reg.findIndex(x => x.f === r.f && x.l === r.l && x.t === r.t);
+  if (i >= 0) D.reg[i] = { ...r, id: D.reg[i].id }; else D.reg.push(r);
+  guardar();
+  const c = calc(r);
+  CIU.toast(c.completo ? `Guardado · OEE ${fp(c.oee)}` : 'Guardado (faltan datos para el OEE)');
+  F.fecha = r.f; $('#fecha').value = r.f; pintarRegistro();
+};
+$('#r-limpiar').onclick = () => { const l = linea(R.lin); Object.assign(R.borr, { tt: l?.tt ?? '', pl: '', n: '', d: '', ci: l?.ci ?? '', resp: '', obs: '', paros: [] }); const e = regActual(); pintarRegistroSinCargar(e); };
+function pintarRegistroSinCargar() {
+  $$('#r-datos input[data-k]').forEach(i => { i.value = R.borr[i.dataset.k] ?? ''; validar(i); }); pintarParos(); recalc();
+}
+$('#r-borrar').onclick = () => modal('¿Borrar este registro?', `<p>${esc(linea(R.lin)?.n)} · ${esc(R.tur)} · ${fLarga(R.fecha)}. No se puede deshacer.</p>`, [['Borrar', () => { D.reg = D.reg.filter(x => !(x.f === R.fecha && x.l === R.lin && x.t === R.tur)); guardar(); CIU.toast('Registro borrado'); pintarRegistro(); }, true], ['Cancelar']]);
+
+/* =============== Historial =============== */
+const H = { lin: '', d: null, h: null };
+function pintarHist() {
+  if (!H.h) { H.h = hoy(); H.d = addDias(H.h, -29); }
+  optsLineas($('#h-linea'), true, H.lin); $('#h-desde').value = H.d; $('#h-hasta').value = H.h;
+  const regs = filtrar(H.d, H.h, H.lin, '').sort((a, b) => a.f === b.f ? (a.t < b.t ? -1 : 1) : (a.f < b.f ? 1 : -1));
+  $('#h-cuenta').textContent = regs.length + ' turno(s)';
+  $('#h-tabla').innerHTML = regs.length ? '<tr><th>Fecha</th><th>Turno</th><th>Línea</th><th>OEE</th><th>A</th><th>P</th><th>Q</th><th>Buenas / plan</th><th>Paros NP</th><th>Responsable</th></tr>' +
+    regs.map(r => { const c = calc(r); return `<tr class="click" data-id="${r.id}" tabindex="0"><td>${fCorta(r.f)}/${r.f.slice(2, 4)}</td><td>${esc(r.t)}</td><td>${esc(linea(r.l)?.n || '—')}</td><td>${c.avisos.length ? '<span class="sem-mal sem">Revisar</span>' : c.completo ? semHTML(c.oee, 'oee') + ' ' + fp(c.oee) : '<span class="sem-nd">Incompleto</span>'}</td><td>${fp(c.a, 0)}</td><td>${fp(c.p, 0)}</td><td>${fp(c.q, 0)}</td><td>${fn(c.b, 0)} / ${fn(c.PL, 0)}</td><td>${fn(c.pnp, 0)} min</td><td>${esc(r.resp || '')}</td></tr>`; }).join('')
+    : '<tr><td class="vacio">Sin turnos en el rango.</td></tr>';
+  $$('#h-tabla tr.click').forEach(tr => { const ab = () => { R.id = tr.dataset.id; ir('registrar'); }; tr.onclick = ab; tr.onkeydown = e => { if (e.key === 'Enter') ab(); }; });
+}
+$('#h-linea').onchange = e => { H.lin = e.target.value; pintarHist(); };
+$('#h-desde').onchange = e => { H.d = e.target.value || H.d; pintarHist(); };
+$('#h-hasta').onchange = e => { H.h = e.target.value || H.h; pintarHist(); };
+
+/* =============== Ajustes =============== */
+function pintarAjustes() {
+  $('#a-planta').value = D.cfg.planta || ''; $('#a-turnos').value = D.cfg.turnos.join(', ');
+  $('#a-lineas').innerHTML = D.cfg.lineas.length ? D.cfg.lineas.map(l => `<div class="itemconf"><div><b>${esc(l.n)}</b><br><small>Ciclo ideal ${l.ci != null && l.ci !== '' ? fn(l.ci, 3) + ' s/pieza (' + fn(3600 / l.ci, 0) + ' pzs/h)' : 'sin dato'} · turno ${l.tt ? fn(l.tt, 0) + ' min' : 'sin dato'}</small></div>
+     <div class="btns"><button class="mini" type="button" data-led="${l.id}">Editar</button><button class="mini" type="button" data-ldel="${l.id}" style="color:#ffaaa3">Quitar</button></div></div>`).join('') : '<p class="nota">Aún no hay líneas.</p>';
+  $('#a-metas').innerHTML = METAS.map(([k, n, u, d, g]) => `<div class="campo"><label for="m-${k}">${n}</label><input id="m-${k}" data-m="${k}" type="number" inputmode="decimal" step="any" min="0" max="100" value="${esc(D.cfg.metas[k] ?? '')}" placeholder="Guía: ${d}"><small>${u} · ${g}</small></div>`).join('');
+  $$('#a-metas input').forEach(i => i.onchange = () => { const v = num(i.value); if (v == null || v < 0 || v > 100) { i.classList.add('mal'); CIU.toast('La meta va de 0 a 100'); return; } i.classList.remove('mal'); D.cfg.metas[i.dataset.m] = v; guardar(); CIU.toast('Meta guardada'); });
+  $('#a-causas').innerHTML = D.cfg.causas.map(c => `<div class="itemconf"><div>${esc(c.n)}<br><small>${c.t === 'p' ? 'Planificado' : 'No planificado'}</small></div><button class="mini" type="button" data-cdel="${c.id}" style="color:#ffaaa3">Quitar</button></div>`).join('');
+  $$('[data-ldel]').forEach(b => b.onclick = () => { const l = linea(b.dataset.ldel), n = D.reg.filter(r => r.l === l.id).length;
+    modal('¿Quitar la línea?', `<p><b>${esc(l.n)}</b>${n ? ` tiene ${n} turno(s) registrados; también se borrarán.` : ''}</p>`, [['Quitar', () => { D.cfg.lineas = D.cfg.lineas.filter(x => x.id !== l.id); D.reg = D.reg.filter(r => r.l !== l.id); guardar(); pintarAjustes(); }, true], ['Cancelar']]); });
+  $$('[data-led]').forEach(b => b.onclick = () => { const l = linea(b.dataset.led); $('#a-lnom').value = l.n; $('#a-lci').value = l.ci ?? ''; $('#a-ltt').value = l.tt ?? ''; $('#a-ladd').dataset.ed = l.id; $('#a-ladd').textContent = 'Guardar cambios'; $('#a-lnom').focus(); });
+  $$('[data-cdel]').forEach(b => b.onclick = () => { D.cfg.causas = D.cfg.causas.filter(c => c.id !== b.dataset.cdel); guardar(); pintarAjustes(); });
+  let kb = 0; try { kb = (localStorage.getItem('ciu:' + CIU.id + ':datos') || '').length / 1024; } catch (e) {}
+  $('#a-uso').textContent = `${D.reg.length} turno(s) guardados · ${fn(kb, 0)} KB en este dispositivo.`;
+}
+$('#a-planta').onchange = e => { D.cfg.planta = e.target.value.trim(); guardar(); CIU.toast('Guardado'); };
+$('#a-turnos').onchange = e => { const t = [...new Set(e.target.value.split(',').map(x => x.trim()).filter(Boolean))]; if (!t.length) { CIU.toast('Escriba al menos un turno'); return; } D.cfg.turnos = t; guardar(); CIU.toast('Turnos guardados'); };
+$('#a-ladd').onclick = () => {
+  const n = $('#a-lnom').value.trim(), ci = num($('#a-lci').value), tt = num($('#a-ltt').value), e = $('#a-lerr');
+  e.textContent = !n ? 'Escriba el nombre de la línea' : (ci == null || ci <= 0) ? 'El ciclo ideal debe ser mayor de 0 s/pieza' : (tt != null && (tt <= 0 || tt > 1440)) ? 'El turno va de 1 a 1 440 min' : '';
+  if (e.textContent) return;
+  const ed = $('#a-ladd').dataset.ed;
+  if (ed) { Object.assign(linea(ed), { n, ci, tt }); delete $('#a-ladd').dataset.ed; $('#a-ladd').textContent = 'Agregar línea'; }
+  else D.cfg.lineas.push({ id: uid(), n, ci, tt });
+  guardar(); ['#a-lnom', '#a-lci', '#a-ltt'].forEach(s => $(s).value = ''); pintarAjustes(); CIU.toast('Línea guardada');
+};
+$('#a-cadd').onclick = () => { const n = $('#a-cnom').value.trim(); if (!n) { CIU.toast('Escriba el nombre de la causa'); return; } D.cfg.causas.push({ id: uid(), n, t: $('#a-ctipo').value }); $('#a-cnom').value = ''; guardar(); pintarAjustes(); };
+$('#a-copiar').onclick = async () => { const t = JSON.stringify(D); try { await navigator.clipboard.writeText(t); CIU.toast('Respaldo copiado'); } catch (e) { modalTexto('Respaldo del tablero', t, 'Copie todo el texto y guárdelo en una nota o correo:'); } };
+$('#a-pegar').onclick = () => modal('Restaurar respaldo', '<p class="nota">Pegue el texto del respaldo. Reemplaza los datos actuales de este dispositivo.</p><label class="vis" for="m-txt">Texto del respaldo</label><textarea id="m-txt"></textarea>', [['Restaurar', () => {
+  try { const o = JSON.parse($('#m-txt').value); if (!o || o.v !== V || !o.cfg || !Array.isArray(o.reg)) throw 0; D = o; guardar(); CIU.toast('Respaldo restaurado'); pintarAjustes(); } catch (e) { CIU.toast('El texto no es un respaldo válido'); return false; }
+}, true], ['Cancelar']]);
+$('#a-borrar').onclick = () => modal('¿Borrar todos los datos?', '<p>Se borran líneas, turnos y ajustes de este dispositivo. No se puede deshacer.</p>', [['Borrar todo', () => { D = nuevo(); guardar(); pintarAjustes(); CIU.toast('Datos borrados'); }, true], ['Cancelar']]);
+$$('[data-libro]').forEach(b => b.onclick = () => CIU.irLibro(b.dataset.libro, 1));
+
+/* =============== Modal propio (sin alert/confirm) =============== */
+function modal(tit, cuerpo, botones) {
+  $('#m-tit').textContent = tit; $('#m-cuerpo').innerHTML = cuerpo;
+  $('#m-btns').innerHTML = ''; botones.forEach(([t, fnc, prim]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (prim ? '' : ' s'); b.textContent = t;
+    b.onclick = () => { if (fnc && fnc() === false) return; $('#modal').classList.remove('on'); }; $('#m-btns').appendChild(b); });
+  $('#modal').classList.add('on'); const f = $('#m-cuerpo textarea') || $('#m-btns .btn'); f && f.focus();
+}
+function modalTexto(tit, t, nota) { modal(tit, `<p class="nota">${nota}</p><textarea readonly id="m-txt">${esc(t)}</textarea>`, [['Cerrar']]); setTimeout(() => { const x = $('#m-txt'); x && x.select(); }, 50); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').classList.remove('on'); });
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').classList.remove('on'); });
+
+/* =============== Arranque =============== */
+ir(hashVista() || 'tablero', true);
+</script>
+</body>
+</html>

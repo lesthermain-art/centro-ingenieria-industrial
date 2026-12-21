@@ -38,7 +38,7 @@ WebP pequeñas embebidas en el HTML o en un .js de datos. Nada de PDF ni zip den
    resultados:[[etiqueta, símbolo, valor, unidad, fórmula]], verificacion:[[criterio, estado 'ok'|'mal'|'alerta', referencia]],
    pasos:[texto], tablas:[{titulo, columnas:[...], filas:[[...]]}]})` abre el generador de informes de la app
    (PDF y Excel en negro y dorado, con proyecto, cliente y responsable).
-- `CIU.irCalc('A-06')` abre una calculadora por código; `CIU.irLibro('b12', 32)` abre un libro en una página.
+- `CIU.irCalc('A-06')` abre una calculadora por código (`CIU.irCalc('P-01','l18')` si el código se repite entre libros); `CIU.irLibro('b12', 32)` abre un libro en una página.
 - `CIU.toast(texto)`.
 
 ## Al terminar

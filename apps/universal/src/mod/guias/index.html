@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guías de bolsillo</title>
+<link rel="stylesheet" href="../comun.css">
+<script src="../comun.js"></script>
+<script src="datos.js"></script>
+<style>
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,transparent);padding:4px 0 10px;margin:-16px 0 4px}
+.top .fila{display:flex;gap:8px;align-items:center;padding-top:12px}
+.top h1{font-size:21px;margin:0;flex:1;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.top h1 small{font:600 12.5px var(--ff);color:var(--mut)}
+.volver{min-height:40px;padding:6px 12px}
+#q{margin-top:10px;padding-left:40px;background:#0e0d0b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23d9b45a' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 13px 50% no-repeat}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13.5px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold2);font-weight:600}
+.libros{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.lb{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;text-align:left;width:100%;color:inherit}
+.lb:hover{border-color:var(--gold2)}
+.lb .cv{width:54px;height:72px;border-radius:8px;flex:none;background:#1d1b17 center/cover;display:grid;place-items:center;font:800 20px var(--fh);color:var(--gold)}
+.lb b{display:block;font:600 15.5px/1.25 var(--fh)}.lb small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.35}
+.lb .n{font:800 11px var(--ff);letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.cab{display:flex;gap:14px;align-items:center;margin:4px 0 14px}
+.cab .cv{width:66px;height:88px;border-radius:10px;flex:none;background:#1d1b17 center/cover;border:1px solid var(--line)}
+.cab p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.cab .n{font:800 11.5px var(--ff);letter-spacing:.14em;color:var(--gold)}
+.indice{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}.indice::-webkit-scrollbar{display:none}
+.sec{font:700 17px var(--fh);margin:20px 0 10px;padding-bottom:7px;border-bottom:2px solid var(--gold2);display:flex;gap:8px;align-items:baseline;scroll-margin-top:200px}
+.sec i{font:800 12px var(--ff);color:var(--gold);font-style:normal;letter-spacing:.08em}
+.fc{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:12px 14px;margin-bottom:12px;scroll-margin-top:200px}
+.fc.brillo{animation:brillo 1.6s ease}@keyframes brillo{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:none}}
+.fc h3{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-size:16px;margin:0 0 8px}
+.fc h3 small{font:600 11.5px var(--ff);color:var(--mut);white-space:nowrap;margin-top:3px}
+.est{background:none;border:0;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;min-width:36px;min-height:36px;margin:-6px -8px 0 0}
+.est[aria-pressed=true]{color:var(--gold)}
+.fxm{background:#0e0d0b;border:1px solid #2a261d;border-radius:10px;padding:12px 10px;font:17px/1.6 "Cambria Math","STIX Two Math","Times New Roman",serif;color:#fff;text-align:center;overflow-x:auto;white-space:nowrap}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr .nu,.fr .de{display:block;padding:0 3px;line-height:1.25}.fr .nu{border-bottom:1px solid currentColor}
+.rt .ri{display:inline-block;border-top:1px solid currentColor;padding:1px 2px 0}.ov{text-decoration:overline}.pg{font-size:1.15em}
+.sep{display:inline-block;width:18px}
+.fxm sub,.fxm sup{font-size:.68em;line-height:0}
+.dn{margin-top:10px;font-size:14px;color:#e6dcc4}
+.dn>b{display:block;font:800 11.5px var(--ff);letter-spacing:.14em;color:var(--gold);margin-bottom:4px}
+.dn div{padding:3px 0 3px 12px;text-indent:-12px;line-height:1.45}
+.dn .s{font:600 15px "Cambria Math","Times New Roman",serif;color:#fff}.dn sub,.dn sup{font-size:.7em}
+.dn .u{color:var(--goldt);font-size:13px;white-space:nowrap}
+.gu{margin-top:10px;background:#2a2112;border:1px solid #4a3a1a;border-radius:10px;padding:8px 11px;font-size:13.5px;color:#f0dca8}
+.gu b{color:var(--gold)}
+.acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.acc .btn{min-height:38px;padding:6px 12px;font-size:13.5px}
+.vacio{color:var(--mut);text-align:center;padding:30px 10px}
+.res-q{font-size:13px;color:var(--mut);margin:4px 0 10px}
+.oculto{display:none!important}
+.tarj{min-height:240px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.tarj h2{font-size:22px;margin:6px 0 4px}.tarj .n{font:800 11.5px var(--ff);letter-spacing:.14em;color:var(--gold)}
+.tarj .fxm{margin-top:14px}
+@media(min-width:760px){.fxm{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div class="fila"><button class="btn s volver oculto" id="volver" type="button" aria-label="Volver">‹ Volver</button><h1 id="tit">Guías de bolsillo</h1>
+   <button class="btn s volver" id="exp" type="button" title="Exportar como informe en PDF o Excel">Exportar</button></div>
+  <input id="q" type="search" placeholder="Buscar fórmula o tema: Cpk, VAN…" aria-label="Buscar fórmula" autocomplete="off">
+  <div class="chips" id="chips" role="toolbar" aria-label="Filtros"></div>
+ </div>
+ <main id="vista"></main>
+</div>
+<script>
+(function(){
+'use strict';
+var G = window.GUIAS || [], V = document.getElementById('vista'), Q = document.getElementById('q'), CH = document.getElementById('chips');
+var AREAS = {fis:'Física',ene:'Energía y bombeo',pla:'Plantas y mantenimiento',pro:'Producción',cal:'Calidad y seguridad',log:'Logística y comercio',fin:'Finanzas y proyectos',dat:'Datos'};
+var fav = CIU.ls('fav') || [], area = '', actual = null, repaso = null;
+var TODAS = [];
+G.forEach(function(g){ g.sec.forEach(function(s, si){ s.fs.forEach(function(f, fi){
+  f.k = g.id + '-' + si + '-' + fi; f.g_ = g; f.s_ = s;
+  f.bus = norm([f.n, f.x, s.t, g.t, 'libro ' + g.num, f.gt].concat(f.d.map(function(d){ return d[1] + ' ' + d[4] + ' ' + d[3]; })).join(' '));
+  TODAS.push(f); }); }); });
+function norm(t){ return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function nF(g){ return g.sec.reduce(function(a, s){ return a + s.fs.length; }, 0); }
+function cv(id){ return 'background-image:url(../../cv/' + id + '.webp)'; }
+
+function tarjeta(f, conLibro){
+  var g = f.g_, es = fav.indexOf(f.k) >= 0;
+  var dn = f.d.map(function(d){ return '<div><span class="s">' + d[0] + '</span>: ' + d[2] + (d[3] ? ' <span class="u">[' + esc(d[3]) + ']</span>' : '') + '</div>'; }).join('');
+  var acc = '<button class="btn s" type="button" data-a="copiar">Copiar</button>';
+  if (f.c) acc += '<button class="btn" type="button" data-a="calc" title="' + esc(f.c[2]) + '">Calculadora ' + esc(f.c[1]) + '</button>';
+  if (f.p) acc += '<button class="btn s" type="button" data-a="libro">Ver en el libro · pág. ' + f.p + '</button>';
+  return '<article class="fc" id="' + f.k + '" data-k="' + f.k + '"><h3><span>' + esc(f.n) + (conLibro ? '<br><small>Libro ' + esc(g.num) + ' · ' + esc(g.t) + '</small>' : '') + '</span>' +
+    '<button class="est" type="button" data-a="fav" aria-pressed="' + es + '" aria-label="Guardar en favoritas">' + (es ? '★' : '☆') + '</button></h3>' +
+    '<div class="fxm">' + f.h + '</div><div class="dn"><b>DONDE:</b>' + dn + '</div>' +
+    (f.g ? '<div class="gu"><b>Valor guía y criterio:</b> ' + f.g + '</div>' : '') +
+    '<div class="acc">' + acc + '</div></article>';
+}
+function chips(lista){
+  CH.innerHTML = lista.map(function(c){ return '<button class="chip" type="button" data-c="' + c[0] + '" aria-pressed="' + (c[2] ? 'true' : 'false') + '">' + esc(c[1]) + '</button>'; }).join('');
+}
+function cabecera(t, sub, atras){
+  document.getElementById('tit').innerHTML = esc(t) + (sub ? ' <small>' + esc(sub) + '</small>' : '');
+  document.getElementById('volver').classList.toggle('oculto', !atras);
+}
+
+function inicio(){
+  actual = null; repaso = null; cabecera('Guías de bolsillo', TODAS.length + ' fórmulas · 19 libros', false);
+  var ch = [['', 'Todas', !area]].concat(Object.keys(AREAS).map(function(a){ return [a, AREAS[a], area === a]; }));
+  ch.push(['*fav', '★ Favoritas (' + fav.length + ')', false], ['*rep', 'Repaso rápido', false]);
+  chips(ch);
+  if (Q.value.trim()) return buscar();
+  var ls = G.filter(function(g){ return !area || g.a === area; });
+  V.innerHTML = '<div class="libros">' + ls.map(function(g){
+    return '<button class="lb" type="button" data-l="' + g.id + '"><span class="cv" style="' + cv(g.id) + '">' + esc(g.num) + '</span><span><span class="n">Libro ' + esc(g.num) + ' · ' + nF(g) + ' fórmulas</span><b>' + esc(g.t) + '</b><small>' + esc(g.s) + '</small></span></button>';
+  }).join('') + '</div>';
+}
+function libro(id, foco){
+  var g = G.filter(function(x){ return x.id === id; })[0]; if (!g) return inicio();
+  actual = g; repaso = null; cabecera('Libro ' + g.num, g.t, true);
+  chips(g.sec.map(function(s, i){ return ['#s' + i, (i + 1) + '. ' + s.t, false]; }));
+  var h = '<div class="cab"><div class="cv" style="' + cv(g.id) + '"></div><div><div class="n">GUÍA DE BOLSILLO · ' + nF(g) + ' FÓRMULAS</div><h2 style="margin:2px 0 0">' + esc(g.t) + '</h2><p>' + esc(g.s) + '</p></div></div>';
+  g.sec.forEach(function(s, si){
+    h += '<h2 class="sec" id="s' + si + '"><i>' + String(si + 1).padStart(2, '0') + '</i>' + esc(s.t) + '</h2>' + s.fs.map(function(f){ return tarjeta(f); }).join('');
+  });
+  V.innerHTML = h;
+  if (foco) { var e = document.getElementById(foco); if (e) { e.scrollIntoView({block:'start'}); e.classList.add('brillo'); } }
+  else window.scrollTo(0, 0);
+}
+function buscar(){
+  var t = norm(Q.value.trim()); if (!t) return actual ? libro(actual.id) : inicio();
+  var ps = t.split(/\s+/), base = actual ? TODAS.filter(function(f){ return f.g_ === actual; }) : TODAS;
+  var r = base.map(function(f){
+    var nn = norm(f.n), sc = 0;
+    for (var i = 0; i < ps.length; i++) { if (f.bus.indexOf(ps[i]) < 0) return null; sc += nn.indexOf(ps[i]) >= 0 ? 3 : 1; }
+    return [sc, f];
+  }).filter(Boolean).sort(function(a, b){ return b[0] - a[0]; }).slice(0, 60);
+  V.innerHTML = '<p class="res-q">' + (r.length ? r.length + (r.length === 60 ? '+' : '') + ' fórmulas' + (actual ? ' en este libro' : ' en los 19 libros') : '') + '</p>' +
+    (r.length ? r.map(function(x){ return tarjeta(x[1], !actual); }).join('') : '<div class="vacio">No hay fórmulas con esas palabras. Pruebe con el nombre de una variable o un tema.</div>');
+}
+function favoritas(){
+  actual = null; cabecera('Favoritas', fav.length + ' fórmulas', true); chips([]);
+  var ls = TODAS.filter(function(f){ return fav.indexOf(f.k) >= 0; });
+  V.innerHTML = ls.length ? ls.map(function(f){ return tarjeta(f, true); }).join('') : '<div class="vacio">Toque ☆ en cualquier fórmula para tenerla aquí a la mano.</div>';
+}
+function repasar(){
+  actual = null; cabecera('Repaso rápido', 'nombre → fórmula', true);
+  var base = TODAS.filter(function(f){ return !area || f.g_.a === area; });
+  repaso = {f: base[Math.floor(Math.random() * base.length)], ver: false}; pintaRep();
+  chips([['*otra', 'Otra fórmula', false]].concat(Object.keys(AREAS).map(function(a){ return [a, AREAS[a], area === a]; })));
+}
+function pintaRep(){
+  var f = repaso.f;
+  V.innerHTML = '<div class="card tarj"><div class="n">LIBRO ' + esc(f.g_.num) + ' · ' + esc(f.s_.t.toUpperCase()) + '</div><h2>' + esc(f.n) + '</h2>' +
+    (repaso.ver ? '<div class="fxm">' + f.h + '</div>' : '<p class="nota">Escriba o recuerde la fórmula y luego compruebe.</p>') +
+    '<div class="btns" style="justify-content:center;margin-top:16px">' + (repaso.ver ? '<button class="btn s" type="button" data-a="ir">Ver con «donde»</button><button class="btn" type="button" data-a="otra">Siguiente</button>' : '<button class="btn" type="button" data-a="mostrar">Mostrar fórmula</button>') + '</div></div>';
+}
+
+function ruta(){
+  var h = decodeURIComponent(location.hash.slice(1));
+  var m = h.match(/^(b\d\d)(?:-(\d+)-(\d+))?$/);
+  if (m) return libro(m[1], m[2] != null ? h : null);
+  if (h === 'favoritas') return favoritas();
+  if (h === 'repaso') return repasar();
+  inicio();
+}
+function ir(h){ if (location.hash === '#' + h) ruta(); else location.hash = h; }
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.l) return ir(b.dataset.l);
+  if (b.id === 'volver') { Q.value = ''; return ir('inicio'); }
+  if (b.id === 'exp') return exportar();
+  if (b.dataset.c != null) {
+    var c = b.dataset.c;
+    if (c === '*fav') return ir('favoritas');
+    if (c === '*rep') return ir('repaso');
+    if (c === '*otra') return repasar();
+    if (c.charAt(0) === '#') { var s = document.getElementById(c.slice(1)); if (s) s.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    area = area === c ? '' : c; return repaso ? repasar() : inicio();
+  }
+  var a = b.dataset.a; if (!a) return;
+  if (a === 'mostrar') { repaso.ver = true; return pintaRep(); }
+  if (a === 'otra') return repasar();
+  if (a === 'ir') return ir(repaso.f.k);
+  var card = b.closest('[data-k]'), f = card && TODAS.filter(function(x){ return x.k === card.dataset.k; })[0]; if (!f) return;
+  if (a === 'fav') {
+    var i = fav.indexOf(f.k); if (i >= 0) fav.splice(i, 1); else fav.push(f.k); CIU.ls('fav', fav);
+    b.setAttribute('aria-pressed', i < 0); b.textContent = i < 0 ? '★' : '☆'; CIU.toast(i < 0 ? 'Guardada en favoritas' : 'Quitada de favoritas');
+  } else if (a === 'copiar') {
+    var txt = f.n + '\n' + f.x + '\nDonde:\n' + f.d.map(function(d){ return '  ' + d[1] + ': ' + d[4] + (d[3] ? ' [' + d[3] + ']' : ''); }).join('\n') + (f.gt ? '\nValor guía: ' + f.gt : '') + '\n(Guía de bolsillo, Libro ' + f.g_.num + ')';
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ CIU.toast('Fórmula copiada'); }, function(){ CIU.toast('No se pudo copiar en este navegador'); });
+  } else if (a === 'calc') CIU.irCalc(f.c[1], f.c[0]);
+  else if (a === 'libro') CIU.irLibro(f.g_.id, f.p);
+});
+var tq; Q.addEventListener('input', function(){ clearTimeout(tq); tq = setTimeout(function(){ repaso = null; buscar(); }, 140); });
+
+function exportar(){
+  var ls = actual ? TODAS.filter(function(f){ return f.g_ === actual; }) : (fav.length ? TODAS.filter(function(f){ return fav.indexOf(f.k) >= 0; }) : TODAS);
+  var filas = ls.map(function(f){ return [f.n, f.x, f.d.map(function(d){ return d[1] + ': ' + d[4] + (d[3] ? ' [' + d[3] + ']' : ''); }).join('; '), f.gt || '', 'Libro ' + f.g_.num + (f.p ? ', pág. ' + f.p : '')]; });
+  CIU.informe({
+    titulo: actual ? 'Guía de bolsillo · Libro ' + actual.num + ' · ' + actual.t : (fav.length ? 'Guía de bolsillo · Mis fórmulas favoritas' : 'Guías de bolsillo de los 19 libros'),
+    subtitulo: ls.length + ' fórmulas con «Donde:», unidades y valores guía',
+    tablas: [{titulo: 'Fórmulas', columnas: ['Fórmula', 'Expresión', 'Donde', 'Valor guía y criterio', 'Referencia'], filas: filas}]
+  });
+}
+window.addEventListener('hashchange', ruta);
+ruta();
+})();
+</script>
+</body>
+</html>

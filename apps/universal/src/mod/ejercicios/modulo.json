@@ -1,0 +1,704 @@
+{
+ "id": "ejercicios",
+ "t": "Banco de ejercicios resueltos",
+ "s": "118 ejercicios de los 19 libros con datos nuevos cada vez, solución paso a paso y modo examen con nota automática",
+ "icono": "M4 4h12l4 4v12H4z M8 12l3 3 5-6",
+ "orden": 1,
+ "buscar": [
+  {
+   "t": "Examen con nota automática",
+   "k": "examen prueba evaluacion nota calificacion",
+   "h": "#examen"
+  },
+  {
+   "t": "Mi avance en ejercicios",
+   "k": "historial progreso notas",
+   "h": "#historial"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 1 Solucionario del ingeniero industrial",
+   "k": "ejercicios practica solucionario del ingeniero industrial",
+   "h": "#curso-b01"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 2 Física e ingeniería aplicada",
+   "k": "ejercicios practica física e ingeniería aplicada",
+   "h": "#curso-b02"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 3 Energía eléctrica industrial",
+   "k": "ejercicios practica energía eléctrica industrial",
+   "h": "#curso-b03"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 4 Diseño de plantas industriales",
+   "k": "ejercicios practica diseño de plantas industriales",
+   "h": "#curso-b04"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 5 Pozos mecánicos y artesanales",
+   "k": "ejercicios practica pozos mecánicos y artesanales",
+   "h": "#curso-b05"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 6 Variadores, tableros y PLC",
+   "k": "ejercicios practica variadores, tableros y plc",
+   "h": "#curso-b06"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 7 Mantenimiento industrial",
+   "k": "ejercicios practica mantenimiento industrial",
+   "h": "#curso-b07"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 8 Calidad y Six Sigma",
+   "k": "ejercicios practica calidad y six sigma",
+   "h": "#curso-b08"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 9 Lean Manufacturing",
+   "k": "ejercicios practica lean manufacturing",
+   "h": "#curso-b09"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 10 Seguridad e higiene industrial",
+   "k": "ejercicios practica seguridad e higiene industrial",
+   "h": "#curso-b10"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 11 Logística y cadena de suministro",
+   "k": "ejercicios practica logística y cadena de suministro",
+   "h": "#curso-b11"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 12 Ingeniería económica",
+   "k": "ejercicios practica ingeniería económica",
+   "h": "#curso-b12"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 13 Investigación de operaciones",
+   "k": "ejercicios practica investigación de operaciones",
+   "h": "#curso-b13"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 14 Analítica de datos",
+   "k": "ejercicios practica analítica de datos",
+   "h": "#curso-b14"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 15 Gestión de proyectos",
+   "k": "ejercicios practica gestión de proyectos",
+   "h": "#curso-b15"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 16 Métodos y estudio del trabajo",
+   "k": "ejercicios practica métodos y estudio del trabajo",
+   "h": "#curso-b16"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 17 Planeación y control de la producción",
+   "k": "ejercicios practica planeación y control de la producción",
+   "h": "#curso-b17"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 18 Costos industriales",
+   "k": "ejercicios practica costos industriales",
+   "h": "#curso-b18"
+  },
+  {
+   "t": "Ejercicios resueltos · Libro 19 Comercio exterior y aduanas",
+   "k": "ejercicios practica comercio exterior y aduanas",
+   "h": "#curso-b19"
+  },
+  {
+   "t": "Cuota laboral del IGSS y salario líquido",
+   "k": "ejercicio resuelto planilla (guatemala) libro 1",
+   "h": "#ej-b01-igss"
+  },
+  {
+   "t": "Cuotas patronales IGSS, IRTRA e INTECAP",
+   "k": "ejercicio resuelto planilla (guatemala) libro 1",
+   "h": "#ej-b01-patronal"
+  },
+  {
+   "t": "ISR anual de un asalariado",
+   "k": "ejercicio resuelto impuestos (guatemala) libro 1",
+   "h": "#ej-b01-isr"
+  },
+  {
+   "t": "IVA por pagar del mes",
+   "k": "ejercicio resuelto impuestos (guatemala) libro 1",
+   "h": "#ej-b01-iva"
+  },
+  {
+   "t": "Aguinaldo y bono 14 proporcionales",
+   "k": "ejercicio resuelto prestaciones laborales libro 1",
+   "h": "#ej-b01-aguinaldo"
+  },
+  {
+   "t": "Punto de equilibrio en unidades y en quetzales",
+   "k": "ejercicio resuelto costos y finanzas libro 1",
+   "h": "#ej-b01-pe"
+  },
+  {
+   "t": "Razón corriente y prueba ácida",
+   "k": "ejercicio resuelto costos y finanzas libro 1",
+   "h": "#ej-b01-liquidez"
+  },
+  {
+   "t": "Productividad de mano de obra y variación",
+   "k": "ejercicio resuelto producción libro 1",
+   "h": "#ej-b01-productividad"
+  },
+  {
+   "t": "Indemnización por despido injustificado",
+   "k": "ejercicio resuelto prestaciones laborales libro 1",
+   "h": "#ej-b01-indemnizacion"
+  },
+  {
+   "t": "Potencia hidráulica y al eje de una bomba",
+   "k": "ejercicio resuelto fluidos libro 2",
+   "h": "#ej-b02-pot-bomba"
+  },
+  {
+   "t": "Continuidad: velocidad en una reducción",
+   "k": "ejercicio resuelto fluidos libro 2",
+   "h": "#ej-b02-continuidad"
+  },
+  {
+   "t": "Número de Reynolds y régimen de flujo",
+   "k": "ejercicio resuelto fluidos libro 2",
+   "h": "#ej-b02-reynolds"
+  },
+  {
+   "t": "Calor sensible y potencia de un calentador",
+   "k": "ejercicio resuelto calor libro 2",
+   "h": "#ej-b02-calor"
+  },
+  {
+   "t": "Par (torque) de un motor",
+   "k": "ejercicio resuelto mecánica libro 2",
+   "h": "#ej-b02-torque"
+  },
+  {
+   "t": "Fuerza para subir una carga por una rampa",
+   "k": "ejercicio resuelto mecánica libro 2",
+   "h": "#ej-b02-rampa"
+  },
+  {
+   "t": "Pérdida por fricción (Darcy-Weisbach)",
+   "k": "ejercicio resuelto fluidos libro 2",
+   "h": "#ej-b02-darcy"
+  },
+  {
+   "t": "Pérdida de calor por conducción en una pared",
+   "k": "ejercicio resuelto calor libro 2",
+   "h": "#ej-b02-conduccion"
+  },
+  {
+   "t": "Corriente de un motor trifásico",
+   "k": "ejercicio resuelto motores y conductores libro 3",
+   "h": "#ej-b03-corriente"
+  },
+  {
+   "t": "Banco de capacitores para corregir el factor de potencia",
+   "k": "ejercicio resuelto factor de potencia libro 3",
+   "h": "#ej-b03-fp"
+  },
+  {
+   "t": "Caída de tensión en un alimentador trifásico",
+   "k": "ejercicio resuelto motores y conductores libro 3",
+   "h": "#ej-b03-caida"
+  },
+  {
+   "t": "Factura eléctrica con cargo por demanda",
+   "k": "ejercicio resuelto tarifas libro 3",
+   "h": "#ej-b03-factura"
+  },
+  {
+   "t": "Capacidad de un transformador",
+   "k": "ejercicio resuelto transformadores libro 3",
+   "h": "#ej-b03-transformador"
+  },
+  {
+   "t": "Número de paneles de un sistema solar",
+   "k": "ejercicio resuelto energía solar libro 3",
+   "h": "#ej-b03-solar"
+  },
+  {
+   "t": "Ahorro al cambiar a un motor de alta eficiencia",
+   "k": "ejercicio resuelto motores y conductores libro 3",
+   "h": "#ej-b03-motor-ef"
+  },
+  {
+   "t": "Corriente de cortocircuito en el secundario",
+   "k": "ejercicio resuelto transformadores libro 3",
+   "h": "#ej-b03-icc"
+  },
+  {
+   "t": "Número de máquinas requeridas",
+   "k": "ejercicio resuelto capacidad y equipos libro 4",
+   "h": "#ej-b04-maquinas"
+  },
+  {
+   "t": "Superficie por el método de Guerchet",
+   "k": "ejercicio resuelto distribución en planta libro 4",
+   "h": "#ej-b04-guerchet"
+  },
+  {
+   "t": "Número de luminarias (método de lúmenes)",
+   "k": "ejercicio resuelto servicios de planta libro 4",
+   "h": "#ej-b04-luminarias"
+  },
+  {
+   "t": "Caudal de ventilación por renovaciones de aire",
+   "k": "ejercicio resuelto servicios de planta libro 4",
+   "h": "#ej-b04-ventilacion"
+  },
+  {
+   "t": "Centro de gravedad para ubicar un almacén",
+   "k": "ejercicio resuelto localización libro 4",
+   "h": "#ej-b04-centro"
+  },
+  {
+   "t": "Demanda de agua y volumen de cisterna",
+   "k": "ejercicio resuelto servicios de planta libro 4",
+   "h": "#ej-b04-agua"
+  },
+  {
+   "t": "Método de factores ponderados",
+   "k": "ejercicio resuelto localización libro 4",
+   "h": "#ej-b04-ponderados"
+  },
+  {
+   "t": "Caudal de diseño de un pozo para una comunidad",
+   "k": "ejercicio resuelto demanda de agua libro 5",
+   "h": "#ej-b05-demanda"
+  },
+  {
+   "t": "Abatimiento y caudal específico",
+   "k": "ejercicio resuelto prueba de bombeo libro 5",
+   "h": "#ej-b05-especifico"
+  },
+  {
+   "t": "Carga dinámica total de una bomba sumergible",
+   "k": "ejercicio resuelto bombas libro 5",
+   "h": "#ej-b05-cdt"
+  },
+  {
+   "t": "Potencia de la bomba en HP",
+   "k": "ejercicio resuelto bombas libro 5",
+   "h": "#ej-b05-hp"
+  },
+  {
+   "t": "Volumen de tanque de regulación",
+   "k": "ejercicio resuelto almacenamiento libro 5",
+   "h": "#ej-b05-tanque"
+  },
+  {
+   "t": "Velocidad en la tubería de columna",
+   "k": "ejercicio resuelto bombas libro 5",
+   "h": "#ej-b05-columna"
+  },
+  {
+   "t": "Velocidad síncrona y deslizamiento",
+   "k": "ejercicio resuelto motores y variadores libro 6",
+   "h": "#ej-b06-sincrona"
+  },
+  {
+   "t": "Leyes de afinidad: caudal, carga y potencia",
+   "k": "ejercicio resuelto ahorro con variador libro 6",
+   "h": "#ej-b06-afinidad"
+  },
+  {
+   "t": "Escalado de una señal de 4-20 mA",
+   "k": "ejercicio resuelto plc e instrumentación libro 6",
+   "h": "#ej-b06-4a20"
+  },
+  {
+   "t": "Escalado de un valor analógico crudo (0-27 648)",
+   "k": "ejercicio resuelto plc e instrumentación libro 6",
+   "h": "#ej-b06-raw"
+  },
+  {
+   "t": "Frecuencia para un caudal requerido",
+   "k": "ejercicio resuelto ahorro con variador libro 6",
+   "h": "#ej-b06-frecuencia"
+  },
+  {
+   "t": "Selección de la corriente del variador",
+   "k": "ejercicio resuelto motores y variadores libro 6",
+   "h": "#ej-b06-vfd"
+  },
+  {
+   "t": "MTBF, MTTR y disponibilidad",
+   "k": "ejercicio resuelto indicadores libro 7",
+   "h": "#ej-b07-disp"
+  },
+  {
+   "t": "Confiabilidad con distribución exponencial",
+   "k": "ejercicio resuelto confiabilidad libro 7",
+   "h": "#ej-b07-exp"
+  },
+  {
+   "t": "Confiabilidad de Weibull",
+   "k": "ejercicio resuelto confiabilidad libro 7",
+   "h": "#ej-b07-weibull"
+  },
+  {
+   "t": "Confiabilidad de un sistema serie-paralelo",
+   "k": "ejercicio resuelto confiabilidad libro 7",
+   "h": "#ej-b07-serie"
+  },
+  {
+   "t": "Backlog en semanas",
+   "k": "ejercicio resuelto gestión del mantenimiento libro 7",
+   "h": "#ej-b07-backlog"
+  },
+  {
+   "t": "Costo de mantenimiento contra valor de reposición",
+   "k": "ejercicio resuelto gestión del mantenimiento libro 7",
+   "h": "#ej-b07-costo"
+  },
+  {
+   "t": "Índices Cp y Cpk",
+   "k": "ejercicio resuelto capacidad de proceso libro 8",
+   "h": "#ej-b08-cpk"
+  },
+  {
+   "t": "Límites de control de la carta X̄-R",
+   "k": "ejercicio resuelto control estadístico libro 8",
+   "h": "#ej-b08-xr"
+  },
+  {
+   "t": "Límites de la carta p",
+   "k": "ejercicio resuelto control estadístico libro 8",
+   "h": "#ej-b08-p"
+  },
+  {
+   "t": "DPMO y nivel sigma",
+   "k": "ejercicio resuelto six sigma libro 8",
+   "h": "#ej-b08-dpmo"
+  },
+  {
+   "t": "Rendimiento acumulado (RTY)",
+   "k": "ejercicio resuelto six sigma libro 8",
+   "h": "#ej-b08-rty"
+  },
+  {
+   "t": "Tamaño de muestra para una proporción",
+   "k": "ejercicio resuelto muestreo libro 8",
+   "h": "#ej-b08-muestra"
+  },
+  {
+   "t": "Costo de la calidad como porcentaje de ventas",
+   "k": "ejercicio resuelto costos de calidad libro 8",
+   "h": "#ej-b08-coq"
+  },
+  {
+   "t": "Takt time",
+   "k": "ejercicio resuelto flujo libro 9",
+   "h": "#ej-b09-takt"
+  },
+  {
+   "t": "OEE: disponibilidad, rendimiento y calidad",
+   "k": "ejercicio resuelto productividad libro 9",
+   "h": "#ej-b09-oee"
+  },
+  {
+   "t": "Número de tarjetas kanban",
+   "k": "ejercicio resuelto jalar (pull) libro 9",
+   "h": "#ej-b09-kanban"
+  },
+  {
+   "t": "Estaciones mínimas y eficiencia de balanceo",
+   "k": "ejercicio resuelto flujo libro 9",
+   "h": "#ej-b09-balanceo"
+  },
+  {
+   "t": "Ley de Little y eficiencia del ciclo",
+   "k": "ejercicio resuelto flujo libro 9",
+   "h": "#ej-b09-little"
+  },
+  {
+   "t": "Reducción del cambio de formato",
+   "k": "ejercicio resuelto smed libro 9",
+   "h": "#ej-b09-smed"
+  },
+  {
+   "t": "Índices de frecuencia y gravedad",
+   "k": "ejercicio resuelto indicadores de accidentalidad libro 10",
+   "h": "#ej-b10-indices"
+  },
+  {
+   "t": "Dosis de ruido de una jornada",
+   "k": "ejercicio resuelto ruido libro 10",
+   "h": "#ej-b10-dosis"
+  },
+  {
+   "t": "Suma de niveles sonoros de varias máquinas",
+   "k": "ejercicio resuelto ruido libro 10",
+   "h": "#ej-b10-suma-db"
+  },
+  {
+   "t": "Índice WBGT interior y exterior",
+   "k": "ejercicio resuelto estrés térmico libro 10",
+   "h": "#ej-b10-wbgt"
+  },
+  {
+   "t": "Nivel de riesgo (método William Fine)",
+   "k": "ejercicio resuelto evaluación de riesgos libro 10",
+   "h": "#ej-b10-riesgo"
+  },
+  {
+   "t": "Iluminancia media y uniformidad",
+   "k": "ejercicio resuelto iluminación libro 10",
+   "h": "#ej-b10-iluminacion"
+  },
+  {
+   "t": "Lote económico de compra (EOQ)",
+   "k": "ejercicio resuelto inventarios libro 11",
+   "h": "#ej-b11-eoq"
+  },
+  {
+   "t": "Punto de reorden con inventario de seguridad",
+   "k": "ejercicio resuelto inventarios libro 11",
+   "h": "#ej-b11-rop"
+  },
+  {
+   "t": "Suavizamiento exponencial simple",
+   "k": "ejercicio resuelto pronósticos libro 11",
+   "h": "#ej-b11-suav"
+  },
+  {
+   "t": "Errores de pronóstico MAD y MAPE",
+   "k": "ejercicio resuelto pronósticos libro 11",
+   "h": "#ej-b11-mad"
+  },
+  {
+   "t": "Rotación y días de inventario",
+   "k": "ejercicio resuelto inventarios libro 11",
+   "h": "#ej-b11-rotacion"
+  },
+  {
+   "t": "Posiciones de rack necesarias",
+   "k": "ejercicio resuelto almacenes libro 11",
+   "h": "#ej-b11-almacen"
+  },
+  {
+   "t": "Valor futuro con interés compuesto",
+   "k": "ejercicio resuelto valor del dinero libro 12",
+   "h": "#ej-b12-vf"
+  },
+  {
+   "t": "Cuota nivelada de un préstamo",
+   "k": "ejercicio resuelto financiamiento libro 12",
+   "h": "#ej-b12-cuota"
+  },
+  {
+   "t": "VAN de un proyecto",
+   "k": "ejercicio resuelto evaluación de proyectos libro 12",
+   "h": "#ej-b12-van"
+  },
+  {
+   "t": "Tasa interna de retorno (TIR)",
+   "k": "ejercicio resuelto evaluación de proyectos libro 12",
+   "h": "#ej-b12-tir"
+  },
+  {
+   "t": "Depreciación en línea recta (Guatemala)",
+   "k": "ejercicio resuelto depreciación libro 12",
+   "h": "#ej-b12-depreciacion"
+  },
+  {
+   "t": "Tasa efectiva anual",
+   "k": "ejercicio resuelto valor del dinero libro 12",
+   "h": "#ej-b12-efectiva"
+  },
+  {
+   "t": "Período de recuperación simple",
+   "k": "ejercicio resuelto evaluación de proyectos libro 12",
+   "h": "#ej-b12-payback"
+  },
+  {
+   "t": "Mezcla de producción con dos productos",
+   "k": "ejercicio resuelto programación lineal libro 13",
+   "h": "#ej-b13-pl"
+  },
+  {
+   "t": "Cola M/M/1 en un puesto de servicio",
+   "k": "ejercicio resuelto teoría de colas libro 13",
+   "h": "#ej-b13-mm1"
+  },
+  {
+   "t": "Valor esperado y VEIP",
+   "k": "ejercicio resuelto teoría de decisiones libro 13",
+   "h": "#ej-b13-ve"
+  },
+  {
+   "t": "Estado estable de una máquina",
+   "k": "ejercicio resuelto cadenas de markov libro 13",
+   "h": "#ej-b13-markov"
+  },
+  {
+   "t": "Probabilidad de sistema vacío M/M/1 y costo de espera",
+   "k": "ejercicio resuelto teoría de colas libro 13",
+   "h": "#ej-b13-mms"
+  },
+  {
+   "t": "Media, desviación estándar y coeficiente de variación",
+   "k": "ejercicio resuelto estadística descriptiva libro 14",
+   "h": "#ej-b14-desc"
+  },
+  {
+   "t": "Recta de regresión por mínimos cuadrados",
+   "k": "ejercicio resuelto regresión libro 14",
+   "h": "#ej-b14-regresion"
+  },
+  {
+   "t": "Intervalo de confianza para la media",
+   "k": "ejercicio resuelto inferencia libro 14",
+   "h": "#ej-b14-ic"
+  },
+  {
+   "t": "Porcentaje fuera de especificación",
+   "k": "ejercicio resuelto distribución normal libro 14",
+   "h": "#ej-b14-z"
+  },
+  {
+   "t": "Coeficiente de correlación de Pearson",
+   "k": "ejercicio resuelto regresión libro 14",
+   "h": "#ej-b14-correlacion"
+  },
+  {
+   "t": "Ruta crítica y holgura (CPM)",
+   "k": "ejercicio resuelto programación de proyectos libro 15",
+   "h": "#ej-b15-cpm"
+  },
+  {
+   "t": "PERT: tiempo esperado y probabilidad de cumplir",
+   "k": "ejercicio resuelto programación de proyectos libro 15",
+   "h": "#ej-b15-pert"
+  },
+  {
+   "t": "Valor ganado: CPI, SPI y EAC",
+   "k": "ejercicio resuelto control de costos libro 15",
+   "h": "#ej-b15-ev"
+  },
+  {
+   "t": "Costo de acelerar una actividad",
+   "k": "ejercicio resuelto compresión del cronograma libro 15",
+   "h": "#ej-b15-crash"
+  },
+  {
+   "t": "Tiempo normal, estándar y producción por turno",
+   "k": "ejercicio resuelto estudio de tiempos libro 16",
+   "h": "#ej-b16-estandar"
+  },
+  {
+   "t": "Número de observaciones necesarias",
+   "k": "ejercicio resuelto estudio de tiempos libro 16",
+   "h": "#ej-b16-observaciones"
+  },
+  {
+   "t": "Observaciones para muestreo del trabajo",
+   "k": "ejercicio resuelto muestreo del trabajo libro 16",
+   "h": "#ej-b16-muestreo"
+  },
+  {
+   "t": "Tiempo de la unidad n con curva de aprendizaje",
+   "k": "ejercicio resuelto curva de aprendizaje libro 16",
+   "h": "#ej-b16-aprendizaje"
+  },
+  {
+   "t": "Ecuación NIOSH: límite de peso recomendado",
+   "k": "ejercicio resuelto ergonomía libro 16",
+   "h": "#ej-b16-niosh"
+  },
+  {
+   "t": "Necesidades netas y lote a ordenar",
+   "k": "ejercicio resuelto mrp libro 17",
+   "h": "#ej-b17-mrp"
+  },
+  {
+   "t": "Lote económico de producción (EPQ)",
+   "k": "ejercicio resuelto tamaño de lote libro 17",
+   "h": "#ej-b17-epq"
+  },
+  {
+   "t": "Secuencia SPT y tiempo medio de flujo",
+   "k": "ejercicio resuelto programación de operaciones libro 17",
+   "h": "#ej-b17-spt"
+  },
+  {
+   "t": "Regla de Johnson en dos máquinas",
+   "k": "ejercicio resuelto programación de operaciones libro 17",
+   "h": "#ej-b17-johnson"
+  },
+  {
+   "t": "Trabajadores necesarios para un plan de producción",
+   "k": "ejercicio resuelto plan agregado libro 17",
+   "h": "#ej-b17-plan"
+  },
+  {
+   "t": "Utilización y eficiencia de la capacidad",
+   "k": "ejercicio resuelto capacidad libro 17",
+   "h": "#ej-b17-capacidad"
+  },
+  {
+   "t": "Costo de una orden de producción",
+   "k": "ejercicio resuelto costeo por órdenes libro 18",
+   "h": "#ej-b18-orden"
+  },
+  {
+   "t": "Tasa predeterminada y CIF sub o sobreaplicados",
+   "k": "ejercicio resuelto costeo por órdenes libro 18",
+   "h": "#ej-b18-tasa"
+  },
+  {
+   "t": "Unidades equivalentes (promedio ponderado)",
+   "k": "ejercicio resuelto costeo por procesos libro 18",
+   "h": "#ej-b18-equivalentes"
+  },
+  {
+   "t": "Variaciones de precio y cantidad de materiales",
+   "k": "ejercicio resuelto costeo estándar libro 18",
+   "h": "#ej-b18-variaciones"
+  },
+  {
+   "t": "Costo indirecto asignado por actividades",
+   "k": "ejercicio resuelto costeo abc libro 18",
+   "h": "#ej-b18-abc"
+  },
+  {
+   "t": "Unidades para una utilidad deseada y margen de seguridad",
+   "k": "ejercicio resuelto costo-volumen-utilidad libro 18",
+   "h": "#ej-b18-margen"
+  },
+  {
+   "t": "Valor CIF, DAI e IVA de importación",
+   "k": "ejercicio resuelto tributos a la importación libro 19",
+   "h": "#ej-b19-cif"
+  },
+  {
+   "t": "Costo unitario puesto en bodega",
+   "k": "ejercicio resuelto costeo de importación libro 19",
+   "h": "#ej-b19-landed"
+  },
+  {
+   "t": "Peso volumétrico y peso cobrable aéreo",
+   "k": "ejercicio resuelto transporte internacional libro 19",
+   "h": "#ej-b19-volumetrico"
+  },
+  {
+   "t": "Precio de exportación de EXW a FOB y CIF",
+   "k": "ejercicio resuelto incoterms libro 19",
+   "h": "#ej-b19-exw-fob"
+  },
+  {
+   "t": "Cajas que caben en un contenedor de 40 pies",
+   "k": "ejercicio resuelto transporte internacional libro 19",
+   "h": "#ej-b19-contenedor"
+  }
+ ]
+}
