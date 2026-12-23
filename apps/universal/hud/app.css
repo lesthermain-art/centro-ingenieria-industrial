@@ -63,3 +63,4 @@ details.grupo{background:none;border-width:0 0 1px;border-radius:0;margin:0}deta
 details.grupo>summary b{color:var(--ink)!important}
 #c-inf{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}#c-inf[hidden]{display:none}
 @media(max-width:899px){.puesto.buscando .mapa{display:none}.puesto.buscando{padding-top:14px}}
+#p-inf .inf-b{position:sticky;bottom:calc(-1*env(safe-area-inset-bottom,0px));background:#0b0c0e;padding:12px 0;border-top:1px solid var(--line);z-index:2}.inf-r>span{min-width:0}.inf-r b{max-width:55%}

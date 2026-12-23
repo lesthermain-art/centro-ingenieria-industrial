@@ -1,0 +1,1 @@
+cd $S/e2e/$1; mkdir -p ../o$1; ls *.xlsx | xargs -n 25 timeout 280 soffice -env:UserInstallation=file://$S/lo$1 --headless --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir ../o$1 >/dev/null 2>&1; echo fin >> ../fin

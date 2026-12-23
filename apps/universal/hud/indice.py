@@ -21,4 +21,8 @@ s = s[:i] + rd('inicio.html') + s[j:]
 s = s.replace("pintarCalcs(); ruta();", rd('red.js') + "\npintarCalcs(); ruta();", 1)
 s = s.replace("const TABS = [['inicio','Inicio'],['buscar','Buscar'],['calculadoras','Calculadoras'],['herramientas','Herramientas'],['libros','Libros'],['mis','Mis cosas']];",
               "const TABS = [['inicio','Inicio'],['calculadoras','Calcular'],['buscar','Buscar'],['herramientas','Trabajo'],['libros','Libros'],['mis','Mis cosas']];")
+a = "CIU_INFORME.abrir(CIU_INFORME.extraer(w, {titulo:$('#c-tt').textContent, subtitulo:$('#c-st').textContent, codigo:actual.code}));"
+assert a in s
+s = s.replace(a, a.replace('CIU_INFORME.abrir(', 'CIU_INFORME.abrir(Object.assign(').replace("codigo:actual.code}));", "codigo:actual.code}), {vivo:actual.k === 'app' ? null : {k:actual.k, code:actual.code, win:w}}));"))
+s = s.replace('Todo lo que calcule aquí o en cualquier calculadora sale como informe PDF o Excel con el botón «Informe».', 'Con el botón «Informe», cada calculadora entrega un PDF con todos los datos y su Excel con fórmulas activas.')
 open(out, 'w', encoding='utf8').write(s)
