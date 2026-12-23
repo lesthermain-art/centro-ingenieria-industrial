@@ -15,6 +15,41 @@ s = s[:i] + rd('encabezado.html') + s[j:]
 # inicio
 i = s.index('<section id="v-inicio"'); j = s.index('</section>', i) + 10
 s = s[:i] + rd('inicio.html') + s[j:]
+def cambia(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:90]); s = s.replace(a, b)
+# áreas por materia y temas (temas.js): una calculadora aparece donde se usa, venga del libro que venga
+cambia("const AREA = Object.fromEntries(D.areas), LIB", rd('temas.js') + "const AREA = Object.assign(Object.fromEntries(D.areas), {gen:'Toda la carrera'}), LIB")
+cambia("const CALCS = D.calcs.map((c, i) => ({i,", "const CALCS = D.calcs.map((c, i) => Object.assign({i,")
+cambia("href:c[7]}));", "href:c[7], teo:(D.teo || [])[i]}, (v => ({a:v.a, t:v.t, j:v.j}))(temaDe(c[0], c[1]))));")
+cambia("const areaDe = c => PAG[c.k][2];", "const areaDe = c => c.a, deLibro = c => { const l = libroDe(c.k); return l && c.k !== 'titan' ? 'Libro ' + l.n + ' · ' + PAG[c.k][1] : PAG[c.k][1]; };")
+cambia(""" cal:'<path d="M12 3 4 6v6c0""", """ cal:'<path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/>', gen:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>',
+ seg:'<path d="M12 3 4 6v6c0""")
+cambia("n:nz(c.code + ' ' + c.name + ' ' + c.tema), t:nz(c.area + ' ' + PAG[c.k][1] + ' ' + c.kw)", "n:nz(c.code + ' ' + c.name + ' ' + c.tema), t:nz(c.t + ' ' + AREA[c.a] + ' ' + c.area + ' ' + PAG[c.k][1] + ' ' + c.kw)")
+cambia("r.c.map(x => itCalc(x.c, PAG[x.c.k][1] + (x.c.area ? ' · ' + x.c.area : ''))).join('')", "r.c.map(x => itCalc(x.c, x.c.t + ' · ' + deLibro(x.c))).join('')")
+# lista de calculadoras: por área se agrupa por tema; «Por libro» conserva el orden de los libros
+i, j = s.index("$('#f-areas').innerHTML"), s.index("$('#f-areas').onclick")
+s = s[:i] + """$('#f-areas').innerHTML = D.areas.map(([k, t]) => `<button class="chip" data-fa="${k}">${H(t)}</button>`).join('') + `<button class="chip" data-fa="">Por libro</button>`;\n""" + s[j:]
+i, j = s.index("function pintarCalcs(){"), s.index("/* ---------- herramientas (módulos) ---------- */")
+s = s[:i] + rd('lista.js') + '\n' + s[j:]
+cambia("$('#c-st').textContent = PAG[c.k][1] + (l ? ' · Libro ' + l.n : '');", "$('#c-st').textContent = c.t + ' · ' + deLibro(c);")
+cambia("$('#c-libro').hidden = !l;", "$('#c-libro').hidden = !(l || c.teo);")
+i, j = s.index("$('#c-libro').onclick = async"), s.index("function reciente(x)")
+s = s[:i] + "$('#c-libro').onclick = () => { const c = actual, l = c && libroDe(c.k); if (c && c.teo && LIB[c.teo[0]]) ir('l-' + c.teo[0] + '-p' + c.teo[1]); else if (l) ir('l-' + l.id + '-p1'); };\n" + s[j:]
+cambia("""D.areas.map(([k, t]) => `<button class="chip" data-fl="${k}">${H(t)}</button>`).join('');""", """D.areas.concat([['gen', AREA.gen]]).filter(([k]) => D.libros.some(l => l.a === k)).map(([k, t]) => `<button class="chip" data-fl="${k}">${H(t)}</button>`).join('');""")
+cambia("'Área':PAG[c.k][1], 'Tema':c.area", "'Área':AREA[c.a], 'Tema':c.t, 'Libro':deLibro(c)")
+# paquete sin internet: informe y enlaces de módulos por mensajes (calc_boot.js)
+cambia(" let w; try { w = $('#marco').contentWindow; } catch (e) { return; }\n", """ let w; try { w = $('#marco').contentWindow; } catch (e) { return; }
+ if (EN_ARCHIVO) { const c = actual, l_ = {titulo:$('#c-tt').textContent, subtitulo:$('#c-st').textContent, codigo:c && c.code}; if (!modAct && !c) return;
+  pideMarco(w, l_).then(m => { if (m.inf) CIU_INFORME.abrir(modAct ? Object.assign({subtitulo:modAct.t}, m.inf) : Object.assign(m.inf, {vivo:c.k === 'app' ? null : {k:c.k, code:c.code, valores:m.valores}})); }).catch(() => toast('No se pudo leer la calculadora')); return; }
+""")
+cambia("/* ---------- informes ---------- */", """/* ---------- informes ---------- */
+const EN_ARCHIVO = location.protocol === 'file:', espera = {}; let nPide = 0;
+const pideMarco = (w, meta) => new Promise((ok, mal) => { const id = ++nPide; espera[id] = [ok, mal]; w.postMessage({ciu:'pide', id, meta}, '*'); setTimeout(() => { if (espera[id]) { delete espera[id]; mal(new Error('sin respuesta')); } }, 20000); });
+addEventListener('message', e => { const m = e.data; if (!EN_ARCHIVO || !m || m.ciu !== 1 || e.source !== $('#marco').contentWindow) return;
+ if (m.modulo) { if (modAct) $('#c-inf').hidden = !m.inf; } else if (m.fn) { if (['toast', 'informe', 'irCalc', 'irLibro'].includes(m.fn)) window.CIU_HUB[m.fn](...(m.a || [])); } else if (espera[m.id]) { const [ok, mal] = espera[m.id]; delete espera[m.id]; if (m.error) mal(new Error(m.error)); else ok(m); } });""")
+# el buscador muestra primero la calculadora, salvo que se pida una herramienta por su nombre
+cambia("const mPrimero = r.m.length && r.m[0].s >= (r.c.length ? r.c[0].s : 0);", "const mPrimero = r.m.length && (!r.c.length || /plantilla|formato|ejercicio|examen|tablero|certific|guia|reporte|checklist|acta|orden de|cotizacion/.test(nz(q)));")
 # código de la red, antes del cierre del bloque principal
 s = s.replace("pintarCalcs(); ruta();", rd('red.js') + "\npintarCalcs(); ruta();", 1)
 s = s.replace("const TABS = [['inicio','Inicio'],['buscar','Buscar'],['calculadoras','Calculadoras'],['herramientas','Herramientas'],['libros','Libros'],['mis','Mis cosas']];",

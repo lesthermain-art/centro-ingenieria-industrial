@@ -7,3 +7,13 @@ document.querySelectorAll('.ph small').forEach(e=>{if(/celdas azules/.test(e.tex
 /* rótulos sin número: el orden lo da la hoja */
 document.querySelectorAll('h2.sec:not([data-n])').forEach(h=>{h.dataset.n=1;const t=h.firstChild;if(t&&t.nodeType===3)t.nodeValue=t.nodeValue.replace(/^\s*\d+\s*·\s*/,'')})};
 new MutationObserver(m).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',m)})();
+/* paquete sin internet (file://): el navegador no deja que la app lea esta página, así que se hablan por mensajes. En el enlace esto no se usa */
+if(window.parent!==window&&location.protocol==='file:'){const aApp=m=>window.parent.postMessage(Object.assign({ciu:1},m),'*');
+const cargarS=u=>new Promise((ok,mal)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=mal;document.head.appendChild(e)});
+const modulo=/\/mod\//.test(location.pathname);
+if(modulo){window.CIU_HUB_MSG={toast:t=>aApp({fn:'toast',a:[t]}),informe:o=>aApp({fn:'informe',a:[JSON.parse(JSON.stringify(o))]}),irCalc:(c,k)=>aApp({fn:'irCalc',a:[c,k]}),irLibro:(b,p)=>aApp({fn:'irLibro',a:[b,p]})};addEventListener('load',()=>aApp({modulo:1,inf:!!(window.CIU&&typeof window.CIU.alInforme==='function')}))}
+addEventListener('message',async e=>{const m=e.data;if(e.source!==window.parent||!m||m.ciu!=='pide')return;try{
+if(modulo){aApp({id:m.id,inf:JSON.parse(JSON.stringify(window.CIU.alInforme()||null))});return}
+if(!window.CIU_INFORME)await cargarS('../informe.js');if(!window.CIU_XL){await cargarS('../motor_hoja.js');await cargarS('../excel_vivo.js')}
+const inf=JSON.parse(JSON.stringify(CIU_INFORME.extraer(window,m.meta)));try{inf.graficas=await CIU_INFORME.graficas(window)}catch(x){}
+aApp({id:m.id,inf,valores:CIU_XL.leer(window)})}catch(x){aApp({id:m.id,error:String(x)})}})}

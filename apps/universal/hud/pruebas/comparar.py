@@ -3,6 +3,7 @@ import json,os,sys,glob,re,openpyxl,collections
 from multiprocessing import Pool
 S=os.environ['S'];T=sys.argv[1];E=json.load(open(f'{S}/{T}.json'))
 def num(s):
+    if re.search(r'\d\s+\d',str(s)) and not re.match(r'^\s*\d{1,3}( \d{3})+(\.\d+)?\s*$',str(s)): return None
     s=str(s).replace('−','-').replace(' ','').replace('\xa0','').replace(' ','');m=re.match(r'^(Q|US\$|\$)?([-+]?[\d,]*\.?\d+)(e[-+]?\d+|[×x]10\^?(-?\d+))?(%)?$',s,re.I)
     if not m or not re.search(r'\d',m[2]): return None
     v=m[2].replace(',','');d=len(v.split('.')[1]) if '.' in v else 0;x=float(v)

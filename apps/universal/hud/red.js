@@ -1,9 +1,11 @@
 /* ---------- menú principal: reactor de áreas. Bobina = área, marca exterior = calculadora, conductos = libros del área ---------- */
 const HT = H;
 const RED = (() => {
- const COR = {fis:'Física', ene:'Energía y bombeo', pla:'Plantas', pro:'Producción', cal:'Calidad y seguridad', log:'Logística', fin:'Finanzas', dat:'Datos'};
- const areas = D.areas.map(([k, t], i) => { const pags = Object.keys(PAG).filter(p => p !== 'app' && PAG[p][2] === k && CALCS.some(c => c.k === p));
-  const gr = pags.map(p => ({k:p, cs:CALCS.filter(c => c.k === p)})); return {k, t, ang:-90 + i * 45, gr, n:gr.reduce((s, g) => s + g.cs.length, 0)}; });
+ const COR = {fis:'Física', ene:'Energía y bombeo', pla:'Plantas', pro:'Producción', cal:'Calidad y datos', seg:'Seguridad', log:'Logística', fin:'Finanzas'};
+ const areas = D.areas.map(([k, t], i) => { const gr = TEMAS[k].map(([n], j) => ({n, cs:CALCS.filter(c => c.a === k && c.j === j)})); return {k, t, ang:-90 + i * 45, gr, n:gr.reduce((s, g) => s + g.cs.length, 0)}; });
+ /* libros que participan en un tema, del que más aporta al que menos */
+ const librosDe = g => { const m = {}; g.cs.forEach(c => { m[c.k] = (m[c.k] || 0) + 1; }); return Object.keys(m).sort((a, b) => m[b] - m[a]); }, corto = k => { const l = k !== 'titan' && libroDe(k); return l ? l.n : k === 'titan' ? 'Titán' : 'Planta'; };
+ const lineaLibros = g => { const n = librosDe(g).map(corto), u = n.filter(x => /^\d/.test(x)), o = n.filter(x => !/^\d/.test(x)); return [u.length ? (u.length > 1 ? 'Libros ' : 'Libro ') + u.join(', ') : ''].concat(o).filter(Boolean).join(' · '); };
  const R = Math.PI / 180, P = (r, a) => (r * Math.cos(a * R)).toFixed(1) + ' ' + (r * Math.sin(a * R)).toFixed(1);
  const arco = (r, a, b) => `M${P(r, a)}A${r} ${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 1 : 0} ${P(r, b)}`;
  const sector = (r1, r2, a, w1, w2) => `M${P(r2, a - w2)}A${r2} ${r2} 0 0 1 ${P(r2, a + w2)}L${P(r1, a + w1)}A${r1} ${r1} 0 0 0 ${P(r1, a - w1)}Z`;
@@ -38,9 +40,9 @@ const RED = (() => {
  function panel(){ const p = $('#lectura');
   if (!aSel) { const v = new Set(), l = favs().map(porId).concat(recs().filter(r => r.t === 'c').map(r => porId(r.id))).filter(c => c && !v.has(c) && v.add(c)).slice(0, 4);
    const ini = [['l14', 'K-01'], ['l05', 'T-01'], ['l03', 'EL-05'], ['l18', 'V-01']].map(([k, c]) => CALCS.find(x => x.k === k && x.code === c)).filter(Boolean);
-   p.innerHTML = `<h2>${l.length ? 'Continuar' : 'Para empezar'}</h2><div class="lista">${(l.length ? l : ini).map(c => itCalc(c, PAG[c.k][1])).join('')}</div>`; return; }
-  p.innerHTML = gSel ? volver(PAG[gSel.k][1]) + `<div class="lista rueda">${libroDe(gSel.k) ? `<a class="it lib" href="#libro-${libroDe(gSel.k).id}"><code class="lb">${svg('libros')}</code><span class="tx"><b>Abrir el libro</b></span>${flecha}</a>` : ''}${gSel.cs.map(c => itCalc(c, c.tema || PAG[c.k][1])).join('')}</div>`
-   : volver(AREA[aSel.k]) + `<div class="ramas">${aSel.gr.map((g, j) => { const l = libroDe(g.k); return `<button class="rama" data-g="${j}"><i></i><span><b>${H(PAG[g.k][1])}</b><small>${l ? 'Libro ' + H(l.n) : 'Planta completa'}</small></span><em>${g.cs.length}</em></button>`; }).join('')}</div>`; }
+   p.innerHTML = `<h2>${l.length ? 'Continuar' : 'Para empezar'}</h2><div class="lista">${(l.length ? l : ini).map(c => itCalc(c, c.t)).join('')}</div>`; return; }
+  p.innerHTML = gSel ? volver(gSel.n) + `<div class="lista rueda">${librosDe(gSel).map(k => { const l = libroDe(k); return (l ? `<a class="it lib" href="#libro-${l.id}"><code class="lb">${svg('libros')}</code><span class="tx"><b>${H(PAG[k][1])}</b><span>${H('Abrir ' + (/^\d/.test(l.n) ? 'el Libro ' + l.n : 'el Tomo ' + l.n.replace('T-', '')))}</span></span>${flecha}</a>` : `<div class="sub">${H(PAG[k][1])}</div>`) + gSel.cs.filter(c => c.k === k).map(c => itCalc(c, c.para || c.tema)).join(''); }).join('')}</div>`
+   : volver(AREA[aSel.k]) + `<div class="ramas" style="--n:${aSel.gr.length}">${aSel.gr.map((g, j) => `<button class="rama" data-g="${j}"><i></i><span><b>${H(g.n)}</b><small>${H(lineaLibros(g))}</small></span><em>${g.cs.length}</em></button>`).join('')}</div>`; }
  /* conductos: de la bobina elegida a cada libro, medidos sobre la pantalla real */
  function conductos(){ const c = $('#conductos'), b = $('#puesto').getBoundingClientRect(), s = sv.getBoundingClientRect(); if (!b.width || !aSel || !s.width) { c.innerHTML = ''; return; }
   c.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`); const u = s.width / 1000, cx_ = s.left - b.left + s.width / 2, cy_ = s.top - b.top + s.height / 2, nod = [...document.querySelectorAll('#lectura .rama i')].map(e => { const r = e.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]; });
@@ -61,4 +63,4 @@ const RED = (() => {
 RED.panel();
 /* respuestas mientras se escribe, sin salir del inicio */
 let tqi; $('#q-ini').addEventListener('input', () => { clearTimeout(tqi); tqi = setTimeout(() => { const q = $('#q-ini').value; $('#puesto').classList.toggle('buscando', !!q.trim()); if (!q.trim()) { RED.panel(); return; } $('#conductos').innerHTML = ''; const r = buscar(q);
- $('#lectura').innerHTML = `<h2>${r.c.length ? 'Se resuelve con' : 'Sin calculadoras para «' + H(q) + '»'}</h2><div class="lista">${r.c.slice(0, 6).map(x => itCalc(x.c, PAG[x.c.k][1])).join('')}${(r.m || []).slice(0, 2).map(x => itMod(x.x)).join('')}</div>` + (r.c.length > 6 || r.t.length ? `<button class="btn s" data-ej="${H(q)}">Ver todo, con la teoría en los libros</button>` : ''); }, 140); });
+ $('#lectura').innerHTML = `<h2>${r.c.length ? 'Se resuelve con' : 'Sin calculadoras para «' + H(q) + '»'}</h2><div class="lista">${r.c.slice(0, 6).map(x => itCalc(x.c, x.c.t)).join('')}${(r.m || []).slice(0, 2).map(x => itMod(x.x)).join('')}</div>` + (r.c.length > 6 || r.t.length ? `<button class="btn s" data-ej="${H(q)}">Ver todo, con la teoría en los libros</button>` : ''); }, 140); });
