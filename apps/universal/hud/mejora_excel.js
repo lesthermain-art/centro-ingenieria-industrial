@@ -20,12 +20,13 @@ const rep = (a, b) => t => { if (!(a instanceof RegExp ? new RegExp(a.source).te
 const rango = (c, a, b) => Array.from({length:b - a + 1}, (_, i) => c + (a + i));
 const flujo = t => t.replace(/(^|Σ |\+ |donde: )C_\{(k|0|n)\}/g, '$1F_{$2}');
 const TEXTOS = {
-  l05:{'P-03':{F25:rep('Q · t', 'Q_{d} · t'), B10:rep('√(Q · t', '√(Q_{d} · t'), }, 'H-02':{F24:rep(/$/, ' / 86.4')}, 'H-03':{F24:rep(/$/, ' / 86.4')}},
+  l05:{'P-03':{F25:rep('Q · t', 'Q_{d} · t'), B10:rep('√(Q · t', '√(Q_{d} · t'), }, 'H-02':{F24:(t => / 86\.4$/.test(t) ? t : t + ' / 86.4')}, 'H-03':{F24:(t => / 86\.4$/.test(t) ? t : t + ' / 86.4')}},
   l04:{'A-04':{F26:rep('Δp · p)', 'Δp · (p + 1.013))'), F27:rep('d^{5} p)', 'd^{5} (p + 1.013))'), F32:rep('/ p / A', '/ (p + p_{atm}) / A'), B41:rep('bar abs]', 'p en bar absolutos = manométrica + 1.013]')}},
   l08:{'E-02':{C31:rep(/^p$/, 'p_{T}'), F31:rep(/^p = /, 'p_{T} = '), F32:rep('= p ×', '= p_{T} ×'), B49:rep('percentil que quiere conocer o fracción total fuera de especificación', 'percentil que quiere conocer')}},
   l19:{'AT-03':{C42:rep('c_{t}', 'c_{u}'), F42:rep(/^/, 'c_{u} = ')}},
   l12:{'D-03':Object.assign({}, ...rango('C', 43, 58).map(r => ({[r]:rep(/^C_/, 'F_')})), ...rango('F', 43, 58).map(r => ({[r]:rep(/^C_/, 'F_')})), {F34:flujo, F35:flujo, B10:rep('C_{k} = (', 'F_{k} = ('), B70:rep(/^C_/, 'F_'), B71:t => flujo(t).replace('; D_{k}', '; C_{k} = costos de operación del año k (Q); D_{k}'), B74:rep(/^C_/, 'F_'), B75:flujo, B76:flujo, B77:t => flujo(t).replace('; C_{k} = flujo', '; F_{k} = flujo')})}
 };
+const LISTAS = {'l04 E-03':['D17'], 'l06 P-04':['D16'], 'l08 Z-01':['D18'], 'l14 C-01':['D16']};
 const LIBRE = 'Todas las celdas se pueden editar.';
 const NOTAS = [
   [/Hojas protegidas sin contraseña \(Revisar ▸ Desproteger hoja\)\.?/g, LIBRE],
@@ -49,6 +50,11 @@ function mejorar(p, o) {
     for (const [a, b] of NOTAS) s = s.replace(a, () => { n.notas++; return b; });
     /* Excel escribe «10.» con 0.####: se redondea y se une como texto */
     s = s.replace(/TEXT\(([A-Z]+\d+),"0\.(#+)"\)/g, (_, c, d) => { n.formulas++; return `ROUND(${c},${d.length})`; });
+    /* Excel no distingue mayúsculas al buscar: «mW» encontraba primero «MW» (mil millones de veces más) */
+    s = s.replace(/(IF\(EXACT\([A-Z$]+[\d$]+,(?:"|&quot;)mW(?:"|&quot;)\),0\.001,)?VLOOKUP\(([A-Z$]+[\d$]+),U_power,2,(?:0|FALSE)\)/g, (t, ya, c) => { if (ya) return t; n.formulas++; return `IF(EXACT(${c},"mW"),0.001,VLOOKUP(${c},U_power,2,0))`; });
+    /* listas de números guardados como texto (calibre 8, baudios, AQL): al elegir de la lista, Excel puede escribir un número */
+    if (o.hoja === x && LISTAS[o.pagina + ' ' + o.codigo]) s = s.replace(/IFERROR\(MATCH\((D\d+),(\{[^}]*\}|Listas!\$[A-Z]\$\d+:\$[A-Z]\$\d+),0\),(?:"|&quot;){2}\)/g, (t, c, r) => { if (!LISTAS[o.pagina + ' ' + o.codigo].includes(c)) return t; n.formulas++;
+      return `IFERROR(MATCH(${c},${r},0),IFERROR(MATCH(${c}&amp;"",${r},0),` + (o.codigo === 'Z-01' ? `IFERROR(MATCH(TEXT(${c},"0.000"),${r},0),IFERROR(MATCH(TEXT(${c},"0.00"),${r},0),IFERROR(MATCH(TEXT(${c},"0.0"),${r},0),"")))))` : '""))'); });
     if (o.pagina === 'titan') {
       if (!/theme/.test(x)) s = s.replace(/((?:rgb|val)="(?:FF|00)?)([0-9A-F]{6})"/g, (t, a, c) => TINTA[c] ? a + TINTA[c] + '"' : t); for (const [a, b] of TITAN) s = s.replace(a, () => { n.notas++; return b; });
       s = s.replace(/(<formula[12]>)=/g, (_, a) => { n.formulas++; return a; });
