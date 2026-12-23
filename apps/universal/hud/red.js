@@ -1,73 +1,64 @@
-/* ---------- red de conocimiento: área > libro > calculadora ---------- */
+/* ---------- menú principal: reactor de áreas. Bobina = área, marca exterior = calculadora, conductos = libros del área ---------- */
 const HT = H;
 const RED = (() => {
- const cv = $('#red'), cx = cv.getContext('2d'), box = $('#mapa'), caja = $('#nodos'), quieto = matchMedia('(prefers-reduced-motion: reduce)');
- const T = Math.PI * 2, areas = D.areas.map(([k, t], i) => ({k, t, ang:-T / 4 + i * T / 8}));
  const COR = {fis:'Física', ene:'Energía y bombeo', pla:'Plantas', pro:'Producción', cal:'Calidad y seguridad', log:'Logística', fin:'Finanzas', dat:'Datos'};
- /* cada página de calculadoras es un racimo de su área; cada punto es una calculadora real */
- areas.forEach(a => {
-  a.x = Math.cos(a.ang) * .47; a.y = Math.sin(a.ang) * .47; a.pags = Object.keys(PAG).filter(k => k !== 'app' && PAG[k][2] === a.k && CALCS.some(c => c.k === k));
-  const n = a.pags.length, RR = a.pags.map(k => .0125 * Math.sqrt(CALCS.filter(c => c.k === k).length) + .02), pos = [0]; RR.forEach((q, i) => { if (i) pos[i] = pos[i - 1] + (RR[i - 1] + q) / .82 * (n > 2 ? .86 : 1); });
-  const med = (pos[0] - RR[0] / .82 + pos[n - 1] + RR[n - 1] / .82) / 2;
-  a.gr = a.pags.map((k, i) => { const an = a.ang + pos[i] - med, r = .79 + (n > 2 && i % 2 ? .1 : 0);
-   const cs = CALCS.filter(c => c.k === k), R = .012 * Math.sqrt(cs.length); 
-   return {k, x:Math.cos(an) * r, y:Math.sin(an) * r, R, cs, pt:cs.map((c, j) => { const q = j * 2.39996, d = .0125 * Math.sqrt(j + .6); return [Math.cos(an) * r + Math.cos(q) * d, Math.sin(an) * r + Math.sin(q) * d]; })}; });
-  a.n = a.gr.reduce((s, g) => s + g.cs.length, 0);
- });
- let W = 0, H = 0, esc = 1, cam = {x:0, y:0, z:1}, meta = {x:0, y:0, z:1}, nivel = 0, aSel = null, gSel = null, vivo = false, raf = 0, t0 = 0, col = {};
- const colores = () => { const s = getComputedStyle(document.documentElement); col = {a:s.getPropertyValue('--ar').trim().replace(/ /g, ','), t:s.getPropertyValue('--a2').trim()}; };
- const X = x => W / 2 + (x - cam.x) * esc * cam.z, Y = y => H / 2 + (y - cam.y) * esc * cam.z, C = o => `rgba(${col.a},${o})`;
- function medir(){ const r = box.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (!r.width) return; W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); esc = Math.min(W, H) / 2 * 1; if (W > H * 1.25) esc *= 1.02; pintar(performance.now()); etiquetas(); }
- function arco(r, a, b, w, o){ cx.beginPath(); cx.arc(X(0), Y(0), r * esc * cam.z, a, b); cx.lineWidth = w; cx.strokeStyle = C(o); cx.stroke(); }
- function pintar(t){
-  cx.clearRect(0, 0, W, H); const s = quieto.matches ? 0 : t / 1000;
-  /* anillos de medida alrededor del núcleo */
-  arco(.2, 0, T, 1, .5); for (let i = 0; i < 48; i++) { const a = i * T / 48 + s * .05; arco(.225, a, a + .05, i % 6 ? 3 : 8, i % 6 ? .35 : .85); }
-  arco(.255, s * -.18, s * -.18 + 1.9, 1.5, .9); arco(.255, s * -.18 + 3.1, s * -.18 + 4.2, 1.5, .55); arco(.47, 0, T, 1, .12); arco(.98, 0, T, 1, .14);
-  for (let i = 0; i < 120; i++) { const a = i * T / 120; const r1 = (i % 5 ? .985 : .97) * esc * cam.z, r2 = 1 * esc * cam.z; cx.beginPath(); cx.moveTo(X(0) + Math.cos(a) * r1, Y(0) + Math.sin(a) * r1); cx.lineTo(X(0) + Math.cos(a) * r2, Y(0) + Math.sin(a) * r2); cx.strokeStyle = C(.28); cx.lineWidth = 1; cx.stroke(); }
-  areas.forEach((a, i) => { const on = !aSel || aSel === a, o = on ? 1 : .22;
-   const c = Math.cos(a.ang), q = Math.sin(a.ang); cx.lineWidth = aSel === a ? 2 : 1; cx.strokeStyle = C(.55 * o); cx.beginPath(); cx.moveTo(X(c * .255), Y(q * .255)); cx.lineTo(X(a.x), Y(a.y)); cx.stroke();
-   if (on && !quieto.matches) { const f = (s * .28 + i * .37) % 1, r = .255 + f * .215; cx.fillStyle = col.t; cx.globalAlpha = Math.sin(f * Math.PI); cx.beginPath(); cx.arc(X(c * r), Y(q * r), 2.2, 0, T); cx.fill(); cx.globalAlpha = 1; }
-   a.gr.forEach(g => { const og = o * (gSel && gSel !== g ? .35 : 1); cx.strokeStyle = C(.42 * og); cx.lineWidth = 1; cx.beginPath(); cx.moveTo(X(a.x), Y(a.y)); const mx = (a.x + g.x) / 2 * 1.04, my = (a.y + g.y) / 2 * 1.04; cx.quadraticCurveTo(X(mx), Y(my), X(g.x), Y(g.y)); cx.stroke();
-    if (cam.z > 1.4 && on) { cx.strokeStyle = C(.16 * og); cx.beginPath(); g.pt.forEach(p => { cx.moveTo(X(g.x), Y(g.y)); cx.lineTo(X(p[0]), Y(p[1])); }); cx.stroke(); }
-    cx.fillStyle = C(.95 * og); const r = Math.max(1, Math.min(4, .0032 * esc * cam.z)); g.pt.forEach(p => { cx.beginPath(); cx.arc(X(p[0]), Y(p[1]), r, 0, T); cx.fill(); });
-    if (gSel === g) { cx.strokeStyle = col.t; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(X(g.x), Y(g.y), (g.R + .035) * esc * cam.z, s * .4, s * .4 + 4.6); cx.stroke(); } }); });
- }
- function paso(t){ raf = 0; const dt = Math.min(1, (t - t0) / 260); t0 = t; const k = quieto.matches ? 1 : dt < .001 ? 0 : 1 - Math.pow(.02, dt); ['x', 'y', 'z'].forEach(q => { cam[q] += (meta[q] - cam[q]) * k; }); const mueve = Math.abs(meta.z - cam.z) + Math.abs(meta.x - cam.x) + Math.abs(meta.y - cam.y) > .002;
-  pintar(t); if (mueve) etiquetas(); else if (cam.z !== meta.z) { Object.assign(cam, meta); etiquetas(); } if (vivo && (!quieto.matches || mueve)) raf = requestAnimationFrame(paso); }
- const correr = () => { if (!raf && vivo) { t0 = performance.now(); raf = requestAnimationFrame(paso); } };
- function hacer(){ /* botones reales sobre el dibujo: se pueden tocar y recorrer con teclado */
-  let h = `<button class="nucleo" data-n="0" aria-label="Buscar en las ${CALCS.length} calculadoras"><b>${CALCS.length.toLocaleString('es-GT')}</b><span>calculadoras</span></button>`;
-  h += areas.map((a, i) => `<button class="nodo" data-n="a${i}"><i>${svg(a.k)}</i><b>${H_(COR[a.k])}</b><span>${a.n}</span></button>`).join('');
-  areas.forEach((a, i) => a.gr.forEach((g, j) => { h += `<button class="nodo g" data-n="g${i}-${j}" hidden><b>${H_(PAG[g.k][1])}</b><span>${g.cs.length}</span></button>`; }));
-  caja.innerHTML = h; }
- const H_ = x => HT(x);
- function pon(e, x, y){ e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; }
- function etiquetas(){ if (!W) return; const e0 = caja.querySelector('.nucleo'); pon(e0, X(0), Y(0)); e0.style.width = e0.style.height = (.37 * esc * cam.z) + 'px'; e0.hidden = !!aSel;
-  areas.forEach((a, i) => { const e = caja.querySelector(`[data-n=a${i}]`); pon(e, X(a.x), Y(a.y)); e.hidden = !!aSel && aSel !== a; e.classList.toggle('on', aSel === a);
-   a.gr.forEach((g, j) => { const q = caja.querySelector(`[data-n=g${i}-${j}]`); q.hidden = aSel !== a; if (aSel === a) { const m = 62, d = (g.R + .05) * esc * cam.z; let x = X(g.x), y = Y(g.y) + (g.y >= cam.y ? 1 : -1) * (d + 12); pon(q, Math.max(m, Math.min(W - m, x)), Math.max(16, Math.min(H - 16, y))); q.classList.toggle('on', gSel === g); } }); }); 
-  separar(); }
- function separar(){ if (!aSel) return; const v = [...caja.querySelectorAll('.nodo.g:not([hidden])')], pr = []; v.forEach(e => { const m = e.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/); let x = +m[1], y = +m[2], w = e.offsetWidth, h = e.offsetHeight; for (let i = 0; i < 12; i++) { const q = pr.find(p => Math.abs(p.x - x) < (p.w + w) / 2 + 4 && Math.abs(p.y - y) < (p.h + h) / 2 + 3); if (!q) break; y = q.y + (y >= q.y ? 1 : -1) * ((q.h + h) / 2 + 4); if (y > H - 14 || y < 14) { y = q.y - ((q.h + h) / 2 + 4) * (y > H - 14 ? 1 : -1); } } pr.push({x, y, w, h}); pon(e, x, y); }); }
- function ir_(a, g){ aSel = a; gSel = g || null; nivel = a ? (g ? 2 : 1) : 0;
-  if (!a) meta = {x:0, y:0, z:1}; else { const pts = [[a.x, a.y]].concat(a.gr.map(q => [q.x, q.y])), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs) - .1, x1 = Math.max(...xs) + .1, y0 = Math.min(...ys) - .14, y1 = Math.max(...ys) + .14; meta = {x:(x0 + x1) / 2, y:(y0 + y1) / 2, z:Math.min(2.6, W / ((x1 - x0) * esc), H / ((y1 - y0) * esc))}; }
-  $('#r-volver').hidden = !a; $('#r-volver span').textContent = g ? COR[a.k] : 'Toda la red'; panel(); etiquetas(); correr(); if (!vivo) { Object.assign(cam, meta); pintar(0); } }
- function panel(){ const p = $('#lectura'); if (!aSel) { const f = favs().map(porId).filter(Boolean).slice(0, 4);
-   p.innerHTML = `<div class="pista">${EJ.slice(0, 6).map(e => `<button class="chip" data-ej="${HT(e)}">${HT(e)}</button>`).join('')}</div>` + (f.length ? `<h2>Favoritas</h2><div class="lista">${f.map(c => itCalc(c)).join('')}</div>` : `<h2>Para empezar</h2><div class="lista">${[['l14', 'K-01'], ['l05', 'T-01'], ['l03', 'EL-05'], ['l18', 'V-01']].map(([k, c]) => CALCS.find(x => x.k === k && x.code === c)).filter(Boolean).map(c => itCalc(c)).join('')}</div>`); return; }
-  const gs = gSel ? [gSel] : aSel.gr, cs = gSel ? gSel.cs : [];
-  p.innerHTML = `<h2>${HT(gSel ? PAG[gSel.k][1] : AREA[aSel.k])}</h2>` + (gSel ? '' : `<div class="lista">${gs.map((g, j) => { const l = libroDe(g.k); return `<button class="it" data-g="${j}"><code>${g.cs.length}</code><span class="tx"><b>${HT(PAG[g.k][1])}</b><span>${l ? 'Libro ' + HT(l.n) + ', ' + HT(l.t) : 'Calculadora de planta completa'}</span></span>${flecha}</button>`; }).join('')}</div>`)
-   + (gSel ? `${libroDe(gSel.k) ? `<a class="btn s" href="#libro-${libroDe(gSel.k).id}">Abrir el libro</a>` : ''}<div class="lista rueda">${cs.map(c => itCalc(c, c.tema || c.para)).join('')}</div>` : ''); }
- function tocar(n){ if (n === '0') { $('#q-ini').focus(); return; } if (n[0] === 'a') { const a = areas[+n.slice(1)]; ir_(a === aSel && !gSel ? null : a); } else { const [i, j] = n.slice(1).split('-').map(Number); ir_(areas[i], areas[i].gr[j]); } }
- caja.onclick = e => { const b = e.target.closest('[data-n]'); if (b) tocar(b.dataset.n); };
- cv.onclick = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let m = null, md = 26; areas.forEach((a, i) => a.gr.forEach((g, j) => g.pt.forEach((p, k) => { const d = Math.hypot(X(p[0]) - x, Y(p[1]) - y); if (d < md) { md = d; m = [a, g, g.cs[k]]; } })));
-  if (!m) { if (aSel) ir_(gSel ? aSel : null); return; } if (gSel === m[1] && md < 12) abrirCalc(m[2]); else if (aSel === m[0]) ir_(m[0], m[1]); else ir_(m[0]); };
- $('#r-volver').onclick = () => ir_(gSel ? aSel : null);
- $('#lectura').onclick = e => { const b = e.target.closest('[data-g]'); if (b) ir_(aSel, aSel.gr[+b.dataset.g]); };
- colores(); hacer(); new ResizeObserver(() => { medir(); if (aSel) { ir_(aSel, gSel); } }).observe(box);
- new IntersectionObserver(es => { vivo = es[0].isIntersecting && !document.hidden; correr(); }).observe(box); document.addEventListener('visibilitychange', () => { vivo = !document.hidden && $('#v-inicio').classList.contains('on'); correr(); });
- return {colores:() => { colores(); pintar(performance.now()); }, panel, sel:k => ir_(areas.find(a => a.k === k) || null)};
+ const areas = D.areas.map(([k, t], i) => { const pags = Object.keys(PAG).filter(p => p !== 'app' && PAG[p][2] === k && CALCS.some(c => c.k === p));
+  const gr = pags.map(p => ({k:p, cs:CALCS.filter(c => c.k === p)})); return {k, t, ang:-90 + i * 45, gr, n:gr.reduce((s, g) => s + g.cs.length, 0)}; });
+ const R = Math.PI / 180, P = (r, a) => (r * Math.cos(a * R)).toFixed(1) + ' ' + (r * Math.sin(a * R)).toFixed(1);
+ const arco = (r, a, b) => `M${P(r, a)}A${r} ${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 1 : 0} ${P(r, b)}`;
+ const sector = (r1, r2, a, w1, w2) => `M${P(r2, a - w2)}A${r2} ${r2} 0 0 1 ${P(r2, a + w2)}L${P(r1, a + w1)}A${r1} ${r1} 0 0 0 ${P(r1, a - w1)}Z`;
+ let rot = 0, aSel = null, gSel = null, tRot = 0;
+ const box = $('#mapa'), ancho = matchMedia('(min-width:900px)');
+ /* marcas exteriores: una por calculadora, con un respiro entre libros */
+ const marcas = a => { const tot = a.n + (a.gr.length - 1) * 2, paso = 40 / tot; let q = a.ang - 20, h = ''; a.gr.forEach((g, j) => { let d = ''; g.cs.forEach((c, i) => { d += `M${P(438, q)}L${P(i % 5 ? 456 : 468, q)}`; q += paso; }); h += `<path class="mk" data-g="${j}" d="${d}" style="stroke-width:${Math.min(4, paso * 4.2).toFixed(2)}"/>`; q += paso * 2; }); return h; };
+ const bobina = (a, i) => { let v = ''; for (let j = -5; j <= 5; j++) if (Math.abs(j) > 1) v += `M${P(262, a.ang + j * 2.75)}L${P(336, a.ang + j * 2.95)}`;
+  return `<g class="bob" data-n="a${i}" role="button" tabindex="0" aria-label="${H(a.t)}: ${a.n} calculadoras" style="--i:${i}"><path class="toque" d="${sector(236, 480, a.ang, 22, 22)}"/><path class="halo" d="${sector(250, 348, a.ang, 17.5, 18)}"/><path class="cu" d="${sector(250, 348, a.ang, 17.5, 18)}"/><path class="dev" d="${v}"/><g transform="translate(${P(299, a.ang).replace(' ', ',')})"><g class="ico"><circle r="35"/><g transform="translate(-24,-24) scale(2)">${ICO[a.k] || ''}</g></g></g>${marcas(a)}</g>`; };
+ let sop = ''; for (let i = 0; i < 8; i++) { const a = -67.5 + i * 45; sop += `<path d="${sector(268, 330, a, 2.6, 2.6)}"/>`; }
+ let ray = ''; for (let i = 0; i < 48; i++) ray += `M${P(196, i * 7.5)}L${P(i % 2 ? 210 : 220, i * 7.5)}`;
+ box.innerHTML = `<svg id="reactor" viewBox="-500 -500 1000 1000" role="group" aria-label="Áreas de la app">
+  <defs><radialGradient id="nuc"><stop offset="0" stop-color="#0a2b3a"/><stop offset=".62" stop-color="#0c4358"/><stop offset=".86" stop-color="#38c5f2"/><stop offset="1" stop-color="#effcff"/></radialGradient>
+  <radialGradient id="aura"><stop offset="0" stop-color="#4bd3ff" stop-opacity=".55"/><stop offset=".45" stop-color="#1ca9de" stop-opacity=".22"/><stop offset="1" stop-color="#0a6f98" stop-opacity="0"/></radialGradient></defs>
+  <circle class="aura" r="430" fill="url(#aura)"/>
+  <circle class="an f" r="482"/><circle class="an" r="424"/><circle class="an f" r="362"/><circle class="an" r="240"/>
+  <g class="giro">${`<g class="sop">${sop}</g>`}${areas.map(bobina).join('')}</g>
+  <path class="ray" d="${ray}"/><g class="lento"><path class="seg" d="${arco(228, 0, 70)}${arco(228, 120, 190)}${arco(228, 240, 310)}"/></g>
+  <g class="nucleo" data-n="0" role="button" tabindex="0"><circle class="brillo" r="186"/><circle class="disco" r="172" fill="url(#nuc)"/><circle class="borde" r="172"/><circle class="tapa" r="142"/><text class="num" y="8"></text><text class="pie" y="52"></text></g>
+  <g id="rot-tx"></g></svg>`;
+ const sv = $('#reactor'), num = sv.querySelector('.num'), pie = sv.querySelector('.pie'), tx = $('#rot-tx');
+ function rotulos(){ tx.innerHTML = areas.map((a, i) => { let q = ((a.ang + rot) % 360 + 540) % 360 - 180; const ab = q > 5 && q < 175; const r = ab ? 405 : 381;
+   return `<path id="rt${i}" fill="none" d="${ab ? arco(r, q + 24, q - 24) : arco(r, q - 24, q + 24)}"/><text class="${aSel === a ? 'on' : aSel ? 'no' : ''}"><textPath href="#rt${i}" startOffset="50%" text-anchor="middle">${H(COR[a.k])}</textPath></text>`; }).join(''); tx.style.opacity = 1; }
+ let cuenta = 0, rafN = 0; function numero(n, t){ cancelAnimationFrame(rafN); const d = cuenta, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 650; pie.textContent = t; cuenta = n;
+  const f = z => { const u = Math.min(1, (z - t0) / dur); num.textContent = Math.round(d + (n - d) * (1 - Math.pow(1 - u, 3))).toLocaleString('es-GT'); if (u < 1) rafN = requestAnimationFrame(f); }; rafN = requestAnimationFrame(f); }
+ function girar(){ if (aSel) { const meta = ancho.matches ? 0 : 90; let d = ((meta - aSel.ang - rot) % 360 + 540) % 360 - 180; rot += d; if (Math.abs(d) > 1) tx.style.opacity = 0; } sv.style.setProperty('--rot', rot + 'deg'); clearTimeout(tRot); tRot = setTimeout(() => { rotulos(); conductos(); }, tx.style.opacity === '0' ? 720 : 0); }
+ function ir_(a, g){ aSel = a; gSel = g || null; sv.classList.toggle('sel', !!a);
+  areas.forEach((x, i) => { const e = sv.querySelector(`[data-n=a${i}]`); e.classList.toggle('on', x === a); e.setAttribute('aria-pressed', x === a); e.querySelectorAll('.mk').forEach((m, j) => m.classList.toggle('ap', !!g && x === a && a.gr[j] !== g)); });
+  sv.querySelector('.nucleo').setAttribute('aria-label', a ? 'Volver a todas las áreas' : CALCS.length + ' calculadoras. Buscar');
+  numero(g ? g.cs.length : a ? a.n : CALCS.length, 'calculadoras'); $('#conductos').innerHTML = ''; panel(); girar(); setTimeout(subir, g ? 0 : 450); }
+ const volver = t => `<div class="tit"><button class="vol" data-volver aria-label="Volver"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h2>${H(t)}</h2></div>`;
+ function panel(){ const p = $('#lectura');
+  if (!aSel) { const v = new Set(), l = favs().map(porId).concat(recs().filter(r => r.t === 'c').map(r => porId(r.id))).filter(c => c && !v.has(c) && v.add(c)).slice(0, 4);
+   const ini = [['l14', 'K-01'], ['l05', 'T-01'], ['l03', 'EL-05'], ['l18', 'V-01']].map(([k, c]) => CALCS.find(x => x.k === k && x.code === c)).filter(Boolean);
+   p.innerHTML = `<h2>${l.length ? 'Continuar' : 'Para empezar'}</h2><div class="lista">${(l.length ? l : ini).map(c => itCalc(c, PAG[c.k][1])).join('')}</div>`; return; }
+  p.innerHTML = gSel ? volver(PAG[gSel.k][1]) + `<div class="lista rueda">${libroDe(gSel.k) ? `<a class="it lib" href="#libro-${libroDe(gSel.k).id}"><code class="lb">${svg('libros')}</code><span class="tx"><b>Abrir el libro</b></span>${flecha}</a>` : ''}${gSel.cs.map(c => itCalc(c, c.tema || PAG[c.k][1])).join('')}</div>`
+   : volver(AREA[aSel.k]) + `<div class="ramas">${aSel.gr.map((g, j) => { const l = libroDe(g.k); return `<button class="rama" data-g="${j}"><i></i><span><b>${H(PAG[g.k][1])}</b><small>${l ? 'Libro ' + H(l.n) : 'Planta completa'}</small></span><em>${g.cs.length}</em></button>`; }).join('')}</div>`; }
+ /* conductos: de la bobina elegida a cada libro, medidos sobre la pantalla real */
+ function conductos(){ const c = $('#conductos'), b = $('#puesto').getBoundingClientRect(), s = sv.getBoundingClientRect(); if (!b.width || !aSel || !s.width) { c.innerHTML = ''; return; }
+  c.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`); const u = s.width / 1000, cx_ = s.left - b.left + s.width / 2, cy_ = s.top - b.top + s.height / 2, nod = [...document.querySelectorAll('#lectura .rama i')].map(e => { const r = e.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]; });
+  if (!nod.length) { c.innerHTML = ''; return; } let h = '', L = [];
+  if (ancho.matches) { const x0 = cx_ + 484 * u, y0 = cy_, bx = nod[0][0] - 34; nod.forEach(([x, y]) => { const q = Math.min(14, Math.abs(y - y0) / 2), g = y > y0 ? 1 : -1; L.push(Math.abs(y - y0) < 3 ? `M${x0} ${y0}H${x}` : `M${x0} ${y0}H${bx - q}L${bx} ${y0 + g * q}V${y - g * q}L${bx + q} ${y}H${x}`); }); }
+  else { const x0 = cx_, y0 = cy_ + 484 * u, bx = 9, yy = y0 + 10; nod.forEach(([x, y]) => L.push(`M${x0} ${y0}V${yy - 6}L${x0 - 6} ${yy}H${bx + 10}L${bx} ${yy + 10}V${y - 8}L${bx + 8} ${y}H${x}`)); }
+  L.forEach((d, i) => { h += `<path class="co" pathLength="1" d="${d}"/><path class="pu" pathLength="1" d="${d}" style="animation-delay:${(.5 + i * .35).toFixed(2)}s"/>`; }); c.innerHTML = h; }
+ function tocar(n){ if (n === '0') { if (aSel) ir_(gSel ? aSel : null); else $('#q-ini').focus(); return; } const a = areas[+n.slice(1)]; ir_(a === aSel && !gSel ? null : a); }
+ sv.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) tocar(b.dataset.n); });
+ sv.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest('[data-n]'); if (b) { e.preventDefault(); tocar(b.dataset.n); } });
+ $('#lectura').addEventListener('click', e => { if (e.target.closest('[data-volver]')) { ir_(gSel ? aSel : null); return; } const b = e.target.closest('[data-g]'); if (b) ir_(aSel, aSel.gr[+b.dataset.g]); });
+ /* en celular la lista queda debajo del reactor: se sube para que se vean la bobina y los libros */
+ const subir = () => { if (ancho.matches || !aSel) return; const y = $('#lectura').getBoundingClientRect().top + scrollY - (gSel ? 90 : 250); scrollTo({top:Math.max(0, y), behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+ let ult = ''; new ResizeObserver(() => { const m = ancho.matches + '|' + box.clientWidth; if (m !== ult) { ult = m; girar(); } else conductos(); }).observe($('#puesto'));
+ const color = () => { document.documentElement.dataset.v = $('#v-inicio').classList.contains('on') ? 'inicio' : ''; }; new MutationObserver(() => { color(); if (!aSel && $('#v-inicio').classList.contains('on') && !$('#q-ini').value) panel(); }).observe($('#v-inicio'), {attributes:true, attributeFilter:['class']}); color();
+ return {panel:() => ir_(aSel, gSel)};
 })();
 RED.panel();
-$('#b-acento').onclick = () => { const r = document.documentElement, a = r.dataset.acento === 'celeste' ? 'dorado' : 'celeste'; r.dataset.acento = a; ls('acento', a); RED.colores(); try { $('#marco').contentWindow.postMessage({ciuAcento:a}, '*'); } catch (e) {} toast(a === 'celeste' ? 'Interfaz en celeste' : 'Interfaz en dorado'); };
 /* respuestas mientras se escribe, sin salir del inicio */
-let tqi; $('#q-ini').addEventListener('input', () => { clearTimeout(tqi); tqi = setTimeout(() => { const q = $('#q-ini').value; $('.puesto').classList.toggle('buscando', !!q.trim()); if (!q.trim()) { RED.panel(); return; } const r = buscar(q);
- $('#lectura').innerHTML = `<h2>${r.c.length ? 'Se resuelve con' : 'Sin calculadoras para «' + HT(q) + '»'}</h2><div class="lista">${r.c.slice(0, 6).map(x => itCalc(x.c)).join('')}${(r.m || []).slice(0, 2).map(x => itMod(x.x)).join('')}</div>` + (r.c.length > 6 || r.t.length ? `<button class="btn s" data-ej="${HT(q)}">Ver todo, con la teoría en los libros</button>` : ''); }, 140); });
+let tqi; $('#q-ini').addEventListener('input', () => { clearTimeout(tqi); tqi = setTimeout(() => { const q = $('#q-ini').value; $('#puesto').classList.toggle('buscando', !!q.trim()); if (!q.trim()) { RED.panel(); return; } $('#conductos').innerHTML = ''; const r = buscar(q);
+ $('#lectura').innerHTML = `<h2>${r.c.length ? 'Se resuelve con' : 'Sin calculadoras para «' + H(q) + '»'}</h2><div class="lista">${r.c.slice(0, 6).map(x => itCalc(x.c, PAG[x.c.k][1])).join('')}${(r.m || []).slice(0, 2).map(x => itMod(x.x)).join('')}</div>` + (r.c.length > 6 || r.t.length ? `<button class="btn s" data-ej="${H(q)}">Ver todo, con la teoría en los libros</button>` : ''); }, 140); });

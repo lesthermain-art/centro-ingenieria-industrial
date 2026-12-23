@@ -8,9 +8,7 @@ viejo = s[a+7:b-8]
 s = s[:a] + '<style>\n' + viejo + '\n' + rd('app.css') + '</style>' + s[b:]
 s = s.replace('family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap', 'family=Inter:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap')
 s = s.replace('content="#0b0b0b"', 'content="#000000"')
-s = s.replace('App de bolsillo en negro y dorado que', 'App de bolsillo con interfaz negra de red interactiva, en dorado o celeste, que')
-# acento antes de pintar
-s = s.replace('<style>', "<script>try{document.documentElement.dataset.acento=JSON.parse(localStorage.getItem('ciu:acento'))||'dorado'}catch(e){document.documentElement.dataset.acento='dorado'}</script>\n<style>", 1)
+s = s.replace('App de bolsillo en negro y dorado que', 'App de bolsillo con interfaz negra y un menú en forma de reactor que')
 # encabezado
 i, j = s.index('<header id="top">'), s.index('</header>') + 9
 s = s[:i] + rd('encabezado.html') + s[j:]

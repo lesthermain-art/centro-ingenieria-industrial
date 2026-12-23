@@ -1,19 +1,15 @@
 <section id="v-inicio" class="view">
    <h1 class="vh">Centro de Ingeniería Industrial</h1>
-   <div class="puesto">
-    <div class="mapa" id="mapa">
-     <canvas id="red" aria-hidden="true"></canvas>
-     <div class="nodos" id="nodos"></div>
-     <button class="chip volver" id="r-volver" hidden><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span></span></button>
-    </div>
+   <div class="puesto" id="puesto">
+    <svg class="conductos" id="conductos" aria-hidden="true"></svg>
+    <div class="mapa" id="mapa"></div>
     <div class="mando">
-     <form class="qbox" id="f-ini" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label for="q-ini" class="vh">Qué necesita resolver</label><input id="q-ini" type="search" autocomplete="off" enterkeyhint="search" placeholder="¿Qué necesita resolver?"><button aria-label="Buscar">Buscar</button></form>
+     <form class="qbox" id="f-ini" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label for="q-ini" class="vh">Qué necesita resolver</label><input id="q-ini" type="search" autocomplete="off" enterkeyhint="search" placeholder="¿Qué necesita resolver?"><button aria-label="Buscar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
      <div id="lectura" aria-live="polite"></div>
     </div>
    </div>
-   <div class="sec" id="s-rec" hidden><h2>Continuar donde quedó</h2><div class="lista" id="recientes"></div></div>
-   <div class="sec" id="s-mods" hidden><h2>Trabajo del día <small><a href="#herramientas">Ver todo</a></small></h2><div class="mods" id="mods-ini"></div></div>
-   <div class="sec"><a class="proy" data-abrir-app href="#app-proyectos"><img src="cv/obra.webp" alt="" width="900" height="600"><span><b>Proyectos eléctricos, pozos y variadores</b><span>Dé los datos una vez y la app calcula acometida, transformador, conductores, tierra, bomba, variador, PLC, materiales y presupuesto.</span><i>Abrir proyectos</i></span></a></div>
-   <div class="sec"><h2>Biblioteca <small id="n-lib"></small></h2><div class="estante" id="estante"></div></div>
-   <div hidden><div id="ejemplos"></div><div id="cifras"></div><div id="areas"></div></div>
+   <div class="sec" id="s-mods" hidden><h2>Trabajo del día</h2><div class="mods" id="mods-ini"></div></div>
+   <div class="sec"><a class="proy" data-abrir-app href="#app-proyectos"><img src="cv/obra.webp" alt="" width="900" height="600"><span><b>Proyectos eléctricos, pozos y variadores</b><span>Dé los datos una vez y la app calcula de la acometida al presupuesto.</span><i>Abrir proyectos</i></span></a></div>
+   <div class="sec"><h2>Biblioteca</h2><div class="estante" id="estante"></div></div>
+   <div hidden><small id="n-lib"></small><div id="s-rec"><div id="recientes"></div></div><div id="ejemplos"></div><div id="cifras"></div><div id="areas"></div></div>
   </section>
