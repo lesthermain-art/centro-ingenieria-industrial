@@ -1,0 +1,9 @@
+#!/bin/bash
+# armar.sh <paquete base descomprimido> <salida>  [solo-app]
+set -e; cd "$(dirname "$0")"; B=$1; O=$2; mkdir -p $O
+for d in cv lib pg vendor; do [ -e $O/$d ] || cp -r $B/$d $O/$d; done; cp $B/{datos.js,icon.png,manifest.webmanifest,informe.js} $O/
+[ -f informe.js ] && cp informe.js $O/
+cp img/obra.webp $O/cv/
+python3 indice.py $B/index.html $O/index.html
+rm -rf $O/mod; cp -r $B/mod $O/mod; python3 modulos.py $O/mod
+[ "$3" = solo-app ] || node oscurecer_paginas.js $B $O

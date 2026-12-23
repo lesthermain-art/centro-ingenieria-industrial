@@ -1,0 +1,39 @@
+/* Interfaz negra común: colores base, acento dorado o celeste, y forma de las piezas de las calculadoras */
+:root{--a1:#e3b04b;--a2:#ffd88a;--ar:227 176 75;--s0:#000;--s1:#08090a;--s2:#101113;--s3:#24262a;--ln:#26282c;--t1:#f1f3f5;--t2:#a8adb5}
+:root[data-acento=celeste]{--a1:#35c3f3;--a2:#9be7ff;--ar:53 195 243}
+html:root,html:root[data-theme]{color-scheme:dark!important;--imgf:invert(1);--ink:var(--t1);--ink2:var(--t2);--mut:var(--t2);--gold:var(--a1);--gold2:var(--a2);--line:var(--ln);--line2:var(--ln);--okbg:#0f2918;--warnbg:#33240c;--badbg:#33120f;--wabg:#33240c;--babg:#33120f;--gris:var(--t2);--linea:var(--ln);--tinta:var(--t1);--tu-gris:var(--t2);--tu-tinta:var(--t1);--tu-tinta2:var(--t2);--tu-linea:var(--ln);--dorado:var(--a1);--dorado2:var(--a2);--tu-g:var(--a1);--tu-g2:var(--a2);--tu-g3:var(--a2)}
+html body{background:#000 radial-gradient(rgb(var(--ar)/.13) 1px,transparent 1.2px) 0 0/22px 22px!important;color:var(--t1)}
+::selection{background:rgb(var(--ar)/.35)}
+/* dentro de la app la barra propia sobra: la pone la app */
+html.en-app header.top,html.en-app body>header:first-of-type{display:none!important}
+html.en-app nav.side,html.en-app aside.side{top:0!important;height:100dvh!important;max-height:none!important}
+html.en-app .layout{min-height:100dvh!important}
+html.en-app #menu,html.en-app .btn.menu{display:none!important}
+/* tarjetas con marco de esquinas */
+.card,main .panel{border-radius:4px!important;border:1px solid var(--ln)!important;box-shadow:none!important;overflow:clip}
+.card-h,.chead{border:0!important;border-bottom:1px solid rgb(var(--ar)/.5)!important;background:linear-gradient(100deg,rgb(var(--ar)/.16),transparent 62%),#000!important}
+main h1,.card-h h1{font-family:"Saira Semi Condensed",Inter,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:0!important}
+.sec-t,.ph{background:none!important;color:var(--a2)!important;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;padding-left:0!important;font-family:"Saira Semi Condensed",Inter,sans-serif!important;font-size:17px!important;letter-spacing:.01em!important;text-transform:none!important}
+main .panel>.ph{padding-left:14px!important}
+.sec-t i{border-radius:2px!important;font-weight:700}
+.file,.sup-guardado{display:none!important}
+.inp,.rcard,.orow,.chart-wrap,.viz-wrap,.pill,.status,.kpi .k-st,.ilus figure,.sup-pasos{border-radius:3px!important}
+main input:not([type=checkbox]):not([type=radio]):not([type=range]),main select,main textarea{border-radius:3px!important;border:1px solid rgb(var(--ar)/.45)!important;background:rgb(var(--ar)/.07)!important;color:var(--t1)!important}
+main select option{background:#101113;color:#f1f3f5}
+main input::placeholder{color:#8d939c!important;font-weight:400}
+main input:focus,main select:focus,main textarea:focus{border-color:var(--a1)!important;box-shadow:0 0 0 3px rgb(var(--ar)/.22),0 0 22px rgb(var(--ar)/.18)!important}
+.rcard.main{border-color:rgb(var(--ar)/.5)!important;background:linear-gradient(90deg,rgb(var(--ar)/.1),transparent)!important}
+.rcard .val,.kpi .k-v{font-family:"Saira Semi Condensed",Inter,sans-serif!important;font-weight:600!important}
+.rcard.main .val,.kpi .k-v{color:var(--a2)!important}.kpi .k-v{font-size:32px!important}
+.kpi{background:rgb(0 0 0/.92)!important;border-bottom:1px solid rgb(var(--ar)/.5)!important;box-shadow:none!important}
+.kpi .bar{height:6px!important;border-radius:0!important;background:repeating-linear-gradient(90deg,#24262a 0 10px,transparent 10px 13px)!important}
+.kpi .bar i{background:repeating-linear-gradient(90deg,var(--a1) 0 10px,transparent 10px 13px)!important}
+.pill.ok,.status.ok,.kpi .k-st.ok{background:#0f2918!important;color:#7be49b!important;border:1px solid #2f8a4c}
+.pill.no,.kpi .k-st.no{background:#33120f!important;color:#ff9d93!important;border:1px solid #a63a31}
+.pill.rev,.kpi .k-st.rev{background:#33240c!important;color:#ffcb7a!important;border:1px solid #94661a}
+.vz-claro{background:#e9e6de!important}
+.inp{min-width:0!important;max-width:100%}.inp select,.inp input{min-width:0!important;max-width:100%!important}
+/* celular: el resultado clave va en una sola franja baja, siempre a la vista */
+@media(max-width:700px){.kpi{grid-template-columns:minmax(0,1fr) auto!important;gap:4px 12px!important;padding:8px 14px!important}
+.kpi>*:first-child{grid-column:1!important}.kpi>*:nth-child(2){grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:10px}.kpi>*:nth-child(2) .bar{flex:1;margin:0!important}
+.kpi>*:nth-child(3){grid-column:2;grid-row:1;max-width:44vw}.kpi .k-v{font-size:27px!important;line-height:1.1}.kpi .k-st{padding:7px 10px!important;font-size:12.5px!important;line-height:1.25}}
