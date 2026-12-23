@@ -1,0 +1,72 @@
+/* Interfaz negra común: colores base, dorado para la estructura y celeste para lo vivo (resultados, selección), y forma de las piezas de las calculadoras */
+:root{--a1:#dcae52;--a2:#f7d592;--ar:220 174 82;--c1:#35c3f3;--c2:#a5e9ff;--cr:53 195 243;--s0:#000;--s1:#000;--s2:#101113;--s3:#24262a;--ln:#1f2125;--t1:#f1f3f5;--t2:#a8adb5}
+html:root,html:root[data-theme]{color-scheme:dark!important;--imgf:invert(1);--ink:var(--t1);--ink2:var(--t2);--mut:var(--t2);--gold:var(--a1);--gold2:var(--a2);--line:var(--ln);--line2:var(--ln);--okbg:#0f2918;--warnbg:#33240c;--badbg:#33120f;--wabg:#33240c;--babg:#33120f;--gris:var(--t2);--linea:var(--ln);--tinta:var(--t1);--tu-gris:var(--t2);--tu-tinta:var(--t1);--tu-tinta2:var(--t2);--tu-linea:var(--ln);--dorado:var(--a1);--dorado2:var(--a2);--tu-g:var(--a1);--tu-g2:var(--a2);--tu-g3:var(--a2)}
+html body{background:#000!important;color:var(--t1)}
+::selection{background:rgb(var(--ar)/.35)}
+/* dentro de la app la barra propia sobra: la pone la app */
+html.en-app header.top,html.en-app body>header:first-of-type{display:none!important}
+html.en-app nav.side,html.en-app aside.side{top:0!important;height:100dvh!important;max-height:none!important}
+html.en-app .layout{min-height:100dvh!important}
+html.en-app #menu,html.en-app .btn.menu{display:none!important}
+/* tarjetas con marco de esquinas */
+.card,main .panel{border-radius:4px!important;border:1px solid var(--ln)!important;box-shadow:none!important;overflow:clip}
+.card-h,.chead{border:0!important;border-bottom:1px solid rgb(var(--ar)/.5)!important;background:linear-gradient(100deg,rgb(var(--ar)/.16),transparent 62%),#000!important}
+main h1,.card-h h1{font-family:"Saira Semi Condensed",Inter,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:0!important}
+.sec-t,.ph{background:none!important;color:var(--a2)!important;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;padding-left:0!important;font-family:"Saira Semi Condensed",Inter,sans-serif!important;font-size:17px!important;letter-spacing:.01em!important;text-transform:none!important}
+main .panel>.ph{padding-left:14px!important}
+.sec-t i{border-radius:2px!important;font-weight:700}
+.file,.sup-guardado{display:none!important}
+.inp,.rcard,.orow,.chart-wrap,.viz-wrap,.pill,.status,.kpi .k-st,.ilus figure,.sup-pasos{border-radius:3px!important}
+main input:not([type=checkbox]):not([type=radio]):not([type=range]),main select,main textarea{border-radius:3px!important;border:1px solid rgb(var(--ar)/.45)!important;background:rgb(var(--ar)/.07)!important;color:var(--t1)!important}
+main select option{background:#101113;color:#f1f3f5}
+main input::placeholder{color:#8d939c!important;font-weight:400}
+main input:focus,main select:focus,main textarea:focus{border-color:var(--a1)!important;box-shadow:0 0 0 3px rgb(var(--ar)/.22),0 0 22px rgb(var(--ar)/.18)!important}
+.rcard.main{border-color:rgb(var(--ar)/.5)!important;background:linear-gradient(90deg,rgb(var(--ar)/.1),transparent)!important}
+.rcard .val,.kpi .k-v{font-family:"Saira Semi Condensed",Inter,sans-serif!important;font-weight:600!important}
+.rcard.main .val,.kpi .k-v{color:var(--a2)!important}.kpi .k-v{font-size:32px!important}
+.kpi{background:rgb(0 0 0/.92)!important;border-bottom:1px solid rgb(var(--ar)/.5)!important;box-shadow:none!important}
+.kpi .bar{height:6px!important;border-radius:0!important;background:repeating-linear-gradient(90deg,#24262a 0 10px,transparent 10px 13px)!important}
+.kpi .bar i{background:repeating-linear-gradient(90deg,var(--a1) 0 10px,transparent 10px 13px)!important}
+.pill.ok,.status.ok,.kpi .k-st.ok{background:#0f2918!important;color:#7be49b!important;border:1px solid #2f8a4c}
+.pill.no,.kpi .k-st.no{background:#33120f!important;color:#ff9d93!important;border:1px solid #a63a31}
+.pill.rev,.kpi .k-st.rev{background:#33240c!important;color:#ffcb7a!important;border:1px solid #94661a}
+.vz-claro{background:#e9e6de!important}
+.inp{min-width:0!important;max-width:100%}.inp select,.inp input{min-width:0!important;max-width:100%!important}
+/* celular: el resultado clave va en una sola franja baja, siempre a la vista */
+@media(max-width:700px){.kpi{grid-template-columns:minmax(0,1fr) auto!important;gap:4px 12px!important;padding:8px 14px!important}
+.kpi>*:first-child{grid-column:1!important}.kpi>*:nth-child(2){grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:10px}.kpi>*:nth-child(2) .bar{flex:1;margin:0!important}
+.kpi>*:nth-child(3){grid-column:2;grid-row:1;max-width:44vw}.kpi .k-v{font-size:27px!important;line-height:1.1}.kpi .k-st{padding:7px 10px!important;font-size:12.5px!important;line-height:1.25}}
+
+/* ---- versión 2: una sola hoja, sin cajas dentro de cajas; celeste solo donde la calculadora responde ---- */
+.card,main .panel{border:0!important;background:#000!important}
+.card-h,.chead{border-bottom:0!important;background:#000!important;padding-bottom:10px!important}
+.sec-t i{display:none!important}
+.sec-t,.ph{border:0!important;font-size:22px!important;font-weight:500!important;color:var(--t1)!important}
+main input:not([type=checkbox]):not([type=radio]):not([type=range]),main select,main textarea{border-color:#3a3427!important;background:#0e0d0a!important}
+main input:not([type=checkbox]):not([type=radio]):not([type=range]):not(:placeholder-shown){border-color:rgb(var(--ar)/.6)!important}
+main input:focus,main select:focus,main textarea:focus{border-color:var(--c1)!important;box-shadow:0 0 0 3px rgb(var(--cr)/.25)!important}
+.rcard,.rcard.main{background:none!important;border:0!important;border-top:1px solid var(--ln)!important;border-radius:0!important}
+.rcard.main .val,.rcard .val,.kpi .k-v{color:var(--c2)!important}
+.kpi{border-bottom:1px solid rgb(var(--cr)/.45)!important}
+.kpi .bar{background:#1b1e22!important;height:4px!important}.kpi .bar i{background:var(--c1)!important;box-shadow:0 0 10px rgb(var(--cr)/.8)}
+/* orden de lectura: datos, resultados, verificación, gráfica; después la explicación completa */
+.card.ord{display:flex!important;flex-direction:column}.card.ord>*{order:9;min-width:0}.card.ord>.card-h{order:0}.card.ord>.kpi{order:1}
+.card.ord>[data-s=datos]{order:2}.card.ord>[data-s=res]{order:3}.card.ord>[data-s=ver]{order:4}.card.ord>[data-s=graf]{order:5}.card.ord>[data-s=para]{order:6}.card.ord>[data-s=form]{order:7}.card.ord>[data-s=esq]{order:8}
+@media(min-width:1200px){.card.ord{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-auto-rows:auto;column-gap:36px;align-items:start}
+.card.ord>*{grid-column:1/-1}.card.ord>[data-s=datos]{grid-column:1;grid-row:3}.card.ord>.card-h{grid-row:1}.card.ord>.kpi{grid-row:2}
+.card.ord>[data-s=res]{grid-column:2;grid-row:3}.card.ord>[data-s=ver]{grid-row:4}}
+@media print{.card.ord{display:block!important}}
+/* entradas como renglones de una hoja, no como cajas */
+.grid-in{column-gap:28px!important;row-gap:0!important}.grid-in .inp{background:none!important;border:0!important;border-bottom:1px solid var(--ln)!important;padding:14px 0 16px!important}
+.card.ord section.sec{padding-left:16px!important;padding-right:16px!important}.rcard{padding:14px 0!important}.rcard .fx,.orow .hf{background:none!important;border:0!important;padding-left:0!important;color:var(--t2)!important}
+.status.ok{background:none!important;border:0!important;color:#7be49b!important;padding-left:0!important;text-align:left!important}
+/* rótulos iguales en todas las familias de calculadoras */
+main .ph h2,.card>h2,h2.sec,details.card>summary{font-family:"Saira Semi Condensed",Inter,sans-serif!important;font-size:22px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--t1)!important;background:none!important;border:0!important}
+.ph .num{display:none!important}.ph{align-items:baseline!important}h2.sec{padding-inline:0!important;margin-top:28px!important}
+.orow,.wh>div,.wh3>div{background:none!important;border:0!important;border-top:1px solid var(--ln)!important;border-radius:0!important;padding-left:0!important}
+.wh p,.lead{color:var(--t2)!important}.orow :is(.v,.val),.res .val,tr.key td:nth-child(n+2) b{color:var(--c2)!important}
+hr.rule{display:none!important}.hd{border-bottom:0!important}
+.page{display:flex;flex-direction:column}.page>*{order:2;min-width:0}.page>.chead{order:0}.page>.grid2{order:1}
+.card:has(>dl.why){display:flex;flex-direction:column}.card:has(>dl.why)>*{order:1;min-width:0}.card>dl.why,.card>h2.sec:has(+dl.why){order:9}.card:has(>dl.why)>:is(button,.btnclr){align-self:flex-start}
+/* las acciones quedan abajo a la derecha, fuera de los campos */
+.sup-fab{bottom:14px!important;top:auto!important}

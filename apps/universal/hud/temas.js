@@ -1,0 +1,90 @@
+/* ---------- áreas y temas: cada calculadora va al área de lo que resuelve, no a la del libro de donde sale.
+   TEMAS = área -> [tema, reglas]. Una regla es «página códigos»: los códigos aceptan * al final; sin códigos entra la página completa.
+   Una calculadora pertenece a la primera regla más específica (código exacto, luego prefijo, luego página). pruebas/temas.js comprueba que ninguna quede fuera. */
+D.areas = [['fis','Física y ciencias base'],['ene','Energía, electricidad y bombeo'],['pla','Plantas, máquinas y mantenimiento'],['pro','Producción y procesos'],['cal','Calidad, estadística y datos'],['seg','Seguridad, higiene y ambiente'],['log','Logística y comercio exterior'],['fin','Finanzas, costos y proyectos']];
+const TEMAS = {
+ fis:[['Matemáticas, errores y mediciones', 'l02 Z-*'],
+  ['Mecánica: movimiento, fuerzas y energía', 'l02 B-*;titan B-*'],
+  ['Fluidos y medición de flujo', 'l02 C-01 C-02 F-08 F-09 F-12 F-13;titan C-01 C-02'],
+  ['Calor, gases y ondas', 'l02 C-* P-01 P-05;titan C-* P-01 P-05'],
+  ['Electricidad, magnetismo y óptica', 'l02 D-*;titan D-*'],
+  ['Física moderna y radiación', 'l02 O-*'],
+  ['Estática y resistencia de materiales', 'l02 R-*;titan R-*']],
+ ene:[['Sistema eléctrico, tarifas y factor de potencia', 'l03 EL-01 EL-02 EL-03 EL-04 EL-05 EL-06 EL-07 EL-36;l04 E-01 E-02;l01 V.16.18;l02 E-01 E-02 E-07;titan E-01 E-02 E-07'],
+  ['Conductores, tableros y protecciones', 'l03 EL-08 EL-09 EL-10 EL-11 EL-12 EL-13 EL-14 EL-15 EL-16;l04 E-03;l02 E-03 E-04 E-05 G-04;titan E-03 E-04 E-05 G-04;l07 P-01'],
+  ['Puesta a tierra y rayos', 'l03 EL-17 EL-18 EL-19 EL-20;l02 G-03;titan G-03'],
+  ['Transformadores, motores y electrónica de potencia', 'l03 EL-21 EL-22 EL-23 EL-24 EL-25;l01 V.16.17;l02 E-06 E-08 U-01 U-02 U-03 U-04 U-05;titan E-06 E-08'],
+  ['Respaldo eléctrico y energía solar', 'l03 EL-26 EL-27 EL-28 EL-29;l04 E-04 SV-01;l02 G-01 G-02 L-06;titan G-01 G-02 L-06'],
+  ['Iluminación', 'l03 EL-30 EL-31;l04 I-01 I-02;l02 P-06 P-10 P-11;titan P-06'],
+  ['Pozos: estudio, perforación y pruebas', 'l05 P-* H-* D-* E-* G-* B-* Q-* F-01 F-02 F-03'],
+  ['Hidráulica, tuberías y bombas', 'l05 T-* M-* L-*;l06 H-*;l04 A-03;l01 V.16.16;l02 F-*;titan F-*'],
+  ['Pozos: motor, cable, costos y proyecto completo', 'l05 N-* K-* A-* C-* F-* X-* L-08 L-09 L-10'],
+  ['Variadores para bombeo', 'l06 M-* A-* V-* E-* D-* AH-*'],
+  ['Tableros, PLC y control automático', 'l06 T-* P-*;l02 U-*'],
+  ['Vapor, combustión y ciclos térmicos', 'l01 V.16.14;l02 T-*;titan T-*'],
+  ['Aire comprimido', 'l01 V.16.15;l04 A-04;l02 T-01 T-05;titan T-01 T-05'],
+  ['Refrigeración y transferencia de calor', 'l01 V.16.9;l02 L-02 T-03 T-06 T-07 T-11 T-12 T-13 T-15;titan L-02 T-03 T-06 T-07']],
+ pla:[['Localización, terreno y presupuesto de la planta', 'u00;l04 L-* T-* K-*;l01 II.11.1 II.11.2'],
+  ['Distribución en planta y espacios', 'l04 D-* W-* A-02 G-04;l01 II.11.6'],
+  ['Estructuras y cimentaciones', 'l04 S-* C-*;l02 S-*;titan S-*'],
+  ['Naves: techos, pisos y drenaje', 'l04 P-* R-* SV-02;l02 P-07 P-08 P-09 P-13'],
+  ['Ventilación, clima y agua de la planta', 'l04 V-* A-*;l02 P-12 V-*;titan V-*'],
+  ['Máquinas, transmisiones y uniones', 'l07 T-* J-*;l02 S-03 Y-* W-* M-01 M-05;titan S-03 M-01 M-05'],
+  ['Gestión, confiabilidad y costos del mantenimiento', 'l07 G-* C-* M-*;l03 EL-34;l01 II.11.4;titan I-07'],
+  ['Lubricación, rodamientos, vibraciones y alineación', 'l07 L-* R-* V-* A-* B-*;l02 M-02 M-03;titan M-02 M-03'],
+  ['Pruebas eléctricas y equipos en servicio', 'l07 E-* F-*;l03 EL-32 EL-33 EL-35']],
+ pro:[['Estudio del trabajo y tiempos', 'l16 PR-* AM-* ET-* MU-* TP-*;l01 II.10.1 II.10.2 II.10.3 II.10.7;l09 L-04 L-15 L-16 L-17;titan I-02 I-09'],
+  ['Balanceo, capacidad y aprendizaje', 'l16 BL-* CA-* AM-02 AM-03;l01 II.10.4 II.10.5 II.10.6 II.10.8 II.11.3;l04 D-03;l09 L-08 L-13 L-14 L-18;l11 MR-04;titan I-03'],
+  ['OEE e indicadores de producción', 'l01 II.11.5;l07 G-02;l09 L-09 L-10 L-11 L-12;l14 K-*;titan I-01'],
+  ['Lean Manufacturing', 'l09'],
+  ['Pronósticos de la demanda', 'l17 PN-*;l01 II.7.1;l11 PR-*;l14 R-03 R-04 R-05'],
+  ['Planeación, programación y control', 'l17;l01 II.7.4 II.7.5 II.7.6;l11 MR-*'],
+  ['Investigación de operaciones, colas y simulación', 'l13;l01 II.12.1 II.12.2 II.12.3 II.12.6 II.12.7 II.12.8 II.12.9'],
+  ['Mecanizado y procesos de fabricación', 'l16 MQ-*;l01 II.9.1 II.9.2 II.9.3 II.9.4 II.9.5;l02 J-* M-04;titan J-* M-04'],
+  ['Plásticos, textiles y empaque', 'l01 V.16.11 V.16.12;l02 X-*;titan X-*'],
+  ['Agroindustria y alimentos', 'l01 V.16.1 V.16.2 V.16.3 V.16.4 V.16.6 V.16.7;l02 A-*;titan A-*'],
+  ['Tanques y procesos por lotes', 'l02 Q-*;titan Q-*'],
+  ['Minería, cemento y concreto', 'l01 V.16.13;l02 K-*;titan K-*']],
+ cal:[['Control estadístico de procesos', 'l08 C-*;l01 II.8.2 II.8.3;l14 C-*'],
+  ['Capacidad del proceso y mediciones', 'l08 P-* M-*;l01 II.8.1 V.16.8;l14 C-03;titan I-08'],
+  ['Muestreo de aceptación', 'l08 Z-*;l01 II.8.4'],
+  ['Gestión, herramientas y Six Sigma', 'l08 Q-* H-* S-* F-*;l01 II.8.5;l09 L-27 L-28 L-29 L-30;l14 K-03 K-05'],
+  ['Estadística y probabilidad', 'l08 E-* A-*;l14 E-*;l01 II.12.10 II.12.11 II.12.12 II.12.13 II.12.14 II.12.15 II.12.17'],
+  ['Regresión, modelos y Power BI', 'l14 R-* M-* P-*;l01 II.12.16;l16 MQ-04']],
+ seg:[['Gestión, indicadores y evaluación de riesgos', 'l10 G-* R-*;l01 III.13.1 III.13.2 III.13.7'],
+  ['Máquinas y riesgo eléctrico', 'l10 M-* EL-*;l07 S-01;l03 EL-16'],
+  ['Alturas, izaje y espacios confinados', 'l10 A-* IZ-* CF-*;l02 H-04 P-03 N-04;titan H-04 P-03 N-04;l11 AL-03'],
+  ['Incendios, evacuación y emergencias', 'l10 F-*;l04 F-* I-03;l01 III.13.6'],
+  ['Ruido y vibraciones', 'l10 N-* VB-*;l04 G-03;l01 III.13.3;l16 ER-05;l02 H-01 P-04;titan H-01 P-04'],
+  ['Iluminación y ventilación de los puestos', 'l10 IL-* VT-*;l04 V-04;l01 III.13.4 III.13.8;l16 ER-06;l02 V-06;titan V-06'],
+  ['Estrés térmico y agentes químicos', 'l10 T-* Q-*;l04 V-05;l16 ER-07;l02 H-02;titan H-02'],
+  ['Ergonomía y carga física', 'l10 ER-*;l04 G-01 G-02;l01 III.13.5;l16 ER-*;titan H-03'],
+  ['Ambiente, aguas residuales y carbono', 'l01 V.15.1 V.16.10;l04 A-05;l09 L-36;l11 TR-08;titan I-10']],
+ log:[['Inventarios', 'l11 IN-*;l01 II.7.2 II.7.3 II.7.7 II.12.18;l07 G-05;l09 L-02 L-23;titan I-04;l13 IN-*'],
+  ['Almacenes y centros de distribución', 'l11 AL-*;l04 W-01 W-02 W-03;l01 V.16.20;l02 L-01 L-05;titan L-01 L-05'],
+  ['Manejo de materiales a granel', 'l02 P-02 N-*;titan P-02 N-*'],
+  ['Transporte y distribución', 'l11 TR-*;l04 L-02;l01 IV.14.1 IV.14.2 V.16.19;l02 L-03 L-04;titan L-03 L-04'],
+  ['Compras, proveedores e indicadores', 'l11 KP-*;l01 IV.14.3'],
+  ['Incoterms, aduanas y regímenes', 'l19 IC-* AD-* RE-*;l11 CE-*'],
+  ['Transporte internacional', 'l19 MT-* AT-*'],
+  ['Pagos, seguros y costo de importar', 'l19 PG-* CP-*']],
+ fin:[['Costeo y control de costos', 'l18 C-* M-* F-* O-* P-* J-* A-* E-*;l01 I.3.2 I.3.3 I.3.9 I.3.11 V.16.5'],
+  ['Punto de equilibrio, precios y decisiones', 'l18 V-* D-* R-*;l12 E-04 E-05;l01 I.1.1 I.3.1 I.4.1 I.4.2 I.4.3 I.5.1 I.5.2 I.5.3;titan I-05'],
+  ['Presupuestos e indicadores financieros', 'l18 B-* I-*;l01 I.3.6'],
+  ['Planilla, prestaciones e incentivos', 'l18 L-*;l16 MO-* IN-*;l12 E-06;l09 L-03;l01 I.1.2 I.2.1 I.2.2 I.2.3 I.2.4 I.2.5 I.2.6 I.2.7'],
+  ['Impuestos y depreciación', 'l12 D-*;l18 T-*;l01 I.3.4 I.3.5 I.3.10 I.3.12 I.3.13 I.3.14 I.3.15'],
+  ['Valor del dinero, créditos y tipo de cambio', 'l12 A-* B-* H-*;l01 I.3.7 I.3.8 I.6.2'],
+  ['Evaluación de inversiones y riesgo', 'l12 C-* E-* F-*;l09 L-34;l01 I.6.1 I.6.3 I.6.4 I.6.5 II.12.5;titan I-06'],
+  ['Cronograma, valor ganado y contratos', 'l15 SP-* ES-* CR-* EV-* RI-* CO-* AG-*;l12 G-*;l01 II.12.4'],
+  ['Cuantificación y presupuesto de obra', 'l15 CU-* PU-* PR-*']]
+};
+/* cada libro, en el área de su materia; el 1 y la ruta abarcan toda la carrera y tienen apartado propio («gen») */
+Object.entries({b01:'gen', b10:'seg', b14:'cal', titan3:'seg', ruta:'gen'}).forEach(([k, a]) => { const l = D.libros.find(x => x.id === k); if (l) l.a = a; });
+const temaDe = (() => {
+ const exacto = {}, prefijo = {}, pagina = {};
+ Object.keys(TEMAS).forEach(a => TEMAS[a].forEach(([t, reglas], j) => reglas.split(';').forEach(r => { const [p, ...cs] = r.trim().split(/\s+/), v = {a, t, j};
+  if (!cs.length) pagina[p] = v; cs.forEach(c => { if (c.endsWith('*')) prefijo[p + '|' + c.slice(0, -1)] = v; else exacto[p + '|' + c] = v; }); })));
+ return (p, c) => exacto[p + '|' + c] || prefijo[p + '|' + c.replace(/[^-]*$/, '')] || pagina[p];
+})();
+/* el icono de cada grupo por libro sigue el área del libro */
+Object.entries({l01:'gen', titan:'gen', l10:'seg', l14:'cal'}).forEach(([k, a]) => { if (D.paginas[k]) D.paginas[k][2] = a; });

@@ -1,0 +1,10 @@
+const {chromium,devices}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');(async()=>{const S=process.env.S;const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.json':'application/json','.png':'image/png'};
+const sv=http.createServer((q,r)=>{const f=path.join(S+'/out',decodeURIComponent(q.url.split('?')[0]));fs.readFile(f.endsWith('/')?f+'index.html':f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':T[path.extname(f)]||'text/html'});r.end(d)})}).listen(8123);
+const b=await chromium.launch();await Promise.all([['iPhone 13'],['Pixel 7'],[null]].map(async([dv])=>{const {defaultBrowserType,...o}=dv?devices[dv]:{viewport:{width:1440,height:900}};const n=dv||'PC';const c=await b.newContext(o);const p=await c.newPage();p.on('pageerror',e=>console.log(n,'ERR',e.message));p.on('response',r=>r.status()>=400&&console.log(n,r.status(),r.url()));
+await p.goto('http://localhost:8123/index.html');await p.waitForTimeout(800);await p.click('#b-acento');
+await p.fill('#q-ini','caudal de una bomba');await p.waitForTimeout(500);await p.screenshot({path:S+'/w_'+n[0]+'1.png'});
+await p.evaluate(()=>location.hash='c-l05-T-01');await p.waitForTimeout(1800);const f=p.frames().find(f=>/calc\//.test(f.url()));
+await f.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(b=>/Cargar ejemplo/i.test(b.textContent));b.click()});await p.waitForTimeout(500);
+console.log(n,await f.evaluate(()=>[document.documentElement.dataset.acento,document.documentElement.className,document.documentElement.scrollWidth-innerWidth,document.querySelector('.kpi .k-v')?.textContent]));await p.screenshot({path:S+'/w_'+n[0]+'2.png'});
+await f.evaluate(()=>{const v=document.querySelector('.viz-wrap,.chart-wrap');v&&v.scrollIntoView({block:'start'})});await p.waitForTimeout(300);await p.screenshot({path:S+'/w_'+n[0]+'3.png'});
+for(const h of ['l-b05-p8','l-b02-p8']){await p.evaluate(h=>location.hash=h,h);await p.waitForTimeout(1200);}await p.screenshot({path:S+'/w_'+n[0]+'4.png'});}));await b.close();sv.close()})()
