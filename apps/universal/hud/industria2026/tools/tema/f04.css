@@ -1,0 +1,17 @@
+/* 04 · Diseño de plantas */
+html:root{--negro:var(--tu-n0);--negro2:var(--tu-n1);--negro3:var(--tu-n2);--dorado:var(--tu-g);--dorado2:var(--tu-g2);--crema:var(--tu-crema);--papel:var(--tu-papel);--fondo:var(--tu-fondo);
+ --tinta:var(--tu-tinta);--gris:var(--tu-gris);--linea:var(--tu-linea);--verde:var(--tu-ok);--ambar:var(--tu-wa);--rojo:var(--tu-ba)}
+.top-in{min-height:59px;max-width:none}
+.layout{max-width:none;min-height:calc(100vh - 62px)}
+nav.side{top:62px;height:calc(100vh - 62px)}
+.calc-link:hover{background:var(--tu-n2)}.calc-link.act{background:var(--tu-act)}
+.card{border-radius:14px;border:1px solid var(--tu-linea)}
+.card-h{border-bottom:4px solid var(--tu-g);padding:18px 24px}
+.card-h h1{font:700 28px/1.2 var(--tu-tit)}
+.card-h .crumb{color:var(--tu-g2);letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;font-weight:700}
+.sec-t{background:var(--tu-n0);color:var(--tu-g2);padding:8px 12px;border-radius:8px;font-size:13px;letter-spacing:.08em}
+.sec-t i{background:var(--tu-g);color:#111}
+.sec-t::after{display:none}
+.status{background:var(--tu-wabg);color:var(--tu-wa)}
+.status.ok{background:var(--tu-okbg);color:var(--tu-ok)}
+.rcard.main .val{color:var(--tu-g3)}

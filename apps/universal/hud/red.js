@@ -4,7 +4,7 @@ const RED = (() => {
  const COR = {fis:'Física', ene:'Energía y bombeo', pla:'Plantas', pro:'Producción', cal:'Calidad y datos', seg:'Seguridad', log:'Logística', fin:'Finanzas'};
  const areas = D.areas.map(([k, t], i) => { const gr = TEMAS[k].map(([n], j) => ({n, cs:CALCS.filter(c => c.a === k && c.j === j)})); return {k, t, ang:-90 + i * 45, gr, n:gr.reduce((s, g) => s + g.cs.length, 0)}; });
  /* libros que participan en un tema, del que más aporta al que menos */
- const librosDe = g => { const m = {}; g.cs.forEach(c => { m[c.k] = (m[c.k] || 0) + 1; }); return Object.keys(m).sort((a, b) => m[b] - m[a]); }, corto = k => { const l = k !== 'titan' && libroDe(k); return l ? l.n : k === 'titan' ? 'Titán' : 'Planta'; };
+ const librosDe = g => { const m = {}; g.cs.forEach(c => { m[c.k] = (m[c.k] || 0) + 1; }); return Object.keys(m).sort((a, b) => m[b] - m[a]); }, corto = k => { const l = k !== 'titan' && libroDe(k); return l ? l.n : k === 'titan' ? 'Titán' : k === 'l22' ? '2026' : 'Planta'; };
  const lineaLibros = g => { const n = librosDe(g).map(corto), u = n.filter(x => /^\d/.test(x)), o = n.filter(x => !/^\d/.test(x)); return [u.length ? (u.length > 1 ? 'Libros ' : 'Libro ') + u.join(', ') : ''].concat(o).filter(Boolean).join(' · '); };
  const R = Math.PI / 180, P = (r, a) => (r * Math.cos(a * R)).toFixed(1) + ' ' + (r * Math.sin(a * R)).toFixed(1);
  const arco = (r, a, b) => `M${P(r, a)}A${r} ${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 1 : 0} ${P(r, b)}`;

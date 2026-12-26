@@ -27,6 +27,8 @@ ficha('l12_economia.html', 'D-03', [['C_k = (R_k', 'F_k = (R_k'], ['C_n +=', 'F_
     const a = 'r0=c.calc.filter(function(x){return x.res;})'; if (s.includes(a)) s = s.replace(a, "r0=c.calc.filter(function(x){return (window.CIU_KEY||{})[c.code]&&x.l.indexOf(window.CIU_KEY[c.code])===0;})[0]||c.calc.filter(function(x){return x.res;})"); fs.writeFileSync(A + f, s); n++; }); }
 /* el paso a paso mostraba las etiquetas <sub> y <sup> como texto */
 pagina('l04_plantas.html', [["replace(/>/g,'&gt;'); }\n  function num(v, d)", "replace(/>/g,'&gt;').replace(/&lt;(\\/?su[bp])&gt;/g,'<$1>'); }\n  function num(v, d)"]]);
+/* gráfica: con resultados casi nulos el margen fijo 1e-9 era mayor que el paso y el eje no terminaba nunca */
+pagina('l03_energia.html', [['v<=ny.hi+1e-9', 'v<=ny.hi+ny.step/2'], ['v<=nx.hi+1e-9', 'v<=nx.hi+nx.step/2'], ["replace(/^Guía:\\s*/,'');const k=", "replace(/^Guía:\\s*/,'').replace(/−/g,'-').replace(/\\([^)]*\\)/g,'').replace(/\\b[A-Z]{2,3}-\\d+/g,'');const k="]]);
 /* Proyecto Titán en negro y dorado */
 pagina('titan.html', [["#1f4f99", "#b8892b"], ["const cols=[col(c.cat),'#b4372a','#1f5fa8','#b8891e']", "const cols=['#b8892b','#b4372a','#35a9d3','#8a7a55']"]]);
 /* descripción de cada calculadora de energía (el índice la traía vacía) */

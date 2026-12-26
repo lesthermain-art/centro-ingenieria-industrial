@@ -1,0 +1,16 @@
+.viz-wrap{border:1px solid var(--linea);border-radius:12px;padding:10px;background:#fff;overflow:hidden}
+.viz-wrap svg{width:100%;height:auto;display:block;font-family:var(--tu-ui,system-ui)}
+.vzt{font-size:12.5px;fill:#222}.vzt.b{font-weight:700}
+.vzl{font-size:12px;font-weight:700;fill:#fff}
+.vzg{font-size:13px;font-weight:700;fill:#D9B45A;letter-spacing:.06em}
+.vzw{font-size:18px;font-weight:700;fill:#fff}
+.vzflow{animation:vzf 2s linear infinite}
+@keyframes vzf{to{stroke-dashoffset:-28}}
+.vzpulse{animation:vzp 1.3s ease-in-out infinite alternate}
+@keyframes vzp{from{opacity:.25}to{opacity:1}}
+.vzchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vzchips .pill{display:inline-block}
+.vzleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--gris);margin-top:8px}
+.vzleg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.vzleg i.dash{background:none;border-top:2px dashed #1F5C94;height:0}
+@media (prefers-reduced-motion:reduce){.vzflow,.vzpulse{animation:none}}

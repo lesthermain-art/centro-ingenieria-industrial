@@ -1,0 +1,14 @@
+// Con datos incompletos (todo vacío, o sin uno de los datos) el Panel debe mostrar lo mismo que la plantilla original: en blanco, sin ceros ni semáforos.
+// S=... node pruebas/incompleto.js [filtro]
+const fs=require('fs');const S=process.env.S,A=process.env.APP||S+'/app/APP_UNIVERSAL',re=new RegExp(process.argv[2]||'.');const F=require(A+'/vendor/fflate.js'),XL=require('../excel_vivo.js'),M=require('../motor_hoja.js'),KL=require('../claves.js');
+global.window={};require(A+'/datos.js');const D=window.DATOS;delete global.window;const G=JSON.parse(fs.readFileSync(S+'/e2e.json'));const J={},jl=f=>J[f]||(J[f]=JSON.parse(fs.readFileSync(A+'/xl/'+f)));
+const MINI='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';const mal={};let n=0,comp=0;
+const val=(L,hn,r)=>{const h=L.lista.find(q=>q.n===hn),m=r.match(/([A-Z]+)(\d+)/);const x=(h.c[+m[2]]||[])[[...m[1]].reduce((k,s)=>k*26+s.charCodeAt(0)-64,0)];return x?x.v:null};
+const N=v=>v instanceof M.Err?v.e:v===undefined||v===null?'':v;const igual=(a,b)=>{a=N(a);b=N(b);return typeof a==='number'&&typeof b==='number'?Math.abs(a-b)<=1e-7*Math.max(1e-9,Math.abs(a),Math.abs(b)):a===b};
+let z=11;const R=()=>{z=(z*1103515245+12345)&0x7fffffff;return z/0x7fffffff};
+for(const c of D.calcs){const [k,code]=c,id=k+'_'+code.replace(/[^\w.-]/g,'_');if(k==='app'||!re.test(id)||!G[id])continue;const pj=jl(k+'.json'),p=pj['*']?{...pj['*'],...pj[code]}:pj[code],im=Object.fromEntries((p.i||[]).flatMap(q=>Object.keys(jl(k+'_i'+q+'.json'))).map(x=>[x,MINI])),v=G[id].v;
+ const datos=Object.keys(v).filter(q=>v[q]!==''&&!/"u"|^u_|unit/.test(q));const casos={vacio:Object.fromEntries(Object.keys(v).map(q=>[q,datos.includes(q)?'':v[q]]))};const f=datos[Math.floor(R()*datos.length)];if(f)casos['sin '+f]={...v,[f]:''};
+ for(const t in casos)try{const a=XL.armar(p,im,casos[t],F,{partes:1,clave:(KL[k]||{})[code],titulo:code,cab:{}});n++;if(!a.sup.prueba)continue;const o=XL.armar(p,im,casos[t],F,{simple:1,partes:1}),L=M.abrir(a.partes),L0=M.abrir(o.partes),hn=L0.lista.find(h=>h.p===p.h).n;
+  for(const [r,fi] of a.sup.prueba.res){comp++;const x=val(L,'Panel','D'+fi),y=val(L0,hn,r);if(!igual(x,y))(mal[id]=mal[id]||[]).push([t,r,N(x),N(y)])}
+  for(const h of ['Panel','Junta directiva'])L.lista.find(q=>q.n===h).c.forEach((w,i)=>w.forEach((x,q)=>{if(x.v instanceof M.Err)(mal[id]=mal[id]||[]).push([t,h+' '+i+','+q,x.v.e])}))}catch(e){(mal[id]=mal[id]||[]).push([t,'FALLA '+e.message])}}
+console.log(n,'libros;',comp,'resultados;',Object.keys(mal).length,'calculadoras con diferencias');const pg={};for(const q in mal)pg[q.split('_')[0]]=(pg[q.split('_')[0]]||0)+1;console.log(JSON.stringify(pg));Object.entries(mal).slice(0,+process.env.V||30).forEach(([q,x])=>console.log(q,x.length,JSON.stringify(x.slice(0,3)).slice(0,300)));

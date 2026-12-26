@@ -1,0 +1,29 @@
+/* ===== TEMA ÚNICO NEGRO Y DORADO · Guía definitiva del ingeniero industrial ===== */
+html:root,html:root[data-theme],html:root[data-theme="dark"],html:root[data-theme="light"]{
+ --tu-n0:#111111;--tu-n1:#1a1a1a;--tu-n2:#262626;--tu-act:#2f2817;
+ --tu-g:#B8892B;--tu-g2:#D9B45A;--tu-g3:#7A5A12;--tu-crema:#FBF5E6;--tu-crema2:#F3EBD3;
+ --tu-fondo:#F4F1EA;--tu-papel:#FFFFFF;--tu-papel2:#FBF9F4;--tu-linea:#E5DCC6;--tu-linea2:#EFE8D8;
+ --tu-tinta:#1a1a1a;--tu-tinta2:#3a3631;--tu-gris:#6b665c;
+ --tu-ok:#1E7B34;--tu-okbg:#E3F1E6;--tu-wa:#B26A00;--tu-wabg:#FBF0DB;--tu-ba:#C62828;--tu-babg:#FBE7E7;
+ --tu-ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+ --tu-tit:Georgia,Cambria,"Times New Roman",serif;--tu-math:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,"Times New Roman",serif;
+ --tu-mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;color-scheme:light}
+html body{font-family:var(--tu-ui);background:var(--tu-fondo);color:var(--tu-tinta);font-size:15px;line-height:1.5}
+/* barra superior común */
+header.top{background:var(--tu-n0)!important;color:#fff;border-bottom:3px solid var(--tu-g)!important;position:sticky;top:0;z-index:40;min-height:62px}
+header.top .tu-brand{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.2;cursor:pointer}
+header.top .tu-brand small{display:block;color:var(--tu-g2);letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;font-weight:700}
+header.top .tu-brand b{display:block;color:#fff;font:700 18px/1.25 var(--tu-tit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .tu-brand b span{color:var(--tu-g2)}
+header input[type=search],header .search input,nav.side .search,aside .search{background:#0c0c0c!important;border:1px solid #444!important;color:#fff!important;border-radius:9px!important}
+header input::placeholder,nav.side .search::placeholder,aside .search::placeholder{color:#9a9488!important}
+header input:focus,nav.side .search:focus,aside .search:focus{border-color:var(--tu-g)!important;outline:none}
+#theme{display:none!important}
+/* índice lateral */
+.tu-side{background:var(--tu-n1)!important;color:#ddd!important;border-right:0!important}
+/* tipografía de títulos y fórmulas */
+main h1{font-family:var(--tu-tit);letter-spacing:0}
+.pill,.chk b{letter-spacing:.4px}
+@media print{header.top{position:static}.tu-side{display:none!important}}
+header.top .tu-brand b span{font-size:inherit!important;letter-spacing:0!important;color:var(--tu-g2)!important}
+@media (max-width:900px){header.top .tu-brand b{font-size:15px;white-space:normal}header.top .tu-brand small{font-size:9.5px}}
