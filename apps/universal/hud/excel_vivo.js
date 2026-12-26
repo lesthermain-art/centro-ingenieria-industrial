@@ -3,6 +3,7 @@
 (function (g) {
 'use strict';
 if (typeof require !== 'undefined' && !g.MOTOR_HOJA) g.MOTOR_HOJA = require('./motor_hoja.js');
+if (typeof require !== 'undefined' && !g.CIU_XLS) g.CIU_XLS = require('./excel_superior.js');
 const SEL = 'main input, main select, main textarea';
 const clave = e => e.id || e.name || (e.dataset.cell ? '@' + e.dataset.cell : JSON.stringify(Object.assign({}, e.dataset)));
 /* datos tal como están en la calculadora: {clave: texto o número} */
@@ -30,7 +31,8 @@ function podar(partes, imgs, hoja) {
   let wb = partes['xl/workbook.xml'], rel = partes['xl/_rels/workbook.xml.rels']; const dest = {}; rel.replace(/<Relationship\b[^>]*>/g, t => { dest[t.match(/Id="([^"]+)"/)[1]] = ruta('xl/workbook.xml', t.match(/Target="([^"]+)"/)[1]); return ''; });
   const hs = [...wb.matchAll(/<sheet\b[^>]*>/g)].map(m => ({t:m[0], n:D(m[0].match(/\bname="([^"]+)"/)[1]), id:m[0].match(/r:id="([^"]+)"/)[1]})); hs.forEach(h => { h.p = dest[h.id]; });
   const nombres = [...wb.matchAll(/<definedName name="([^"]+)"([^>]*)>([^<]*)<\/definedName>/g)].map(m => ({n:m[1], at:m[2], d:D(m[3])}));
-  const usa = q => h => { const x = partes[q]; return new RegExp("(^|[^A-Za-z0-9_])'?" + h.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "'?!").test(D([...x.matchAll(/<(?:f|formula\d?)\b[^>]*>([^<]*)</g)].map(m => m[1]).join('\n')) + '\n' + nombres.filter(n => new RegExp('(^|[^A-Za-z0-9_.])' + n.n.replace(/\./g, '\\.') + '($|[^A-Za-z0-9_.(])').test([...x.matchAll(/<(?:f|formula\d?)\b[^>]*>([^<]*)</g)].map(m => m[1]).join('\n'))).map(n => n.d).join('\n')); };
+  const fm = {}, formulas = q => fm[q] || (fm[q] = (() => { const t = [...partes[q].matchAll(/<(?:f|formula\d?)\b[^>]*>([^<]*)</g)].map(m => m[1]).join('\n'); return D(t) + '\n' + nombres.filter(n => new RegExp('(^|[^A-Za-z0-9_.])' + n.n.replace(/\./g, '\\.') + '($|[^A-Za-z0-9_.(])').test(t)).map(n => n.d).join('\n'); })());
+  const usa = q => h => new RegExp("(^|[^A-Za-z0-9_])'?" + h.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "'?!").test(formulas(q));
   const queda = new Set([hoja]); let cre = true; while (cre) { cre = false; hs.forEach(h => { if (!queda.has(h.p) && [...queda].some(q => usa(q)(h))) { queda.add(h.p); cre = true; } }); }
   const viejo = hs.filter(h => queda.has(h.p)), fuera = hs.filter(h => !queda.has(h.p));
   fuera.forEach(h => { wb = wb.replace(h.t, ''); rel = rel.replace(new RegExp('<Relationship\\b[^>]*Id="' + h.id + '"[^>]*>(</Relationship>)?'), ''); });
@@ -50,12 +52,14 @@ function podar(partes, imgs, hoja) {
 
 /* ---------- estilos nuevos al final de styles.xml: no toca los que ya usa la calculadora ---------- */
 function estilos(partes) {
-  let s = partes['xl/styles.xml']; const mete = (tag, x) => { let n = 0; const re = new RegExp(`<${tag}\\b([^>]*?)(/>|>([\\s\\S]*?)</${tag}>)`), m = s.match(re); if (!m) { s = s.replace(/<tableStyles|<colors|<extLst|<\/styleSheet>/, t => `<${tag} count="1">${x}</${tag}>` + t); return 0; }
+  let s = partes['xl/styles.xml']; const mete = (tag, x) => { let n = 0; const re = new RegExp(`<${tag}\\b([^>]*?)(/>|>([\\s\\S]*?)</${tag}>)`), m = s.match(re); if (!m && tag === 'numFmts') { s = s.replace(/<fonts\b/, `<numFmts count="1">${x}</numFmts><fonts`); return 0; } if (!m) { s = s.replace(/<tableStyles|<colors|<extLst|<\/styleSheet>/, t => `<${tag} count="1">${x}</${tag}>` + t); return 0; }
     n = +((m[1].match(/count="(\d+)"/) || [])[1] || 0); s = s.replace(re, () => `<${tag}${m[1].replace(/\s*count="\d+"/, '')} count="${n + 1}">${m[3] || ''}${x}</${tag}>`); return n; };
   const E = {fuente:(c, z, b) => mete('fonts', `<font>${b ? '<b/>' : ''}<sz val="${z}"/><color rgb="FF${c}"/><name val="Calibri"/><family val="2"/></font>`), relleno:c => mete('fills', `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`),
     borde:c => mete('borders', '<border>' + ['left', 'right', 'top', 'bottom'].map(q => `<${q} style="thin"><color rgb="FF${c}"/></${q}>`).join('') + '<diagonal/></border>'),
     xf:(f, r, b, al, nf) => mete('cellXfs', `<xf numFmtId="${nf || 0}"${nf ? ' applyNumberFormat="1"' : ''} fontId="${f}" fillId="${r}" borderId="${b}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment ${al}/></xf>`),
     dxf:(c, f) => mete('dxfs', `<dxf><font><b/><color rgb="FF${c}"/></font><fill><patternFill patternType="solid"><fgColor rgb="FF${f}"/><bgColor rgb="FF${f}"/></patternFill></fill></dxf>`),
+    formato:f => { const i = Math.max(199, ...[...s.matchAll(/<numFmt\b[^>]*numFmtId="(\d+)"/g)].map(m => +m[1])) + 1; mete('numFmts', `<numFmt numFmtId="${i}" formatCode="${X(f).replace(/"/g, '&quot;')}"/>`); return i; },
+    dxfN:f => { const i = Math.max(299, ...[...s.matchAll(/<numFmt\b[^>]*numFmtId="(\d+)"/g)].map(m => +m[1])) + 1; return mete('dxfs', `<dxf><numFmt numFmtId="${i}" formatCode="${X(f)}"/></dxf>`); }, dxfC:c => mete('dxfs', `<dxf><font><color rgb="FF${c}"/></font></dxf>`),
     copia:(i, al) => { const x = E.lista()[i]; const a = x.match(/<alignment\b([^>]*?)\/?>/); const at = (a ? a[1] : '').replace(/\s*(wrapText|shrinkToFit)="[^"]*"/g, '') + ' ' + al; const base = x.replace(/<alignment\b[^>]*?(\/>|>\s*<\/alignment>)/, '').replace(/^<xf\b([^>]*?)\s*(\/>|>)/, (_, q, c) => `<xf${q.replace(/\s*applyAlignment="[^"]*"/, '')} applyAlignment="1"${c === '/>' ? '></xf>' : '>'}`); return mete('cellXfs', base.replace(/^(<xf\b[^>]*>)/, `$1<alignment${at}/>`)); },
     lista:() => s.match(/<cellXfs\b[\s\S]*?<\/cellXfs>/)[0].match(/<xf\b[^>]*?\/>|<xf\b[\s\S]*?<\/xf>/g), fuentes:() => s.match(/<fonts\b[\s\S]*?<\/fonts>/)[0].match(/<font\b[^>]*?\/>|<font>[\s\S]*?<\/font>|<font\s[\s\S]*?<\/font>/g), fin:() => { partes['xl/styles.xml'] = s; }};
   return E;
@@ -98,7 +102,7 @@ function hojaCambios(partes, paq, valores, cab) {
   corto.forEach(x => { r++; const t = rot(x), n = paq.t && paq.t.includes(x.r) ? null : num(x.v), q = nh + '$' + x.r.replace(/(\d+)/, '$$$1'); fila([cx(0, x.r, S.cen), cx(1, t, S.txt), cx(2, '', S.txt), cx(3, '', S.txt), cx(4, x.v === '' ? '' : n === null ? (fecha(x.v) || x.v) : n, n === null && fecha(x.v) ? S.fec : S.cen), cx(5, 0, n === null && fecha(x.v) ? S.fec : S.cen, `IF(${q}="","",${q})`), cx(6, 0, S.cen, `IF(E${r}&""=F${r}&"","Sin cambio","Cambiado")`)], Math.max(18, renglones(t, 52, 10) * 13.5 + 5, renglones(x.v, 16, 10) * 13.5 + 5)); une.push(`B${r}:D${r}`); });
   const f1 = Math.max(f0, r); if (lista.length > corto.length) ancha(`Se muestran los primeros ${corto.length} de ${lista.length} datos.`, S.nota, 16); r++;
   ancha('Registro de correcciones', S.sec, 22); r++; fila(['Fecha', 'Dato o celda que corrigió', '', 'Antes', 'Después', 'Motivo', 'Hecho por'].map((t, c) => cx(c, t, S.cab)), 20); une.push(`B${r}:C${r}`); for (let i = 0; i < 12; i++) { r++; fila([0, 1, 2, 3, 4, 5, 6].map(c => cx(c, '', S.ent)), 22); une.push(`B${r}:C${r}`); }
-  ancha('Cambie los datos en la hoja de la calculadora: los resultados se recalculan solos y aquí queda marcado qué dato cambió.', S.nota, 18);
+  ancha('Cambie los datos en la hoja Panel: los resultados se recalculan solos y aquí queda marcado qué dato cambió.', S.nota, 18);
   let k = 1; while (partes[`xl/worksheets/sheet${k}.xml`] !== undefined) k++; const p = `xl/worksheets/sheet${k}.xml`;
   partes[p] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><tabColor rgb="FFD9B45A"/><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:G${r}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="13" customWidth="1"/><col min="2" max="2" width="24" customWidth="1"/><col min="3" max="3" width="16" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="6" width="19" customWidth="1"/><col min="7" max="7" width="17" customWidth="1"/></cols><sheetData>${filas.join('')}</sheetData><mergeCells count="${une.length}">${une.map(u => `<mergeCell ref="${u}"/>`).join('')}</mergeCells><conditionalFormatting sqref="G${f0}:G${f1}"><cfRule type="cellIs" dxfId="${dx}" priority="1" operator="equal"><formula>"Cambiado"</formula></cfRule></conditionalFormatting><printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="1" orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>`;
   let id = 1; while (dest['rId' + id]) id++; const sid = Math.max(...[...wb.matchAll(/sheetId="(\d+)"/g)].map(m => +m[1])) + 1;
@@ -116,25 +120,28 @@ function armar(paq, img, valores, F, op) {
     if (!(r in poner)) return t; const v = poner[r], a = `<c r="${r}"${at.replace(/\s+t="[^"]*"/, '').replace(/\s*\/$/, '')}`; if (v === '') return a + '/>'; puestos++;
     const n = paq.t && paq.t.includes(r) ? null : num(v) === null ? fecha(v) : num(v); return n === null ? `${a} t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>` : `${a}><v>${n}</v></c>`; });
   if (paq.a !== undefined && (partes['xl/workbook.xml'].match(/<sheet\b/g) || []).length > 20) imgs = podar(partes, imgs, paq.h);
-  if (!op.simple) hojaCambios(partes, paq, valores, op.cab || {});
+  let sup = null; if (!op.simple) { hojaCambios(partes, paq, valores, op.cab || {});
+    const txt = r => !!(paq.t && paq.t.includes(r)), conv = (r, v) => { v = String(v); if (v === '') return ''; if (txt(r)) return v; const n = num(v); return n === null ? (fecha(v) || v) : n; };
+    const listas = new Set(); (partes[paq.h].match(/<dataValidation\b[^>]*type="list"[^>]*>/g) || []).forEach(v => (v.match(/sqref="([^"]+)"/) || [, ''])[1].split(/\s+/).forEach(z => { const [a, b] = z.split(':'), m = a.match(/([A-Z]+)(\d+)/), n = b && b.match(/([A-Z]+)(\d+)/); if (!m) return; for (let r = +m[2]; r <= (n ? +n[2] : +m[2]); r++) listas.add(m[1] + r); }));
+    sup = g.CIU_XLS.aplicar(partes, paq, {estilos, renglones, motor:g.MOTOR_HOJA, valor:r => conv(r, poner[r] === undefined ? '' : poner[r]), convierte:conv, lista:r => listas.has(r)}, op); }
   let w = partes['xl/workbook.xml'].replace(/<calcPr[^>]*?(\/>|>\s*<\/calcPr>)/, ''); const cp = '<calcPr calcId="191029" fullCalcOnLoad="1"/>';
   const sig = w.search(/<(oleSize|customWorkbookViews|pivotCaches|extLst)\b|<\/workbook>/); w = w.slice(0, sig) + cp + w.slice(sig);
   if (paq.a !== undefined) { const rel = partes['xl/_rels/workbook.xml.rels'], act = [...w.matchAll(/<sheet\b[^>]*r:id="([^"]+)"/g)].findIndex(m => ruta('xl/workbook.xml', rel.match(new RegExp('<Relationship\\b(?=[^>]*Id="' + m[1] + '")[^>]*Target="([^"]+)"'))[1]) === paq.h);
-    w = w.replace(/(<workbookView\b[^>]*?)\s+activeTab="\d+"/, '$1').replace(/\s+firstSheet="\d+"/, '').replace(/<workbookView\b/, `<workbookView activeTab="${act}"`);
-    for (const p in partes) if (/^xl\/worksheets\/[^/]+\.xml$/.test(p)) { partes[p] = partes[p].replace(/(<sheetView\b[^>]*?)\s+tabSelected="[^"]*"/, '$1'); if (p === paq.h) partes[p] = partes[p].replace(/<sheetView\b/, '<sheetView tabSelected="1"'); } }
+    if (op.simple) w = w.replace(/(<workbookView\b[^>]*?)\s+activeTab="\d+"/, '$1').replace(/\s+firstSheet="\d+"/, '').replace(/<workbookView\b/, `<workbookView activeTab="${act}"`);
+    for (const p in partes) if (/^xl\/worksheets\/[^/]+\.xml$/.test(p)) { if (op.simple) partes[p] = partes[p].replace(/(<sheetView\b[^>]*?)\s+tabSelected="[^"]*"/, '$1'); if (op.simple && p === paq.h) partes[p] = partes[p].replace(/<sheetView\b/, '<sheetView tabSelected="1"'); } }
   partes['xl/workbook.xml'] = w;
   /* resultados ya escritos: la vista previa del teléfono y los lectores que no calculan muestran el caso completo */
   let calc = null; try { calc = g.MOTOR_HOJA.recalcular(partes); } catch (e) { for (const p in partes) if (/^xl\/worksheets\/[^/]+\.xml$/.test(p)) partes[p] = partes[p].replace(/(<f\b[^>]*\/>|<\/f>)\s*<v>[^<]*<\/v>/g, '$1'); }
   if (!op.simple) ajustar(partes, paq.h, new Set(Object.keys(poner)));
   Object.keys(partes).sort((a, b) => (b === '[Content_Types].xml') - (a === '[Content_Types].xml')).forEach(p => { z[p] = [F.strToU8(partes[p]), {level:6}]; });
   for (const p in imgs) z[p] = [b64(img[imgs[p]]), {level:0}];
-  return {datos:F.zipSync(z), puestos, calc};
+  return {datos:F.zipSync(z), puestos, calc, sup, partes:op.partes ? partes : null};
 }
 /* en el paquete sin internet el navegador no deja usar fetch: cada archivo de xl/ va también como .js (para_archivo.js) */
 const porScript = u => new Promise((ok, mal) => { const e = document.createElement('script'), k = u.replace(/^xl\/|\.json$/g, ''); e.src = 'xl/' + k + '.js'; e.onload = () => { const d = (window.CIU_XLD || {})[k]; d ? ok(d) : mal(new Error(u)); }; e.onerror = () => mal(new Error(u)); document.head.appendChild(e); });
 const memo = {}; const traer = u => memo[u] || (memo[u] = typeof location !== 'undefined' && location.protocol === 'file:' ? porScript(u).catch(e => { delete memo[u]; throw e; }) : fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }).catch(e => { delete memo[u]; throw e; }));
 /* desde la app: página y código de la calculadora abierta */
-async function generar(k, code, valores, cab) { const p = await traer('xl/' + k + '.json'), q = p[code]; if (!q) throw new Error('sin Excel: ' + code);
-  const tit = p['*']; const paq = tit ? Object.assign({}, tit, q) : q; const im = Object.assign({}, ...await Promise.all((paq.i || []).map(n => traer('xl/' + k + '_i' + n + '.json')))); return Object.assign(armar(paq, im, valores, null, {cab}), {nombre:paq.f}); }
+async function generar(k, code, valores, cab, mas) { const p = await traer('xl/' + k + '.json'), q = p[code]; if (!q) throw new Error('sin Excel: ' + code);
+  const tit = p['*']; const paq = tit ? Object.assign({}, tit, q) : q; const im = Object.assign({}, ...await Promise.all((paq.i || []).map(n => traer('xl/' + k + '_i' + n + '.json')))); return Object.assign(armar(paq, im, valores, null, Object.assign({cab}, mas)), {nombre:paq.f}); }
 g.CIU_XL = {leer, armar, generar, traer}; if (typeof module !== 'undefined') module.exports = g.CIU_XL;
 })(typeof window !== 'undefined' ? window : globalThis);
