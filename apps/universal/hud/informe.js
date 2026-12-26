@@ -9,6 +9,8 @@ const sub = e => { const s = e && e.querySelector('small'); return s ? s.textCon
 const estadoDe = (t, cls) => { const u = (t || '').toUpperCase().trim(), k = ' ' + (cls || '') + ' ';
   if (/^NOTA\b/.test(u)) return 'nota';
   if (/^NO CUMPLE/.test(u)) return 'mal'; if (/^REVISAR/.test(u)) return 'alerta'; if (/^CUMPLE/.test(u)) return 'ok';
+  /* el signo con que empieza el aviso manda: «▲ Aceptable, mejorable» es revisar, no cumple */
+  if (/^[✖✗✘]/.test(u)) return 'mal'; if (/^[▲⚠]/.test(u)) return 'alerta'; if (/^[✔✓]/.test(u)) return 'ok';
   if (/NO CUMPLE|NO SE CUMPLE|NO (ES )?(ACEPT|ADECUAD|APT|SEGUR|CORRECT|CONFORME)|INACEPT|INADECUAD|INCORRECT|INSEGUR|INSUFICIENTE|FUERA DE|EXCEDE|RIESGO ALTO|✗|✖/.test(u)) return 'mal';
   if (/REVISAR|ALERTA|PRECAUCI|ATENCI/.test(u)) return 'alerta';
   if (/CUMPLE|\bOK\b|ACEPTA|ADECUAD|CORRECTO|DENTRO DE|SUFICIENTE|\bBIEN\b|✓|✔/.test(u)) return 'ok';

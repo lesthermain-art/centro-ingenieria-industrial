@@ -77,3 +77,5 @@ button,summary,select,.btn{min-height:26px;min-width:24px}main summary{padding-b
 :focus-visible{outline:2px solid var(--c1)!important;outline-offset:2px}html{scroll-padding-top:120px;scroll-padding-bottom:80px}
 .ciu-comp{display:block;width:100%;margin:18px 0 4px;min-height:48px;border:1px solid var(--a1);border-radius:4px;background:rgb(var(--ar)/.1);color:var(--a2);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}.ciu-comp:hover{background:var(--a1);color:#000}
 .sup-fab{transition:transform .25s}html.baja .sup-fab:not(.open){transform:translateY(90px)}@media(prefers-reduced-motion:reduce){.sup-fab{transition:none}}@media print{.ciu-comp{display:none}}
+html aside.side .cat .dot.tnum{color:#03141a!important}
+html .sym{white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere}

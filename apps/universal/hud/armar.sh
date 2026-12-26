@@ -9,3 +9,4 @@ rm -rf $O/mod; cp -rL $B/mod $O/mod; python3 modulos.py $O/mod
 [ "$3" = solo-app ] || node oscurecer_paginas.js $B $O
 if [ "$3" != solo-app ]; then node mejora_calc.js $O; node teoria.js $O; fi
 node celeste.js $O
+node parte_datos.js $O

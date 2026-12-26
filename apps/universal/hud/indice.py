@@ -59,6 +59,13 @@ a = "CIU_INFORME.abrir(CIU_INFORME.extraer(w, {titulo:$('#c-tt').textContent, su
 assert a in s
 s = s.replace(a, a.replace('CIU_INFORME.abrir(', 'CIU_INFORME.abrir(Object.assign(').replace("codigo:actual.code}));", "codigo:actual.code}), {vivo:actual.k === 'app' ? null : {k:actual.k, code:actual.code, win:w}}));"))
 s = s.replace('Todo lo que calcule aquí o en cualquier calculadora sale como informe PDF o Excel con el botón «Informe».', 'Con el botón «Compartir», cada calculadora entrega el reporte para junta directiva, el cálculo completo en PDF y su Excel con panel, escenarios y fórmulas activas.')
-cambia('<script src="informe.js"></script>', '<script src="informe.js"></script>\n<script src="junta.js"></script>')
+cambia('<script src="informe.js"></script>', '<script src="informe.js" defer></script>\n<script src="junta.js" defer></script>')
+# palabras clave y contenidos de los libros llegan después de la primera pantalla (datos_mas.js, lo escribe parte_datos.js)
+# la letra de internet no detiene la primera pantalla y datos.js se pide desde el inicio
+t = re.sub(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/css2[^"]*)">', r"""<link rel="preload" as="script" href="datos.js"><link rel="stylesheet" href="\1" media="print" onload="this.media='all'">""", s, count=1); assert t != s; s = t
+cambia('const TIDX = D.toc.map(([b, lv, t, pg]) => ({b, lv, t, pg, n:nz(t)}));', '''const TIDX = D.toc.map(([b, lv, t, pg]) => ({b, lv, t, pg, n:nz(t)}));
+window.CIU_MAS = m => { m.kw.forEach((k, i) => { IDX[i].t += ' ' + nz(k); }); D.toc = m.toc; m.toc.forEach(([b, lv, t, pg]) => TIDX.push({b, lv, t, pg, n:nz(t)})); if (L && L.id) pintarToc(); const q = $('#q'); if (q && q.value) q.dispatchEvent(new Event('input', {bubbles:true})); if (/^#libro-/.test(location.hash)) dispatchEvent(new HashChangeEvent('hashchange')); };
+let masPedido = false; const pideMas = () => { if (masPedido) return; masPedido = true; const s = document.createElement('script'); s.src = 'datos_mas.js'; document.body.appendChild(s); };
+addEventListener('load', () => (window.requestIdleCallback || (f => setTimeout(f, 300)))(pideMas, {timeout:1500})); addEventListener('focusin', e => { if (e.target.matches && e.target.matches('input')) pideMas(); });''')
 cambia('aria-label="Informe PDF o Excel"', 'aria-label="Compartir resultados: PDF para junta directiva y Excel"'); cambia('</svg><span>Informe</span></button>', '</svg><span>Compartir</span></button>')
 open(out, 'w', encoding='utf8').write(s)
