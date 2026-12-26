@@ -47,6 +47,7 @@ cambia("/* ---------- informes ---------- */", """/* ---------- informes -------
 const EN_ARCHIVO = location.protocol === 'file:', espera = {}; let nPide = 0;
 const pideMarco = (w, meta) => new Promise((ok, mal) => { const id = ++nPide; espera[id] = [ok, mal]; w.postMessage({ciu:'pide', id, meta}, '*'); setTimeout(() => { if (espera[id]) { delete espera[id]; mal(new Error('sin respuesta')); } }, 20000); });
 addEventListener('message', e => { const m = e.data; if (!EN_ARCHIVO || !m || m.ciu !== 1 || e.source !== $('#marco').contentWindow) return;
+ if (m.fn === 'abrirInforme') { $('#c-inf').click(); return; }
  if (m.modulo) { if (modAct) $('#c-inf').hidden = !m.inf; } else if (m.fn) { if (['toast', 'informe', 'irCalc', 'irLibro'].includes(m.fn)) window.CIU_HUB[m.fn](...(m.a || [])); } else if (espera[m.id]) { const [ok, mal] = espera[m.id]; delete espera[m.id]; if (m.error) mal(new Error(m.error)); else ok(m); } });""")
 # el buscador muestra primero la calculadora, salvo que se pida una herramienta por su nombre
 cambia("const mPrimero = r.m.length && r.m[0].s >= (r.c.length ? r.c[0].s : 0);", "const mPrimero = r.m.length && (!r.c.length || /plantilla|formato|ejercicio|examen|tablero|certific|guia|reporte|checklist|acta|orden de|cotizacion/.test(nz(q)));")
@@ -57,5 +58,7 @@ s = s.replace("const TABS = [['inicio','Inicio'],['buscar','Buscar'],['calculado
 a = "CIU_INFORME.abrir(CIU_INFORME.extraer(w, {titulo:$('#c-tt').textContent, subtitulo:$('#c-st').textContent, codigo:actual.code}));"
 assert a in s
 s = s.replace(a, a.replace('CIU_INFORME.abrir(', 'CIU_INFORME.abrir(Object.assign(').replace("codigo:actual.code}));", "codigo:actual.code}), {vivo:actual.k === 'app' ? null : {k:actual.k, code:actual.code, win:w}}));"))
-s = s.replace('Todo lo que calcule aquí o en cualquier calculadora sale como informe PDF o Excel con el botón «Informe».', 'Con el botón «Informe», cada calculadora entrega un PDF con todos los datos y su Excel con fórmulas activas.')
+s = s.replace('Todo lo que calcule aquí o en cualquier calculadora sale como informe PDF o Excel con el botón «Informe».', 'Con el botón «Compartir», cada calculadora entrega el reporte para junta directiva, el cálculo completo en PDF y su Excel con panel, escenarios y fórmulas activas.')
+cambia('<script src="informe.js"></script>', '<script src="informe.js"></script>\n<script src="junta.js"></script>')
+cambia('aria-label="Informe PDF o Excel"', 'aria-label="Compartir resultados: PDF para junta directiva y Excel"'); cambia('</svg><span>Informe</span></button>', '</svg><span>Compartir</span></button>')
 open(out, 'w', encoding='utf8').write(s)

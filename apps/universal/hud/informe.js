@@ -1,4 +1,4 @@
-/* Generador de informes de la app universal: cada cálculo (o módulo) a PDF y Excel en negro y dorado.
+/* Generador de informes de la app universal: cada cálculo (o módulo) a PDF y Excel en negro y celeste.
    Lee la calculadora abierta en el marco (misma procedencia) o recibe el informe armado por un módulo (CIU.informe). */
 (function(){
 'use strict';
@@ -23,7 +23,7 @@ const liso = t => String(t == null ? '' : t).replace(/([_^])\{([^{}]*)\}/g, (_, 
 /* ---------- lectura de una calculadora ---------- */
 function extraer(win, meta){
   const D = win.document, m = D.getElementById('main') || D.querySelector('main') || D.body;
-  const inf = {titulo:meta.titulo, subtitulo:meta.subtitulo, datos:[], resultados:[], verificacion:[], pasos:[], tablas:[], formulas:[]};
+  const inf = {clave:(win.CIU_KEY || {})[meta.codigo || (win.location.hash || '#').replace(/^#\/?/, '')] || '', titulo:meta.titulo, subtitulo:meta.subtitulo, datos:[], resultados:[], verificacion:[], pasos:[], tablas:[], formulas:[]};
   const W = win;
   // 1) motor común (libros 4 a 19): datos estructurados con fórmulas
   const formulas = c => (c.forms || []).forEach(f => { const p = Array.isArray(f) ? f : [f, '']; if (p[0]) inf.formulas.push([deHtml(p[0]), deHtml(p[1])]); });
@@ -181,7 +181,7 @@ async function grafica(win, dada) {
     const im = new Image(); await new Promise((ok, mal) => { im.onload = ok; im.onerror = mal; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(q)); }); g.drawImage(im, 0, 0, c.width, c.height); }
   { const z = g.getImageData(4, 4, 1, 1).data; fondo = [z[0], z[1], z[2]]; }
   if (fondo[0] + fondo[1] + fondo[2] < 330) { const I = g.getImageData(0, 0, c.width, c.height), d = I.data, f0 = (Math.max(...fondo) + Math.min(...fondo)) / 2; /* invierte la claridad y conserva el tono */
-    for (let i = 0; i < d.length; i += 4) { const a = d[i], b = d[i + 1], z = d[i + 2], M = Math.max(a, b, z), N = Math.min(a, b, z), l = (M + N) / 2, sat = M - N; let k; if (sat < 28) { k = Math.max(0, Math.min(255, 255 - (l - f0) * 255 / (255 - f0) * .92)); d[i] = d[i + 1] = d[i + 2] = k; } else { const t = Math.min(1, sat / 120), o = .74; d[i] = 255 - (255 - a * o) * t; d[i + 1] = 255 - (255 - b * o) * t; d[i + 2] = 255 - (255 - z * o) * t; } } g.putImageData(I, 0, 0); }
+    for (let i = 0; i < d.length; i += 4) { const a = d[i], b = d[i + 1], z = d[i + 2], M = Math.max(a, b, z), N = Math.min(a, b, z), l = (M + N) / 2, sat = M - N; let k; if (sat < 28) { k = Math.max(0, Math.min(255, 255 - (l - f0) * 255 / (255 - f0) * .92)); d[i] = d[i + 1] = d[i + 2] = k; } else { const t = Math.min(1, sat / 120), o = .3 * a + .6 * b + .1 * z > 135 ? .46 : .74; d[i] = 255 - (255 - a * o) * t; d[i + 1] = 255 - (255 - b * o) * t; d[i + 2] = 255 - (255 - z * o) * t; } } g.putImageData(I, 0, 0); }
   return {src:c.toDataURL('image/jpeg', .9), w:c.width, h:c.height};
 }
 
@@ -194,14 +194,14 @@ async function pdf(inf, cab){
   let fuente = 'helvetica'; try { await cargar('vendor/fuente_pdf.js'); } catch (e) {}
   const {jsPDF} = window.jspdf; const doc = new jsPDF({unit:'pt', format:'letter'});
   if (window.__FUENTE) { doc.addFileToVFS('DV.ttf', window.__FUENTE.r); doc.addFont('DV.ttf', 'DV', 'normal'); doc.addFileToVFS('DVB.ttf', window.__FUENTE.b); doc.addFont('DVB.ttf', 'DV', 'bold'); fuente = 'DV'; }
-  const W = doc.internal.pageSize.getWidth(), M = 40, ORO = [217, 180, 90], NEG = [12, 12, 12];
+  const W = doc.internal.pageSize.getWidth(), M = 40, ORO = [53, 195, 243], NEG = [4, 8, 11];
   doc.setFillColor(...NEG); doc.rect(0, 0, W, 96, 'F'); doc.setFillColor(...ORO); doc.rect(0, 96, W, 3, 'F');
   doc.setFont(fuente, 'bold'); doc.setTextColor(...ORO); doc.setFontSize(9); doc.text('CENTRO DE INGENIERÍA INDUSTRIAL · INFORME DE CÁLCULO', M, 28);
   doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.text(doc.splitTextToSize(inf.titulo || 'Informe', W - 2 * M).slice(0, 2), M, 52);
-  doc.setFont(fuente, 'normal'); doc.setFontSize(9); doc.setTextColor(210, 198, 170); doc.text(doc.splitTextToSize(inf.subtitulo || '', W - 2 * M)[0] || '', M, 84);
+  doc.setFont(fuente, 'normal'); doc.setFontSize(9); doc.setTextColor(165, 233, 255); doc.text(doc.splitTextToSize(inf.subtitulo || '', W - 2 * M)[0] || '', M, 84);
   const meta = [['Proyecto', cab.proyecto], ['Cliente', cab.cliente], ['Responsable', cab.responsable], ['Fecha', hoy()], ['Notas', cab.notas]].filter(x => x[1]);
   let y = 112;
-  const est = {font:fuente, fontSize:9, cellPadding:5, lineColor:[220, 210, 185], lineWidth:.5, textColor:[26, 26, 26], overflow:'linebreak'};
+  const est = {font:fuente, fontSize:9, cellPadding:5, lineColor:[196, 219, 229], lineWidth:.5, textColor:[26, 26, 26], overflow:'linebreak'};
   const head = {fillColor:NEG, textColor:ORO, fontStyle:'bold', font:fuente};
   /* celdas con subíndices: la tabla reserva el espacio y aquí se escribe cada trozo en su lugar */
   const trozos = t => String(t).split(/([_^]\{[^{}]*\})/).filter(Boolean).map(x => /^[_^]\{/.test(x) ? {t:x.slice(2, -1), k:x[0]} : {t:x, k:''});
@@ -212,25 +212,25 @@ async function pdf(inf, cab){
   const rica = {willDrawCell:d => { if (d.section === 'body' && /[_^]\{/.test(String(d.cell.raw))) { d.cell.rico = String(d.cell.raw); d.cell.text = []; } }, didDrawCell:d => { if (!d.cell.rico) return; const s = d.cell.styles, pl = typeof s.cellPadding === 'number' ? s.cellPadding : 5; doc.setFont(fuente, s.fontStyle === 'bold' ? 'bold' : 'normal'); doc.setTextColor(...[].concat(s.textColor)); pinta(d.cell.rico, d.cell.x + pl, d.cell.y + pl + s.fontSize * .93, d.cell.width - 2 * pl, s.fontSize, s.halign); }};
   const tabla = (titulo, columnas, filas, extra) => { if (!filas.length) return;
     if (y > 660) { doc.addPage(); y = 50; }
-    doc.setFont(fuente, 'bold'); doc.setFontSize(11); doc.setTextColor(140, 104, 32); const lt = doc.splitTextToSize(titulo.toUpperCase(), W - 2 * M); doc.text(lt, M, y + 10); y += 16 + (lt.length - 1) * 13;
-    doc.autoTable(Object.assign({startY:y, head:[columnas], body:filas, margin:{left:M, right:M}, styles:est, headStyles:head, alternateRowStyles:{fillColor:[251, 248, 241]}, theme:'grid', rowPageBreak:'avoid'}, rica, extra || {}));
+    doc.setFont(fuente, 'bold'); doc.setFontSize(11); doc.setTextColor(11, 95, 133); const lt = doc.splitTextToSize(titulo.toUpperCase(), W - 2 * M); doc.text(lt, M, y + 10); y += 16 + (lt.length - 1) * 13;
+    doc.autoTable(Object.assign({startY:y, head:[columnas], body:filas, margin:{left:M, right:M}, styles:est, headStyles:head, alternateRowStyles:{fillColor:[246, 251, 253]}, theme:'grid', rowPageBreak:'avoid'}, rica, extra || {}));
     y = doc.lastAutoTable.finalY + 18; };
   if (meta.length) tabla('Datos del informe', ['Campo', 'Detalle'], meta, {columnStyles:{0:{cellWidth:110, fontStyle:'bold'}}});
   if (inf.para) { doc.setFont(fuente, 'normal'); doc.setFontSize(9); doc.setTextColor(60, 60, 60); parrafo('Para qué sirve: ' + limpiaPara(inf.para)); }
   if (inf.base) { doc.setFont(fuente, 'normal'); doc.setFontSize(9); doc.setTextColor(60, 60, 60); parrafo('Base teórica: ' + inf.base); }
-  tabla('Datos de entrada', ['Dato', 'Símbolo', 'Valor', 'Unidad'], inf.datos, {columnStyles:{0:{cellWidth:250}, 2:{halign:'right'}}, didParseCell: d => { if (d.section === 'body' && d.column.index === 2 && d.cell.raw === SIN) d.cell.styles.textColor = [165, 120, 40]; }});
+  tabla('Datos de entrada', ['Dato', 'Símbolo', 'Valor', 'Unidad'], inf.datos, {columnStyles:{0:{cellWidth:250}, 2:{halign:'right'}}, didParseCell: d => { if (d.section === 'body' && d.column.index === 2 && d.cell.raw === SIN) d.cell.styles.textColor = [122, 78, 0]; }});
   const anchas = t => { const n = (t.columnas || []).length; return n > 7 ? {styles:Object.assign({}, est, {fontSize:Math.max(5.5, 9 - (n - 6) * .35), cellPadding:2.5})} : {}; };
   (inf.tablas || []).filter(t => t.entrada).forEach(t => tabla(t.titulo, t.columnas, t.filas, anchas(t)));
-  tabla('Resultados', ['Resultado', 'Símbolo', 'Valor', 'Unidad', 'Fórmula'], inf.resultados, {columnStyles:{0:{cellWidth:150}, 2:{halign:'right', fontStyle:'bold'}, 4:{cellWidth:170, textColor:[90, 80, 60]}}});
-  if (sinResultado(inf)) { doc.setFont(fuente, 'bold'); doc.setFontSize(10); doc.setTextColor(140, 104, 32); parrafo('Faltan datos: complete los campos vacíos de la calculadora para obtener los resultados, la gráfica y el paso a paso.'); inf = Object.assign({}, inf, {graficas:[], pasos:[]}); }
-  (inf.graficas || []).forEach(G => { const an = W - 2 * M, al = Math.min(300, an * G.h / G.w), w = al * G.w / G.h; if (y + al + 40 > 750) { doc.addPage(); y = 50; } doc.setFont(fuente, 'bold'); doc.setFontSize(11); doc.setTextColor(140, 104, 32); doc.text((G.titulo || 'Gráfica').toUpperCase(), M, y + 10); y += 18; doc.addImage(G.src, 'JPEG', M + (an - w) / 2, y, w, al); doc.setDrawColor(220, 210, 185); doc.setLineWidth(.6); doc.rect(M, y - 2, an, al + 4); y += al + 20; });
+  tabla('Resultados', ['Resultado', 'Símbolo', 'Valor', 'Unidad', 'Fórmula'], inf.resultados, {columnStyles:{0:{cellWidth:150}, 2:{halign:'right', fontStyle:'bold'}, 4:{cellWidth:170, textColor:[70, 92, 102]}}});
+  if (sinResultado(inf)) { doc.setFont(fuente, 'bold'); doc.setFontSize(10); doc.setTextColor(11, 95, 133); parrafo('Faltan datos: complete los campos vacíos de la calculadora para obtener los resultados, la gráfica y el paso a paso.'); inf = Object.assign({}, inf, {graficas:[], pasos:[]}); }
+  (inf.graficas || []).forEach(G => { const an = W - 2 * M, al = Math.min(300, an * G.h / G.w), w = al * G.w / G.h; if (y + al + 40 > 750) { doc.addPage(); y = 50; } doc.setFont(fuente, 'bold'); doc.setFontSize(11); doc.setTextColor(11, 95, 133); doc.text((G.titulo || 'Gráfica').toUpperCase(), M, y + 10); y += 18; doc.addImage(G.src, 'JPEG', M + (an - w) / 2, y, w, al); doc.setDrawColor(196, 219, 229); doc.setLineWidth(.6); doc.rect(M, y - 2, an, al + 4); y += al + 20; });
   tabla('Verificación (semáforo)', ['Criterio', 'Estado', 'Detalle'], inf.verificacion.map(v => [marca(v[0]), EST[v[1]] || v[1], marca(v[2]).replace(/^(NO CUMPLE|CUMPLE|REVISAR|NOTA)\s*(·|:|$)\s*/, '')]), {columnStyles:{1:{cellWidth:78, halign:'center', fontStyle:'bold'}},
-    didParseCell: d => { if (d.section === 'body' && d.column.index === 1) { const e = inf.verificacion[d.row.index][1]; d.cell.styles.fillColor = e === 'ok' ? [205, 236, 212] : e === 'mal' ? [248, 207, 203] : e === 'nota' ? [238, 234, 224] : [252, 232, 190]; } }});
-  (inf.tablas || []).filter(t => !t.entrada).forEach(t => tabla(t.titulo || 'Tabla', t.columnas || [], t.filas || [], (t.columnas || [])[4] === 'Fórmula' ? {columnStyles:{0:{cellWidth:150}, 2:{halign:'right', fontStyle:'bold'}, 4:{cellWidth:190, textColor:[90, 80, 60]}}} : anchas(t)));
+    didParseCell: d => { if (d.section === 'body' && d.column.index === 1) { const e = inf.verificacion[d.row.index][1]; d.cell.styles.fillColor = e === 'ok' ? [205, 236, 212] : e === 'mal' ? [248, 207, 203] : e === 'nota' ? [230, 238, 242] : [252, 232, 190]; } }});
+  (inf.tablas || []).filter(t => !t.entrada).forEach(t => tabla(t.titulo || 'Tabla', t.columnas || [], t.filas || [], (t.columnas || [])[4] === 'Fórmula' ? {columnStyles:{0:{cellWidth:150}, 2:{halign:'right', fontStyle:'bold'}, 4:{cellWidth:190, textColor:[70, 92, 102]}}} : anchas(t)));
   if ((inf.formulas || []).length) { const dd = inf.formulas.some(f => f[1]); tabla('Fórmulas del tema', dd ? ['Fórmula', 'Donde'] : ['Fórmula'], dd ? inf.formulas : inf.formulas.map(f => [f[0]]), {columnStyles:dd ? {0:{cellWidth:235, fontStyle:'bold'}} : {0:{fontStyle:'bold'}}}); }
   tabla('Solución paso a paso', ['#', 'Paso'], inf.pasos.map((p, i) => [i + 1, p]), {columnStyles:{0:{cellWidth:26, halign:'center'}}});
   const n = doc.internal.getNumberOfPages();
-  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont(fuente, 'normal'); doc.setFontSize(8); doc.setTextColor(120, 110, 90);
+  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont(fuente, 'normal'); doc.setFontSize(8); doc.setTextColor(94, 116, 126);
     doc.text('Desarrollado por el Ing. Industrial Lesther Carrera · Centro de Ingeniería Industrial', M, 772); doc.text('Página ' + i + ' de ' + n, W - M, 772, {align:'right'}); }
   return doc.output('blob');
 }
@@ -242,15 +242,15 @@ async function excel(inf, cab){
   const wb = new window.ExcelJS.Workbook(); wb.creator = 'Ing. Industrial Lesther Carrera'; wb.created = new Date();
   const ws = wb.addWorksheet('Informe', {views:[{showGridLines:false}], pageSetup:{paperSize:1, orientation:'portrait', fitToPage:true, fitToWidth:1, fitToHeight:0, margins:{left:.5, right:.5, top:.6, bottom:.6, header:.3, footer:.3}}, headerFooter:{oddFooter:'&LIng. Industrial Lesther Carrera&RPágina &P de &N'}});
   ws.columns = [{width:46}, {width:12}, {width:18}, {width:14}, {width:52}];
-  const NEG = 'FF0C0C0C', ORO = 'FFD9B45A', CREMA = 'FFFBF8F1', LIN = {style:'thin', color:{argb:'FFDCD2B9'}};
+  const NEG = 'FF0C0C0C', ORO = 'FF35C3F3', CREMA = 'FFF6FBFD', LIN = {style:'thin', color:{argb:'FFC4DBE5'}};
   const borde = c => { c.border = {top:LIN, bottom:LIN, left:LIN, right:LIN}; };
   let r = 1;
   const banda = (txt, size, color, fill, h) => { ws.mergeCells(r, 1, r, 5); const c = ws.getCell(r, 1); c.value = txt; c.font = {name:'Calibri', size, bold:true, color:{argb:color}}; c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:fill}}; c.alignment = {vertical:'middle', wrapText:true, indent:1}; ws.getRow(r).height = h; r++; };
   banda('CENTRO DE INGENIERÍA INDUSTRIAL · INFORME DE CÁLCULO', 9, ORO, NEG, 20);
   banda(inf.titulo || 'Informe', 16, 'FFFFFFFF', NEG, Math.max(30, Math.ceil((inf.titulo || '').length / 60) * 22));
-  banda(inf.subtitulo || '', 10, 'FFD2C6AA', NEG, 20);
+  banda(inf.subtitulo || '', 10, 'FFA5E9FF', NEG, 20);
   ws.mergeCells(r, 1, r, 5); ws.getCell(r, 1).fill = {type:'pattern', pattern:'solid', fgColor:{argb:ORO}}; ws.getRow(r).height = 4; r += 2;
-  const seccion = (t, cols) => { ws.mergeCells(r, 1, r, 5); const c = ws.getCell(r, 1); c.value = t.toUpperCase(); c.font = {bold:true, size:11, color:{argb:'FF8C6820'}}; ws.getRow(r).height = 20; r++;
+  const seccion = (t, cols) => { ws.mergeCells(r, 1, r, 5); const c = ws.getCell(r, 1); c.value = t.toUpperCase(); c.font = {bold:true, size:11, color:{argb:'FF0B5F85'}}; ws.getRow(r).height = 20; r++;
     if (cols) { cols.forEach((x, i) => { const c = ws.getCell(r, i + 1); c.value = x; c.font = {bold:true, color:{argb:ORO}}; c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:NEG}}; c.alignment = {vertical:'middle', horizontal:i === 2 && x === 'Valor' ? 'right' : 'left', wrapText:true}; borde(c); }); ws.getRow(r).height = 20; r++; } };
   const filaT = (vals, opt) => { let max = 1; vals.forEach((v, i) => { const c = ws.getCell(r, i + 1); const n = i === 2 ? numero(v) : null; c.value = n != null ? n : (v == null ? '' : v);
       c.alignment = {vertical:'top', wrapText:true, horizontal:i === 2 ? 'right' : 'left'}; c.font = {size:10, bold:!!(opt && opt.bold && i === 2)}; if (r % 2) c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:CREMA}}; borde(c);
@@ -270,7 +270,7 @@ async function excel(inf, cab){
   (inf.tablas || []).forEach(t => { const cols = (t.columnas || []).slice(0, 5); seccion(t.titulo || 'Tabla', cols.concat(Array(5 - cols.length).fill(''))); (t.filas || []).forEach(f => filaT(f.slice(0, 5).concat(Array(Math.max(0, 5 - f.length)).fill('')))); r++; });
   if (inf.pasos.length) { seccion('Solución paso a paso'); inf.pasos.forEach((p, i) => { ws.mergeCells(r, 1, r, 5); const c = ws.getCell(r, 1); c.value = (i + 1) + '. ' + p; c.alignment = {wrapText:true, vertical:'top'}; c.font = {size:10}; borde(c); ws.getRow(r).height = Math.max(18, Math.ceil(p.length / 130) * 14); r++; }); r++; }
   if (cab.notas) { seccion('Notas'); ws.mergeCells(r, 1, r, 5); const c = ws.getCell(r, 1); c.value = cab.notas; c.alignment = {wrapText:true, vertical:'top'}; ws.getRow(r).height = Math.max(30, Math.ceil(cab.notas.length / 130) * 14); r++; }
-  r++; ws.mergeCells(r, 1, r, 5); ws.getCell(r, 1).value = 'Desarrollado por el Ing. Industrial Lesther Carrera · Centro de Ingeniería Industrial'; ws.getCell(r, 1).font = {size:8, color:{argb:'FF8C8270'}};
+  r++; ws.mergeCells(r, 1, r, 5); ws.getCell(r, 1).value = 'Desarrollado por el Ing. Industrial Lesther Carrera · Centro de Ingeniería Industrial'; ws.getCell(r, 1).font = {size:8, color:{argb:'FF5E747E'}};
   const buf = await wb.xlsx.writeBuffer(); return new Blob([buf]);
 }
 
@@ -288,35 +288,5 @@ function texto(inf, cab){
   L.push('Ing. Industrial Lesther Carrera · Centro de Ingeniería Industrial'); return L.join('\n');
 }
 
-/* ---------- panel ---------- */
-let actual = null;
-function abrir(inf){
-  actual = Object.assign({datos:[], resultados:[], verificacion:[], pasos:[], tablas:[]}, inf);
-  const p = $('#p-inf'), cab = ls('cab') || {};
-  ['proyecto', 'cliente', 'responsable'].forEach(k => { $('#inf-' + k).value = cab[k] || ''; }); $('#inf-notas').value = '';
-  const n = actual.datos.length, r = actual.resultados.length, sin = actual.datos.filter(d => d[2] === SIN).length;
-  $('#p-inf [data-exp=xlsx]').textContent = actual.vivo ? 'Excel con fórmulas' : 'Excel'; $('#p-inf [data-exp=pdf]').textContent = 'Informe PDF';
-  $('#inf-tt').textContent = actual.titulo || 'Informe';
-  $('#inf-res').innerHTML = (r ? `<p class="nota">${n} datos${sin ? ' (' + sin + ' sin llenar)' : ''} · ${r} resultados · ${actual.verificacion.length} verificaciones · ${actual.pasos.length} pasos</p>` : '<p class="nota" style="color:var(--goldt)">Todavía no hay resultados. Puede descargar así o completar los datos y volver a tocar Informe.</p>')
-    + (actual.resultados.slice(0, 6).map(x => `<div class="inf-r"><span>${H(x[0])}</span><b>${H(x[2])} ${H(x[3])}</b></div>`).join(''))
-    + actual.verificacion.slice(0, 4).map(v => `<div class="inf-r"><span>${H(v[0])}</span><i class="sem ${v[1]}">${H(EST[v[1]] || v[1])}</i></div>`).join('');
-  p.classList.add('on'); p.setAttribute('aria-hidden', 'false'); setTimeout(() => $('#inf-proyecto').focus({preventScroll:true}), 60);
-}
-const cabecera = () => { const c = {}; ['proyecto', 'cliente', 'responsable'].forEach(k => { c[k] = $('#inf-' + k).value.trim(); }); ls('cab', c); c.notas = $('#inf-notas').value.trim(); return c; };
-async function exportar(tipo, btn){
-  if (!actual) return; const cab = cabecera(); const t0 = btn.textContent; btn.disabled = true; btn.textContent = 'Preparando…';
-  try {
-    if (tipo === 'txt') { const t = texto(actual, cab); try { await navigator.clipboard.writeText(t); window.CIU_HUB.toast('Informe copiado como texto'); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); window.CIU_HUB.toast('Informe copiado como texto'); } catch (e2) { window.CIU_HUB.toast('No se pudo copiar'); } a.remove(); } return; }
-    let nombre = nombreArchivo(actual, tipo === 'pdf' ? 'pdf' : 'xlsx'), data;
-    if (tipo === 'pdf') { if (actual.vivo && !actual.graficas) try { actual.graficas = await graficas(actual.vivo.win); } catch (e) {} data = await pdf(actual, cab); }
-    else if (actual.vivo) { await cargar('vendor/fflate.js'); await cargar('motor_hoja.js'); await cargar('excel_vivo.js'); await new Promise(r => setTimeout(r, 40)); const x = await window.CIU_XL.generar(actual.vivo.k, actual.vivo.code, actual.vivo.valores || window.CIU_XL.leer(actual.vivo.win), Object.assign({fecha:hoy()}, cab));
-      data = new Blob([x.datos], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}); nombre = x.nombre + '_' + hoy().replace(/\//g, '-') + '.xlsx'; }
-    else data = await excel(actual, cab);
-    const r = await guardar(nombre, data);
-    window.CIU_HUB.toast(r === 'ok' ? (tipo === 'pdf' ? 'PDF listo' : (actual.vivo ? 'Excel listo. Al abrirlo, toque «Habilitar edición»' : 'Excel listo')) : r === 'no' ? 'Descarga cancelada' : r === 'host' ? 'Esta app no guarda archivos: ábrala en el navegador' : 'No se pudo guardar el archivo');
-  } catch (e) { window.CIU_HUB.toast('No se pudo preparar el archivo'); }
-  finally { btn.disabled = false; btn.textContent = t0; }
-}
-window.CIU_INFORME = {extraer, abrir, graficas, pdf, excel, texto};
-document.addEventListener('click', e => { const b = e.target.closest('[data-exp]'); if (b) exportar(b.dataset.exp, b); if (e.target.closest('[data-cinf]')) { $('#p-inf').classList.remove('on'); $('#p-inf').setAttribute('aria-hidden', 'true'); } });
+window.CIU_INFORME = {extraer, graficas, pdf, excel, texto, util:{H, liso, EST, SIN, ls, hoy, cargar, guardar, numero}}; /* abrir() lo pone junta.js */
 })();

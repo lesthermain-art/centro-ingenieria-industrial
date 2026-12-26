@@ -1,0 +1,7 @@
+// node celeste.js <carpeta app> : un solo acento. Pasa a celeste, con la misma claridad, los dorados que quedaban escritos en las páginas y sus gráficas. No toca el ámbar de los semáforos.
+const fs = require('fs'), path = require('path'), {celeste} = require('./excel_superior.js'), O = process.argv[2];
+const AMBAR = new Set(['33240C', '94661A', 'FFCB7A', 'FFC061', '8F5D00', 'FCF3E0', 'E3A72F', 'E7A83A', 'A1650C', 'FFF3C4', 'FBF1DF', '3D2F0A', '5A420A', '4A3410', 'FFD27A', 'FDF0D3', '7A4E00', 'FFB74D']);
+const cambia = t => t.replace(/(#|%23)([0-9a-fA-F]{6})\b(?!\w)/g, (m, a, h) => AMBAR.has(h.toUpperCase()) ? m : a + celeste(h).toLowerCase()).replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g, (m, r, g, b) => { if (m.includes('231,168,58')) return m; const x = [r, g, b].map(q => (+q).toString(16).padStart(2, '0')).join('').toUpperCase(), y = celeste(x); return y === x ? m : m.replace(/\d+\s*,\s*\d+\s*,\s*\d+/, [0, 2, 4].map(i => parseInt(y.substr(i, 2), 16)).join(',')); });
+const anda = d => fs.readdirSync(d, {withFileTypes:true}).flatMap(e => e.isDirectory() ? anda(path.join(d, e.name)) : [path.join(d, e.name)]); let n = 0;
+for (const f of [O + '/index.html', ...anda(O + '/calc'), ...anda(O + '/mod')].filter(f => /\.(html|css|js)$/.test(f))) { const s = fs.readFileSync(f, 'utf8'); let t = cambia(s); if (/titan\.html$/.test(f)) t = t.replace(/const cols=\[[^\]]*\];?/, "const cols=['#35c3f3','#f0786c','#e9f6fb','#7d93a0'];"); if (t !== s) { fs.writeFileSync(f, t); n++; } }
+console.log('páginas en celeste', n);

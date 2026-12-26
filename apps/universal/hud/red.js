@@ -34,7 +34,7 @@ const RED = (() => {
  function girar(){ if (aSel) { const meta = ancho.matches ? 0 : 90; let d = ((meta - aSel.ang - rot) % 360 + 540) % 360 - 180; rot += d; if (Math.abs(d) > 1) tx.style.opacity = 0; } sv.style.setProperty('--rot', rot + 'deg'); clearTimeout(tRot); tRot = setTimeout(() => { rotulos(); conductos(); }, tx.style.opacity === '0' ? 720 : 0); }
  function ir_(a, g){ aSel = a; gSel = g || null; sv.classList.toggle('sel', !!a);
   areas.forEach((x, i) => { const e = sv.querySelector(`[data-n=a${i}]`); e.classList.toggle('on', x === a); e.setAttribute('aria-pressed', x === a); e.querySelectorAll('.mk').forEach((m, j) => m.classList.toggle('ap', !!g && x === a && a.gr[j] !== g)); });
-  sv.querySelector('.nucleo').setAttribute('aria-label', a ? 'Volver a todas las áreas' : CALCS.length + ' calculadoras. Buscar');
+  sv.querySelector('.nucleo').setAttribute('aria-label', a ? 'Volver a todas las áreas' : CALCS.length.toLocaleString('en-US') + ' calculadoras. Buscar');
   numero(g ? g.cs.length : a ? a.n : CALCS.length, 'calculadoras'); $('#conductos').innerHTML = ''; panel(); girar(); setTimeout(subir, g ? 0 : 450); }
  const volver = t => `<div class="tit"><button class="vol" data-volver aria-label="Volver"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h2>${H(t)}</h2></div>`;
  function panel(){ const p = $('#lectura');
