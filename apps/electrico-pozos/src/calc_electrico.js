@@ -26,6 +26,9 @@
     return { i: Math.max(iA, iV), iA: iA, iV: iV };
   }
   EP.selCond = selCond;
+  /** NEC 240.4(D): cobre 14, 12 y 10 AWG con protección de hasta 15, 20 y 30 A en cargas que no son motor. */
+  function min240D(ocpd) { return ocpd <= 15 ? 0 : (ocpd <= 20 ? 1 : (ocpd <= 30 ? 2 : 3)); }
+  EP.min240D = min240D;
 
   /** Lee una carga adicional con sus valores por omisión. */
   function leeCarga(c) {
@@ -69,6 +72,7 @@
     if (fas === 2) nPort = 2;
     var tray = c.can === 2;
     var sel = selCond(Icond, I, c.L, V, k, 3, mot ? 0.85 : c.fp, ft, 1, tray ? C.a75 : C.a75);
+    if (!mot && sel.i >= 0) { sel.iA = Math.max(sel.iA, min240D(Iocp)); sel.i = Math.max(sel.iA, sel.i); }
     r.I = I; r.Icond = Icond; r.ocpd = Iocp; r.k = k; r.ix = sel.i; r.ixA = sel.iA;
     r.dV = sel.i >= 0 ? 100 * k * I * c.L / 1000 * (C.R[sel.i] * (mot ? 0.85 : c.fp) + C.X[sel.i] * Math.sin(Math.acos(mot ? 0.85 : c.fp))) / V : NaN;
     var eg = EP.egcIdx(Iocp);

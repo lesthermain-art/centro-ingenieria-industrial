@@ -274,8 +274,8 @@
   } });
   add({ id: 'b12-payback', c: 'b12', tema: 'Evaluación de proyectos', t: 'Período de recuperación simple', dif: 1, gen: function (r) {
     var I0 = r.n(50000, 500000, 5000), fl = [0, 1, 2, 3, 4].map(function () { return r.n(I0 * 0.15, I0 * 0.4, 1000); }), acc = 0, pb = null;
+    while (M.suma(fl) < I0) fl = fl.map(function () { return r.n(I0 * 0.15, I0 * 0.4, 1000); }); /* siempre se recupera en 5 años */
     for (var k = 0; k < 5; k++) { if (acc + fl[k] >= I0 && pb === null) pb = k + (I0 - acc) / fl[k]; acc += fl[k]; }
-    if (pb === null) pb = NaN;
     return { enun: 'Un proyecto cuesta ' + Q(I0) + ' y genera flujos anuales de ' + fl.map(Q).join(', ') + '. Calcule el período de recuperación simple en años.',
       datos: [['I₀', I0, 'Q', 2]],
       vars: { 'I₀': ['Inversión inicial', 'Q'], FA: ['Flujo acumulado', 'Q'], PR: ['Período de recuperación', 'años'] },

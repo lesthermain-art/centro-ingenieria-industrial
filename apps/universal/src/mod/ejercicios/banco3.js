@@ -152,7 +152,7 @@
     return { enun: 'Cuatro órdenes esperan en un torno con tiempos de proceso A = ' + t[0] + ', B = ' + t[1] + ', C = ' + t[2] + ', D = ' + t[3] + ' h. Programe con la regla del tiempo de proceso más corto (SPT) y calcule el tiempo medio de flujo y el número promedio de órdenes en el sistema.',
       vars: { t_j: ['Tiempo de proceso de la orden j', 'h'], F_j: ['Tiempo de flujo de la orden j', 'h'], 'F̄': ['Tiempo medio de flujo', 'h'], N: ['Órdenes promedio en el sistema = ΣF_j ÷ Σt_j', ''] },
       res: [{ s: 'F̄', v: Fm, u: 'h', d: 2 }, { s: 'N', v: M.suma(flj) / acc, u: 'órdenes', d: 3 }],
-      pasos: [{ t: 'Secuencia SPT', txt: idx.map(function (k, i) { return nom[k] + ' (termina en ' + flj[i] + ' h)'; }).join(' → ') }, P('Tiempo medio de flujo', 'F̄ = ΣF_j ÷ n', flj.join(' + ') + ' ÷ 4', Fm, 'h', 2), P('Órdenes en el sistema', 'N = ΣF_j ÷ Σt_j', M.suma(flj) + ' ÷ ' + acc, M.suma(flj) / acc, 'órdenes', 3)] };
+      pasos: [{ t: 'Secuencia SPT', txt: idx.map(function (k, i) { return nom[k] + ' (termina en ' + flj[i] + ' h)'; }).join(' → ') }, P('Tiempo medio de flujo', 'F̄ = ΣF_j ÷ n', '(' + flj.join(' + ') + ') ÷ 4', Fm, 'h', 2), P('Órdenes en el sistema', 'N = ΣF_j ÷ Σt_j', M.suma(flj) + ' ÷ ' + acc, M.suma(flj) / acc, 'órdenes', 3)] };
   } });
   add({ id: 'b17-johnson', c: 'b17', tema: 'Programación de operaciones', t: 'Regla de Johnson en dos máquinas', dif: 3, gen: function (r) {
     var n = ['A', 'B', 'C', 'D'], m1 = n.map(function () { return r.i(2, 12); }), m2 = n.map(function () { return r.i(2, 12); }), ini = [], fin = [], resto = [0, 1, 2, 3];

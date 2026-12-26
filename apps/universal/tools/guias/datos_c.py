@@ -105,7 +105,7 @@ L('18', 'b18', 'Costos industriales y contabilidad gerencial', 'Costeo, CIF, ABC
   F('Precio sobre costo con margen', 'P = \\f{C}{1 − m}   ;   P_{con IVA} = P · 1.12', 'P: precio sin IVA [Q/u] | C: costo total unitario [Q/u] | m: margen sobre el precio [decimal]'),
  ]),
  S('Impuestos de Guatemala', [
-  F('IVA a pagar', 'IVA = 0.12 · Ventas − 0.12 · Compras', 'IVA: impuesto del mes [Q] | Ventas, Compras: montos sin IVA respaldados con factura [Q]', 'Exportaciones: tasa 0 %; pequeño contribuyente: 5 % sobre ingresos (hasta Q150 000/año).'),
+  F('IVA a pagar', 'IVA = 0.12 · Ventas − 0.12 · Compras', 'IVA: impuesto del mes [Q] | Ventas, Compras: montos sin IVA respaldados con factura [Q]', 'Exportaciones: tasa 0 %; pequeño contribuyente: 5 % sobre ingresos (hasta 125 salarios mínimos al año: Q500 285 en 2026).'),
   F('ISR sobre utilidades', 'ISR = 0.25 · Renta imponible', 'ISR: impuesto anual (régimen sobre utilidades, art. 36 LAT) [Q] | Renta imponible: ingresos gravados menos costos y gastos deducibles [Q]', 'Opcional simplificado: 5 % hasta Q30 000 mensuales y Q1 500 + 7 % del excedente. ISO 1 % acreditable al ISR.'),
  ]),
 ]),

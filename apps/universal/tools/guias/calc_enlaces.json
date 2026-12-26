@@ -16,8 +16,8 @@
 ],
 "b01-1-4": [
 "l01",
-"II.7.2",
-"Lote económico (EOQ) y punto de reorden"
+"I.3.1",
+"Costo-volumen-utilidad"
 ],
 "b01-1-5": [
 "l01",
@@ -591,8 +591,8 @@
 ],
 "b11-1-2": [
 "l11",
-"IN-08",
-"Stock de seguridad por tasa de llenado (fill rate)"
+"IN-06",
+"Stock de seguridad y punto de reorden con demanda y entrega variables"
 ],
 "b11-1-3": [
 "l11",
@@ -841,8 +841,8 @@
 ],
 "b16-1-0": [
 "l16",
-"MU-02",
-"Muestreo del trabajo: resultados, intervalo y gráfica de control"
+"MU-01",
+"Muestreo del trabajo: cantidad de observaciones y plan de rondas"
 ],
 "b16-1-1": [
 "l16",
@@ -921,8 +921,8 @@
 ],
 "b18-1-1": [
 "l18",
-"A-02",
-"Costeo ABC por tiempo (TDABC) y capacidad no usada"
+"A-01",
+"Costeo basado en actividades frente al costeo tradicional"
 ],
 "b18-1-2": [
 "l18",
@@ -971,8 +971,8 @@
 ],
 "b19-0-3": [
 "l19",
-"CP-01",
-"Costo de importación puesto en planta en Guatemala (DAI, IVA y gastos)"
+"AD-02",
+"Liquidación de tributos de la DUCA: DAI, impuesto adicional e IVA de importación"
 ],
 "b19-0-4": [
 "l19",
@@ -1058,5 +1058,250 @@
 "l16",
 "ET-01",
 "Número de ciclos que hay que cronometrar"
+],
+"b01-0-0": [
+"l01",
+"I.2.1",
+"Costo real de la planilla"
+],
+"b01-0-1": [
+"l01",
+"I.2.6",
+"Boleta de pago mensual"
+],
+"b01-0-2": [
+"l01",
+"I.2.2",
+"Liquidación laboral"
+],
+"b01-0-3": [
+"l01",
+"I.2.2",
+"Liquidación laboral"
+],
+"b01-0-4": [
+"l01",
+"I.2.2",
+"Liquidación laboral"
+],
+"b01-2-1": [
+"l01",
+"II.11.5",
+"OEE: eficiencia global del equipo"
+],
+"b02-0-0": [
+"l02",
+"B-04",
+"Cuerpos unidos por cuerda y polea"
+],
+"b02-0-1": [
+"l02",
+"B-05",
+"Trabajo, energía y potencia de izaje"
+],
+"b02-0-2": [
+"l02",
+"B-05",
+"Trabajo, energía y potencia de izaje"
+],
+"b02-0-4": [
+"l02",
+"M-01",
+"Poleas y bandas"
+],
+"b02-0-5": [
+"l02",
+"B-10",
+"Movimiento circular, curvas y peralte"
+],
+"b02-0-6": [
+"l02",
+"B-03",
+"Plano inclinado con fricción"
+],
+"b02-1-1": [
+"l02",
+"C-02",
+"Continuidad, Bernoulli y Venturi"
+],
+"b02-1-3": [
+"l02",
+"F-02",
+"Pérdidas en tuberías (Darcy)"
+],
+"b02-2-1": [
+"l02",
+"C-04",
+"Pérdida de calor por una pared compuesta"
+],
+"b02-2-3": [
+"l02",
+"P-05",
+"Dilatación térmica"
+],
+"b02-3-1": [
+"l02",
+"E-04",
+"Caída de tensión"
+],
+"b02-3-3": [
+"l02",
+"R-03",
+"Esfuerzo, deformación y Poisson"
+],
+"b02-3-4": [
+"l02",
+"S-01",
+"Viga de acero: momento y flecha"
+],
+"b02-3-5": [
+"l02",
+"S-01",
+"Viga de acero: momento y flecha"
+],
+"b03-0-1": [
+"l03",
+"EL-01",
+"Potencia activa, reactiva y aparente"
+],
+"b03-2-2": [
+"l02",
+"E-07",
+"Consumo y costo de energía"
+],
+"b04-0-2": [
+"l04",
+"D-02",
+"Comparación de distribuciones por costo-distancia"
+],
+"b04-2-3": [
+"l04",
+"R-01",
+"Drenaje pluvial de techos: canales y bajadas"
+],
+"b05-2-1": [
+"l02",
+"F-03",
+"Hazen‑Williams (forma guatemalteca)"
+],
+"b06-2-0": [
+"l06",
+"H-05",
+"Golpe de ariete y rampa de parada del variador"
+],
+"b06-2-1": [
+"l06",
+"H-05",
+"Golpe de ariete y rampa de parada del variador"
+],
+"b07-0-0": [
+"l07",
+"G-01",
+"Confiabilidad, MTBF, MTTR y disponibilidad de un equipo"
+],
+"b07-0-1": [
+"l07",
+"G-01",
+"Confiabilidad, MTBF, MTTR y disponibilidad de un equipo"
+],
+"b08-1-1": [
+"l08",
+"C-01",
+"Carta X̄-R: límites de control a partir de X̄̄ y R̄"
+],
+"b09-1-0": [
+"l09",
+"L-09",
+"OEE con las seis grandes pérdidas"
+],
+"b10-1-0": [
+"l10",
+"N-01",
+"Dosis de ruido y nivel equivalente diario (AG 229-2014 y OSHA)"
+],
+"b10-2-3": [
+"l10",
+"Q-02",
+"Exposición a una mezcla de agentes químicos con efecto aditivo"
+],
+"b11-1-1": [
+"l11",
+"IN-02",
+"Cantidad económica de pedido (EOQ) y punto de reorden"
+],
+"b12-1-1": [
+"l12",
+"C-01",
+"VAN, TIR, TIR modificada y periodo de recuperación de un proyecto"
+],
+"b14-2-0": [
+"l14",
+"K-01",
+"OEE de un turno o de un día de producción"
+],
+"b15-0-0": [
+"l15",
+"CR-01",
+"Ruta crítica de un proyecto (CPM): duración, holguras y diagrama de Gantt"
+],
+"b15-0-3": [
+"l15",
+"CR-03",
+"Compresión del proyecto (crashing): duración de costo total mínimo"
+],
+"b16-2-2": [
+"l16",
+"BL-02",
+"Máquinas u operarios necesarios para una producción"
+],
+"b17-0-0": [
+"l17",
+"CP-01",
+"Máquinas y operarios necesarios para producir una mezcla de productos"
+],
+"b17-1-0": [
+"l17",
+"PM-01",
+"Programa maestro de producción con disponible para prometer (ATP)"
+],
+"b17-1-2": [
+"l17",
+"MP-02",
+"MRP multinivel por períodos con reglas de lote"
+],
+"b17-1-3": [
+"l17",
+"MP-03",
+"Comparación de técnicas de lotificación del MRP"
+],
+"b17-2-2": [
+"l17",
+"SC-01",
+"Secuenciación en una máquina con reglas de prioridad"
+],
+"b17-2-3": [
+"l17",
+"FX-01",
+"Física de fábrica: tasa de cuello de botella, WIP crítico y desempeño de la línea"
+],
+"b19-0-1": [
+"l19",
+"PG-03",
+"Seguro de transporte de mercancías: suma asegurada, prima, deducible e infraseguro"
+],
+"b19-0-2": [
+"l19",
+"AD-02",
+"Liquidación de tributos de la DUCA: DAI, impuesto adicional e IVA de importación"
+],
+"b19-1-1": [
+"l19",
+"MT-02",
+"Carga consolidada (LCL) frente a contenedor completo (FCL): punto de equilibrio"
+],
+"b08-3-2": [
+"l01",
+"II.8.4",
+"Muestreo de aceptación y curva OC"
 ]
 }

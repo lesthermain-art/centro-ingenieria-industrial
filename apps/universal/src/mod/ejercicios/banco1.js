@@ -25,9 +25,9 @@
         P('Costo total de planilla', 'C_T = T + C_P', 'C_T = ' + F(T, 2) + ' + ' + F(C, 2), CT, 'Q', 2)] };
   } });
   add({ id: 'b01-isr', c: 'b01', tema: 'Impuestos (Guatemala)', t: 'ISR anual de un asalariado', dif: 2, gen: function (r) {
-    var S = r.n(9000, 30000, 500), RB = S * 14, EX = 2 * S, D = 48000, IG = S * 12 * 0.0483, RI = Math.max(RB - EX - D - IG, 0);
+    var S = r.n(9000, 30000, 500), RB = S * 14, EX = 2 * S, D = 51024, IG = S * 12 * 0.0483, RI = Math.max(RB - EX - D - IG, 0);
     var ISR = RI <= 300000 ? RI * 0.05 : 15000 + (RI - 300000) * 0.07;
-    return { enun: 'Un ingeniero de planta gana ' + Q(S) + ' mensuales y recibe aguinaldo y bono 14 de un salario cada uno. Calcule la renta imponible y el ISR anual del régimen de asalariados (Decreto 10-2012): renta bruta de 14 salarios, menos aguinaldo y bono 14 exentos, menos la deducción personal de Q 48,000 y la cuota laboral del IGSS de 12 meses (4.83 %). Tarifa: 5 % hasta Q 300,000; Q 15,000 + 7 % del excedente.',
+    return { enun: 'Un ingeniero de planta gana ' + Q(S) + ' mensuales y recibe aguinaldo y bono 14 de un salario cada uno. Calcule la renta imponible y el ISR anual del régimen de asalariados (Decreto 10-2012): renta bruta de 14 salarios, menos aguinaldo y bono 14 exentos, menos la deducción personal de Q 51,024 (Q 48,000 más Q 3,024 extraordinarios de 2026, Decreto 13-2026) y la cuota laboral del IGSS de 12 meses (4.83 %). Tarifa: 5 % hasta Q 300,000; Q 15,000 + 7 % del excedente.',
       datos: [['S', S, 'Q', 2], ['D_p', D, 'Q', 2], ['t_L', 4.83, '%']],
       vars: { S: ['Salario mensual', 'Q'], t_L: ['Tasa de la cuota laboral del IGSS', '%'], RB: ['Renta bruta anual (14 salarios)', 'Q'], RE: ['Rentas exentas: aguinaldo y bono 14', 'Q'], D_p: ['Deducción personal sin comprobación', 'Q'], IGSS_a: ['Cuota laboral IGSS de 12 meses', 'Q'], RI: ['Renta imponible', 'Q'], ISR: ['Impuesto sobre la renta anual', 'Q'] },
       res: [{ s: 'RI', v: RI, u: 'Q', d: 2 }, { s: 'ISR', v: ISR, u: 'Q', d: 2 }],
@@ -193,12 +193,12 @@
         P('Potencia del banco', 'Q_c = P × (tan φ₁ − tan φ₂)', 'Q_c = ' + F(Pk) + ' × (' + F(t1, 4) + ' − ' + F(t2, 4) + ')', Qc, 'kVAR', 1)] };
   } });
   add({ id: 'b03-caida', c: 'b03', tema: 'Motores y conductores', t: 'Caída de tensión en un alimentador trifásico', dif: 2, gen: function (r) {
-    var I = r.n(20, 150, 1), L = r.n(30, 200, 5), S = r.pick([10, 16, 25, 35, 50, 70]), V = r.pick([220, 480]), fp = 0.85, R = 0.0172 * L / S, dV = Math.sqrt(3) * I * R * fp, pct = dV / V * 100;
-    return { enun: 'Un alimentador trifásico de cobre (ρ = 0.0172 Ω·mm²/m) de ' + F(L) + ' m y ' + S + ' mm² lleva ' + F(I) + ' A con fp 0.85 a ' + V + ' V. Calcule la caída de tensión y su porcentaje. Criterio: ≤ 3 % en alimentadores.',
+    var I = r.n(20, 150, 1), L = r.n(30, 200, 5), S = r.pick([10, 16, 25, 35, 50, 70]), V = r.pick([220, 480]), fp = 0.85, R = 0.0209 * L / S, dV = Math.sqrt(3) * I * R * fp, pct = dV / V * 100;
+    return { enun: 'Un alimentador trifásico de cobre (ρ = 0.0209 Ω·mm²/m a 75 °C, temperatura de operación) de ' + F(L) + ' m y ' + S + ' mm² lleva ' + F(I) + ' A con fp 0.85 a ' + V + ' V. Calcule la caída de tensión y su porcentaje. Criterio: ≤ 3 % en alimentadores.',
       datos: [['I', I, 'A'], ['L', L, 'm'], ['S', S, 'mm²'], ['V', V, 'V', 0], ['fp', fp, '', 2]],
       vars: { 'ρ': ['Resistividad del cobre', 'Ω·mm²/m'], L: ['Longitud del alimentador', 'm'], S: ['Sección del conductor', 'mm²'], R: ['Resistencia por fase', 'Ω'], I: ['Corriente', 'A'], fp: ['Factor de potencia', ''], V: ['Tensión de línea', 'V'], 'ΔV': ['Caída de tensión', 'V'], 'ΔV%': ['Caída porcentual', '%'] },
       res: [{ s: 'ΔV', v: dV, u: 'V', d: 2 }, { s: 'ΔV%', v: pct, u: '%', d: 2 }, { s: 'ΔV%', n: '¿Cumple el criterio de 3 %?', op: ['Cumple', 'No cumple'], v: pct <= 3 ? 0 : 1 }],
-      pasos: [P('Resistencia por fase', 'R = ρ × L ÷ S', 'R = 0.0172 × ' + F(L) + ' ÷ ' + S, R, 'Ω', 4),
+      pasos: [P('Resistencia por fase', 'R = ρ × L ÷ S', 'R = 0.0209 × ' + F(L) + ' ÷ ' + S, R, 'Ω', 4),
         P('Caída de tensión', 'ΔV = √3 × I × R × fp', 'ΔV = 1.732 × ' + F(I) + ' × ' + F(R, 4) + ' × 0.85', dV, 'V', 2),
         P('Caída porcentual', 'ΔV% = ΔV ÷ V × 100', 'ΔV% = ' + F(dV, 3) + ' ÷ ' + V + ' × 100', pct, '%', 2),
         { t: 'Criterio', txt: F(pct, 2) + ' % ' + (pct <= 3 ? '≤ 3 % → cumple' : '> 3 % → no cumple'), ok: pct <= 3 }] };
