@@ -1,0 +1,6 @@
+/* node tests/ver.js <sim|menu> [dispositivo] [vistas,separadas] → capturas en $SALIDA */
+const {chromium,devices}=require('playwright');(async()=>{const [,,id='menu',dis='pc',vs='']=process.argv,O=process.env.SALIDA||'/tmp';const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});
+const c=await b.newContext(dis==='pc'?{viewport:{width:1440,height:900}}:{...devices[dis]});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));p.on('console',m=>m.type()==='error'&&console.log('CON',m.text()));
+await p.goto('file://'+__dirname+'/../dist/SIMULADORES_INGENIERIA.html'+(id==='menu'?'':'#'+id));await p.waitForTimeout(1800);const f=async n=>{await p.screenshot({path:`${O}/${id}_${dis.replace(/ /g,'')}_${n}.png`});const o=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth,document.documentElement.scrollHeight]);console.log(n,o.join(' '));};
+if(!vs)await f('0');else for(const v of vs.split(',')){if(v){const t=p.locator('button',{hasText:new RegExp('^'+v+'$')}).first();await t.click();await p.waitForTimeout(900);}await f(v||'0');}
+if(process.env.TODO){await p.screenshot({path:`${O}/${id}_${dis.replace(/ /g,'')}_todo.png`,fullPage:true});}await b.close();})();
