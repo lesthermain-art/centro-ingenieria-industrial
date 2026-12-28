@@ -2,10 +2,11 @@
 const plano = s => String(s ?? '').replace(/<\/?(sub|sup|b|i)>/g, '').replace(/\s+/g, ' ').trim();
 const formulaHTML = s => esc(String(s ?? '')).replace(/&#60;(\/?)(sub|sup)&#62;/g, '<$1$2>').replace(/([A-Za-zÀ-ÿΑ-Ωα-ω\u0305\u0304'’])_\{?([A-Za-z0-9À-ÿΑ-Ωα-ω,.*]*[A-Za-z0-9À-ÿΑ-Ωα-ω*])\}?/g, '$1<sub>$2</sub>').replace(/\^\(([^()]{1,24})\)/g, '<sup>$1</sup>').replace(/\^([−-]?[\w.·]{1,6})/g, '<sup>$1</sup>');
 const UNI = (() => {
-  const LIB = {}, HECHOS = {}, num1 = x => typeof x === 'number' && isFinite(x);
-  function libro(l) { if (!LIB[l]) { const J = JSON.parse(document.getElementById('d-' + l).textContent); Object.assign(FXE.tablas, J.T); LIB[l] = Object.fromEntries(J.c.map(c => [c.c, c])); } return LIB[l]; }
-  function calc(l, cod) { const c = libro(l)[cod]; if (c && !c.esc) { const j = AJUSTE[l + ' ' + cod] || []; c.esc = j[0] || escenaDe(l, cod); c.lig = j[1]; c.lib = l; } return c; }
-  const numericas = c => c.e.filter(e => !e.op && !e.ot), salidas = c => c.r.filter(r => !r.t && !r.h);
+  const MATRICES = ['l13', 'l15'], LIB = {}, HECHOS = {}, num1 = x => typeof x === 'number' && isFinite(x);
+  function libro(l) { if (!LIB[l]) { const J = JSON.parse(document.getElementById('d-' + l).textContent); Object.assign(FXE.tablas, J.T); LIB[l] = Object.fromEntries(J.c.map(c => [c.c, c])); const x = MATRICES.includes(l) && document.getElementById('d-' + l + 'x'); if (x) for (const c of JSON.parse(x.textContent).c) LIB[l][c.c] = c; } return LIB[l]; }
+  function calc(l, cod) { const c = libro(l)[cod]; if (c && !c.esc) { const j = AJUSTE[l + ' ' + cod] || []; c.esc = j[0] || escenaDe(l, cod); c.lig = j[1]; c.lib = l; if (c.mo) { const g = CALC.corre(c, CALC.valores(c)).c; for (const r of c.r) if (typeof g[r.k] === 'string' && g[r.k] !== '') r.t = 1; } } return c; }
+  /* datos que se pueden mover en las vistas de análisis; en las tablas, solo las casillas llenas de la guía */
+  const numericas = c => c._nu || (c._nu = (() => { const s = c.e.filter(e => !e.op && !e.ot && !e.tx && !e.fe && e.rj === undefined), t = c.e.filter(e => e.rj !== undefined && !e.op && !e.tx && typeof e.v === 'number'); return c.mo ? [...s, ...(t.length <= 60 || !s.length ? t.slice(0, 60) : [])] : s; })()), salidas = c => c.r.filter(r => !r.t && !r.h);
   function clave(c) { const r = c.r[c.p]; return r && !r.t && !r.h ? r : salidas(c).sort((a, b) => (a.p || 99) - (b.p || 99))[0]; }
   const E = { ok: 'Cumple', re: 'Revisar', no: 'No cumple' };
   const limpiaV = t => String(t).replace(/^(NO CUMPLE|CUMPLE|REVISAR|NOTA)\s*[·:.\-–—]?\s*/, '').trim();
