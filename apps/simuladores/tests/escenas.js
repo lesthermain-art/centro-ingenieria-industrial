@@ -1,0 +1,7 @@
+/* Revisa que cada calculadora tenga escena y dice cuántos datos quedan enlazados. */
+const fs = require('fs'), vm = require('vm'), L = f => fs.readFileSync(__dirname + '/../' + f, 'utf8');
+const ctx = { console, Math, document: {}, ResizeObserver: class { } }; vm.createContext(ctx);
+vm.runInContext(['src/core/funciones.js', 'src/core/fxe.js', 'src/core/calculadora.js', 'src/core/lienzo.js', 'src/core/escenario.js', 'src/escenas/fluidos.js', 'src/escenas/electrica.js', 'src/escenas/mecanica.js', 'src/escenas/industria.js', 'src/escenas/negocio.js', 'src/escenas/mapa.js'].map(L).join('\n') + ';this.X={ESCENAS,ESCENARIO,escenaDe,FXE,CALC};', ctx);
+const { ESCENAS, ESCENARIO, escenaDe, FXE } = ctx.X; let n = 0; const flojas = [], uso = {};
+for (const f of fs.readdirSync(__dirname + '/../datos/calc')) { const l = f.slice(0, 3), J = JSON.parse(L('datos/calc/' + f)); Object.assign(FXE.tablas, J.T); for (const c of J.c) { const e = escenaDe(l, c.c), E = ESCENAS[e]; n++; if (!E) { console.log('FALTA', e, l, c.c); continue; } uso[e] = (uso[e] || 0) + 1; const R = ESCENARIO.liga(c, E, c.lig), k = Object.keys(R).length; if (e === 'medidor' || (!E.serie && E.r.length && k < 3)) flojas.push(l + ' ' + c.c + ' ' + e + ' ' + k + ' · ' + c.n.slice(0, 40)); } }
+console.log(n, 'calculadoras,', Object.keys(uso).length, 'escenas; sin usar:', Object.keys(ESCENAS).filter(e => !uso[e]).join(' ')); console.log(flojas.length, 'con menos de 3 enlaces'); console.log(flojas.join('\n'));
