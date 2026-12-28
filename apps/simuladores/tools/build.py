@@ -12,7 +12,7 @@ html = '''<!DOCTYPE html>
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>''' + L('datos/letras.css') + L('src/estilo.css') + '''</style></head>
 <body><div id="app"><p style="padding:24px">Abriendo los simuladores…</p></div><dialog id="dlg"></dialog>
-''' + js('datos/three.min.js') + ''.join(js(p) for p in ['datos/datos.js', 'datos/fuentes_pdf.js', 'src/core/formulas.js', 'src/core/estructura.js', 'src/core/acero.js', 'src/core/lienzo.js', 'src/core/escena.js', 'src/core/archivos.js', 'src/core/app.js'] + ['src/sims/%s.js' % s for s in hay]) + '''<script>
+''' + js('datos/three.min.js') + ''.join(js(p) for p in ['datos/datos.js', 'datos/fuentes_pdf.js', 'src/core/formulas.js', 'src/core/estructura.js', 'src/core/acero.js', 'src/core/lienzo.js', 'src/core/escena.js', 'src/core/archivos.js', 'src/core/funciones.js', 'src/core/fxe.js', 'src/core/calculadora.js', 'datos/indice.js', 'src/core/escenario.js'] + ['src/escenas/%s.js' % e for e in ['fluidos', 'electrica', 'mecanica', 'industria', 'negocio', 'mapa']] + ['src/core/universal.js', 'src/core/excel_universal.js', 'src/core/app.js', 'src/core/menu.js'] + ['src/sims/%s.js' % s for s in hay]) + ''.join('<script type="application/json" id="d-%s">%s</script>\n' % (f[:3], L('datos/calc/' + f).replace('</', '<\\/')) for f in sorted(os.listdir(AQ + '/datos/calc'))) + '''<script>
 { const h = window.claude && claude.hot; if (h && h.snapshot) h.snapshot(() => APP.s ? { sim: APP.s.id, v: APP.v } : {}); const ini = d => APP.arranca(d); h && h.ready ? h.ready(ini) : ini(h && h.data); }
 </script></body></html>
 '''

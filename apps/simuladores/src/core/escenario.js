@@ -3,7 +3,9 @@
 const ESCENAS = {};
 const ESCENARIO = (() => {
   const TAU = Math.PI * 2, cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), fr = x => x - Math.floor(x);
-  const corto = (s, n = 30) => { s = String(s).replace(/\s*\(.*$/, '').split(/[:;,]/)[0].replace(/^(Cantidad de|Número de|Valor de(l)?|Total de) /i, '').trim(); if (s.length > n) { const p = s.slice(0, n).replace(/\s+\S*$/, ''); s = (p || s.slice(0, n)).replace(/\s+(de|del|la|el|los|las|por|para|con|en|y|a|que|al|un|una|se)$/i, '') + '…'; } return s.charAt(0).toUpperCase() + s.slice(1); };
+  const corto = (s, n = 30) => { s = String(s).replace(/\s*\(.*$/, '').split(/[:;,]/)[0].replace(/^(Cantidad de|Número de|Valor de(l)?|Total de) /i, '').trim(); if (s.length > n) { const p = s.slice(0, n).replace(/\s+\S*$/, ''); s = (p || s.slice(0, n)).replace(/\s+(de|del|la|el|los|las|por|para|con|en|y|a|que|al|un|una|se)$/i, '') + '…'; } return /^[a-zà-ÿ]/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s; };
+  /* nombre corto propio dentro de la calculadora: si dos datos quedarían iguales, conserva la parte que los distingue */
+  function nombre(c, q, n = 46) { const N = c._nom || (c._nom = {}), id = q.k + n; if (N[id]) return N[id]; const s = corto(q.l, n), K = corto(q.l, 24), ig = [...c.e, ...c.r.filter(r => r.p)].filter(o => o !== q && o.l !== q.l && corto(o.l, 24) === K); if (!ig.length) return N[id] = s; const w = String(q.l).split(/\s+/); let i = 0; while (i < w.length && ig.some(o => { const z = String(o.l).split(/\s+/); return w.slice(0, i + 1).every((x, j) => x === z[j]); })) i++; while (i && /^(de|del|la|el|los|las|por|para|con|en|y|a|que|al)$/i.test(w[i - 1] || '')) i--; const r = w.slice(i).join(' ').replace(/^[\s:;,·—–-]+/, ''); return N[id] = r.length < 3 || !i ? corto(String(q.l).replace(/[:;,]/g, ' '), n + 10) : i > 1 ? corto(w.slice(0, 1).join(' '), 14) + '… ' + r.slice(0, n) : s; }
   const dec = (x, d) => { const a = Math.abs(x); return a >= 1e3 ? 0 : a >= 100 ? Math.min(d ?? 1, 1) : a >= 1 || !a ? Math.min(d ?? 2, 2) : Math.min(4, Math.max(2, d ?? 3)); };
   const fmt = (x, d) => typeof x !== 'number' ? (x === '' || x == null ? '–' : x.re !== undefined ? FXE.ctx(x) : String(x)) : !isFinite(x) ? '–' : Math.abs(x) >= 1e7 ? num(x / 1e6, 1) + ' M' : Math.abs(x) > 0 && Math.abs(x) < 1e-4 ? x.toExponential(2).replace('.', '.') : num(x, dec(x, d));
 
@@ -71,8 +73,8 @@ const ESCENARIO = (() => {
 
   /* ---- montaje ---- */
   function monta(c, div, api) {
-    const m = crea(c), { esc, R, SE } = m, Z = new Lienzo(div); let v, h, t = 0, asas = [], ar = null;
-    const span = q => { const [a, z] = CALC.rango(q, v[q.k]); return z - a; }, mueve = (q, x, fin) => { const [a, z] = [q.a ?? -Infinity, q.z ?? Infinity]; let n = Math.max(a, Math.min(z, x)); if (q.a === undefined && q.v >= 0) n = Math.max(0, n); const [ra, rz] = CALC.rango(q, v[q.k]), p = CALC.paso(q, ra, rz); n = +(Math.round(n / p) * p).toPrecision(9); api.pon(q.k, Math.max(a, Math.min(z, n)), 0, fin); };
+    const m = crea(c), { esc, R, SE } = m, Z = new Lienzo(div); let v, h, t = 0, asas = [], ar = null, us = null;
+    const span = q => { const [a, z] = CALC.rango(q, v[q.k]); return z - a; }, mueve = (q, x, fin) => { const [a, z] = [q.a ?? -Infinity, q.z ?? Infinity]; let n = Math.max(a, Math.min(z, x)); if (q.a === undefined && q.v >= 0) n = Math.max(0, n); const [ra, rz] = CALC.rango(q, v[q.k]), p = CALC.paso(q, ra, rz); n = +(Math.round(n / p) * p).toPrecision(9); api.pon(q.k, Math.max(a, Math.min(z, n)), fin); };
     Z.on = {
       dibuja: () => pinta(), baja(x, y) { let b = null, bd = 1e9; for (const a of asas) { const d = a.w ? (x > a.x - 6 && x < a.x + a.w + 6 && y > a.y - 6 && y < a.y + a.h + 6 ? 0 : 1e9) : Math.hypot(x - a.x, y - a.y) - (a.r || 26); if (d < bd && d <= 0) { bd = d; b = a; } } if (!b) return false; api.marca(); ar = { a: b, x, y, v0: v[b.q.k], s: span(b.q) }; m.ar = 1; return true; },
       mueve(x, y) { const a = ar.a, k = a.dir === 'y' ? -(y - ar.y) / (a.px || 160) : a.dir === '-x' ? -(x - ar.x) / (a.px || 220) : (x - ar.x) / (a.px || 220) + (a.dir === 'x' ? 0 : -(y - ar.y) / 400); mueve(a.q, ar.v0 + ar.s * k); }, suelta() { ar = null; m.ar = 0; APP.grupo = null; }, pasa(x, y) { const s = asas.some(a => a.w ? x > a.x && x < a.x + a.w && y > a.y && y < a.y + a.h : Math.hypot(x - a.x, y - a.y) < 22); Z.cv.style.cursor = s ? 'ew-resize' : 'default'; }
@@ -80,7 +82,8 @@ const ESCENARIO = (() => {
     function pinta() {
       if (!h) return; const { w, h: H, x } = Z; Z.limpia(); m.ch = []; m.as = []; asas = [];
       /* fondo: retícula tenue */
-      const libres = c.e.filter(e => !e.op && !e.ot && !Object.values(R).some(r => r.k === e.k) && !(esc.serie && SE[0] && SE[0].includes(e))), movil = w < 520, nt = Math.min(libres.length, movil ? 3 : Math.min(6, Math.floor(w / 150))), tira = nt ? 46 : 0, HH = H - tira;
+      if (!us) { us = new Set(Object.values(R).map(r => r.k)); try { m.w = w; m.h2 = H; esc.d(lapiz(x), m, t); [...m.ch, ...m.as].forEach(q => us.add(q.q.k)); } catch (er) { } m.ch = []; m.as = []; Z.limpia(); }
+      const libres = c.e.filter(e => !e.op && !e.ot && !us.has(e.k)), movil = w < 520, nt = Math.min(libres.length, movil ? 3 : Math.min(6, Math.floor(w / 150))), tira = nt ? 46 : 0, HH = H - tira;
       x.save(); x.strokeStyle = 'rgba(53,195,243,.055)'; x.lineWidth = 1; const pz = 34; x.beginPath(); for (let i = (w % pz) / 2; i < w; i += pz) { x.moveTo(i, 0); x.lineTo(i, HH); } for (let i = (HH % pz) / 2; i < HH; i += pz) { x.moveTo(0, i); x.lineTo(w, i); } x.stroke(); x.restore();
       m.w = w; m.h2 = HH; m.movil = movil;
       { const k = Math.min(w / 408, HH / 246), ox = (w - 400 * k) / 2, oy = (HH - 240 * k) / 2; x.save(); x.translate(ox, oy); x.scale(k, k); esc.d(lapiz(x), m, t); x.restore(); for (const q of [...m.ch, ...m.as]) { q.x = ox + q.x * k; q.y = oy + q.y * k; } }
@@ -90,12 +93,12 @@ const ESCENARIO = (() => {
     }
     function ficha(q, x, y, w, h2, ancla) {
       const e = c._esE[q.k], val0 = e ? v[q.k] : h.c[q.k], u = q.u && q.u !== '–' && q.u !== '—' ? ' ' + q.u : ''; if (e) { Z.R(x, y, w, h2, ar && ar.a.q.k === q.k ? 'rgba(53,195,243,.26)' : 'rgba(6,24,32,.9)', 'rgba(53,195,243,.65)', 1, 4); asas.push({ q, x, y, w, h: h2, dir: 'x' }); } else Z.R(x, y, w, h2, 'rgba(0,0,0,.72)', null, 1, 4);
-      const X = Z.x; X.save(); X.beginPath(); X.rect(x, y, w, h2); X.clip(); const s = fmt(val0, q.d); X.font = FNT(14.5, 600); let ws = X.measureText(s).width, z = 14.5; if (ws > w - 14) { z = Math.max(11, 14.5 * (w - 14) / ws); X.font = FNT(z, 600); ws = X.measureText(s).width; } X.font = FNT(11); let n = corto(q.l, 40); while (X.measureText(n).width > w - 12 && n.length > 4) n = n.replace(/…$/, '').slice(0, -2).trimEnd() + '…'; Z.T(n, x + 7, y + 12, { z: 11, c: '#a8b0b8' }); Z.T(s, x + 7, y + h2 - 12, { z, w: 600, c: e ? '#fff' : COL.a2 }); if (u && ws + X.measureText(u).width < w - 10) { X.font = FNT(11); if (ws + X.measureText(u).width < w - 14) Z.T(u, x + 7 + ws, y + h2 - 11.5, { z: 11, c: '#a8b0b8' }); } X.restore();
+      const X = Z.x; X.save(); X.beginPath(); X.rect(x, y, w, h2); X.clip(); const s = e ? fmt(val0).replace(/(\.\d*?)0+(?=$| M)/, '$1').replace(/\.(?=$| M)/, '') : fmt(val0, q.d); X.font = FNT(14.5, 600); let ws = X.measureText(s).width, z = 14.5; if (ws > w - 14) { z = Math.max(11, 14.5 * (w - 14) / ws); X.font = FNT(z, 600); ws = X.measureText(s).width; } X.font = FNT(11); let n = w > 260 ? corto(q.l, 80) : nombre(c, q); while (X.measureText(n).width > w - 12 && n.length > 4) n = n.replace(/…$/, '').slice(0, -2).trimEnd() + '…'; Z.T(n, x + 7, y + 12, { z: 11, c: '#a8b0b8' }); Z.T(s, x + 7, y + h2 - 12, { z, w: 600, c: e ? '#fff' : COL.a2 }); if (u && ws + X.measureText(u).width < w - 10) { X.font = FNT(11); if (ws + X.measureText(u).width < w - 14) Z.T(u, x + 7 + ws, y + h2 - 11.5, { z: 11, c: '#a8b0b8' }); } X.restore();
     }
     function rotulos(w, H) {
-      const puestos = [], mx = w < 420 ? 6 : w < 700 ? 8 : 12, X = Z.x;
-      for (const c0 of m.ch.slice(0, mx)) {
-        const q = c0.q; X.font = FNT(11); const an = Math.min(w < 420 ? 118 : 168, Math.max(78, X.measureText(corto(q.l, 40)).width + 16, (X.font = FNT(14.5, 600), X.measureText(fmt(c._esE[q.k] ? v[q.k] : h.c[q.k], q.d)).width) + (q.u ? q.u.length * 6 + 6 : 0) + 18)), al = 38; let x = c0.al === 'd' ? c0.x : c0.al === 'i' ? c0.x - an : c0.x - an / 2, y = c0.y - al / 2; x = cl(x, 4, w - an - 4); y = cl(y, 3, H - al - 3);
+      const puestos = m.as.map(a => ({ x: a.x - 10, y: a.y - 10, w: 20, h: 20 })), mx = w < 420 ? 6 : w < 700 ? 8 : 12, X = Z.x;
+      const ya = new Set(); for (const c0 of m.ch.filter(q => !ya.has(q.q.k) && ya.add(q.q.k)).slice(0, mx)) {
+        const q = c0.q; X.font = FNT(11); const an = Math.min(w < 420 ? 118 : w < 640 ? 160 : 214, Math.max(78, X.measureText(nombre(c, q)).width + 16, (X.font = FNT(14.5, 600), X.measureText((c._esE[q.k] ? fmt(v[q.k]) : fmt(h.c[q.k], q.d))).width) + (q.u ? q.u.length * 6 + 6 : 0) + 18)), al = 38; let x = c0.al === 'd' ? c0.x : c0.al === 'i' ? c0.x - an : c0.x - an / 2, y = c0.y - al / 2; x = cl(x, 4, w - an - 4); y = cl(y, 3, H - al - 3);
         const choca = (a, b) => puestos.some(p => a < p.x + p.w + 4 && a + an + 4 > p.x && b < p.y + p.h + 3 && b + al + 3 > p.y); let mejor = null;
         if (choca(x, y)) { for (let r = 1; r < 12 && !mejor; r++) for (const [dx, dy] of [[0, 1], [0, -1], [.45, 0], [-.45, 0], [.45, 1], [-.45, 1], [.45, -1], [-.45, -1]]) { const a = cl(x + dx * r * 34, 4, w - an - 4), b = cl(y + dy * r * 21, 3, H - al - 3); if (!choca(a, b)) { mejor = [a, b]; break; } } if (!mejor) continue; [x, y] = mejor; }
         puestos.push({ x, y, w: an, h: al }); const cx = cl(c0.x, x, x + an), cy = cl(c0.y, y, y + al); if (Math.hypot(cx - c0.x, cy - c0.y) > 6) Z.L([[c0.x, c0.y], [cx, cy]], 'rgba(165,233,255,.4)', 1, [2, 3]); ficha(q, x, y, an, al);
@@ -103,5 +106,5 @@ const ESCENARIO = (() => {
     }
     return { pinta(a, b) { v = a; h = b; m.pon(a, b); m.vivo = false; pinta(); m.vivo = true; }, anima(dt) { t += dt; pinta(); }, foto() { pinta(); return Z.foto(); }, fin: () => Z.fin(), m, Z };
   }
-  return { monta, crea, mini, liga, series, lapiz, corto, fmt };
+  return { nombre, monta, crea, mini, liga, series, lapiz, corto, fmt };
 })();
