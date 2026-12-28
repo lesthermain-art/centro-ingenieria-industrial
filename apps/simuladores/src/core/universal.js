@@ -21,7 +21,7 @@ const UNI = (() => {
     const pr = salidas(c).filter(r => r.p).sort((a, b) => a.p - b.p), cl = [...new Set([kr, ...pr, ...salidas(c)])].filter(Boolean).slice(0, 4), num2 = numericas(c);
     const s = {
       id, uni: c, cel, lento, lib: l, cod, n: c.n, d: c.d || c.b, campos, abiertos: 3, claves: cl.map(r => r.k), kr, vistas: ['Dibujo', ...(c.mo && c.esc !== 't_grafica' ? ['Gráfica'] : []), ...(lento ? [] : [...(kr && num2.length ? ['Curva', 'Sensibilidad'] : []), ...(kr && num2.length > 1 ? ['Mapa'] : []), ...(kr && num2.length ? ['Riesgo'] : [])])],
-      acciones: lento ? [] : [...(c.s.length && num2.length ? [['cumple', 'Llévame a cumplir']] : []), ...(kr && num2.length ? [['meta', 'Buscar una meta']] : [])],
+      acciones: lento ? [] : [...(c.s.length && num2.length ? [['cumple', c.mo ? 'Cumplir' : 'Llévame a cumplir']] : []), ...(kr && num2.length ? [['meta', c.mo ? 'Meta' : 'Buscar una meta']] : [])],
       calc(v) {
         const q = CALC.corre(c, v), filas = []; const mete = r => { const x = q.c[r.k]; filas.push({ k: r.k, l: r.l, u: r.u, mano: r.m, v: x && x.re !== undefined ? FXE.ctx(x) : x, d: r.d ?? 2, fu: r.x, p: r.p }); };
         const A = c.r.filter(r => !r.h && r.p), B = c.r.filter(r => !r.h && !r.p); if (A.length) { filas.push({ g: 'Resultados' }); A.sort((a, b) => a.p - b.p).forEach(mete); } if (B.length) { filas.push({ g: A.length ? 'Desarrollo del cálculo' : 'Resultados' }); B.forEach(mete); }
@@ -110,7 +110,7 @@ const UNI = (() => {
     function vacio(t) { Z.T(t, Z.w / 2, Z.h / 2, { al: 'center', c: COL.t2, z: 15 }); esc0 = null; }
     Z.on = {
       dibuja: () => pide(), baja(x, y) { if (act === 'Sensibilidad') { const q = dat && dat.z && dat.z.find(q => y >= q[0] && y < q[1]); if (q) { est.x = q[2]; document.querySelector('[data-vi="Curva"]').click(); } return false; } if (!esc0 || act === 'Riesgo' || y < 0) return false; api.marca(); ar = 1; Z.on.mueve(x, y); return true; },
-      mueve(x, y) { if (!ar || !esc0) return; const pon = (e, q, a, z) => { const p = CALC.paso(e, a, z), n = acota(e, +(Math.round(q / p) * p).toPrecision(9)); api.pon(e.k, n); }; if (act === 'Curva') pon(en(est.x), Math.max(dat.a, Math.min(dat.z, esc0.ix(x))), dat.a, dat.z); else if (act === 'Mapa') { const f = Math.max(0, Math.min(1, (x - esc0.X0) / esc0.W)), g = Math.max(0, Math.min(1, (esc0.Y0 - y) / esc0.H)); APP.grupo = 'm'; pon(en(est.x), dat.ax + (dat.az - dat.ax) * f, dat.ax, dat.az); pon(en(est.y2), dat.bx + (dat.bz - dat.bx) * g, dat.bx, dat.bz); } }, suelta() { ar = 0; APP.grupo = null; }
+      mueve(x, y) { if (!ar || !esc0) return; const pon = (e, q, a, z) => { const p = CALC.paso(e, a, z), n = acota(e, +(Math.round(q / p) * p).toPrecision(9)); api.pon(e.k, n); }; if (act === 'Curva') pon(en(est.x), Math.max(dat.a, Math.min(dat.z, esc0.ix(x))), dat.a, dat.z); else if (act === 'Mapa') { const f = Math.max(0, Math.min(1, (x - esc0.X0) / esc0.W)), g = Math.max(0, Math.min(1, (esc0.Y0 - y) / esc0.H)); APP.grupo = '·mapa'; pon(en(est.x), dat.ax + (dat.az - dat.ax) * f, dat.ax, dat.az); pon(en(est.y2), dat.bx + (dat.bz - dat.bx) * g, dat.bx, dat.bz); } }, suelta() { ar = 0; APP.grupo = null; }
     };
     return {
       pinta(a, b, vi) { v = a; h = b; if (vi !== act) { act = vi || 'Dibujo'; capa.hidden = esD(); if (c.mo && esD()) D.escena(act === 'Gráfica' ? 't_grafica' : c.esc); sello = ''; dat = null; if (!capa.hidden) { mando(); Z.mide(); } } D.pinta(a, b); pide(); },
