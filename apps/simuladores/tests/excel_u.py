@@ -26,7 +26,7 @@ for i,e in E.items():
     except Exception as x:print(i,'NO ABRE',x);mal+=1;continue
     F=[(x[1].value,x[2].value) for x in w.iter_rows()];ini=next(j for j,x in enumerate(F) if x[0]=='Resultados');F=F[ini:];vi=next((j for j,x in enumerate(F) if x[0]=='Verificaciones'),len(F));R={}
     for l,g in F[:vi]:R.setdefault(str(l),[]).append(g)
-    S=[g for l,g in F[vi+2:] if l and not str(l).startswith('Las filas con')];m=[]
+    S=[g for l,g in F[vi+2:]];m=[]
     for q,l,v in e:
         n+=1
         if q[0]=='#':g=S[int(q[1:])] if int(q[1:])<len(S) else 'FALTA'

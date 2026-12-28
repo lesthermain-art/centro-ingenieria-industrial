@@ -2,12 +2,16 @@
 const XLSU = (() => {
   const X = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), COLU = i => { let s = ''; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
   const esId = (k, s) => /^[A-Za-zÁ-úñ_Α-ω]/.test(k) && s !== '(' && k !== 'TRUE' && k !== 'FALSE';
+  /* tasas de retorno: si la búsqueda no encuentra solución con el punto de partida normal, prueba otros */
+  function tasas(x) { for (const [f, n] of [['IRR', 1], ['RATE', 4]]) { let i = -1; while ((i = x.indexOf(f + '(', i + 1)) >= 0) { if (/[A-Z]/.test(x[i - 1] || '')) continue; let p = 1, j = i + f.length + 1, a = [], q = j, ll = 0; for (; p; j++) { const k = x[j]; if (k === '(') p++; else if (k === ')') { if (!--p) a.push(x.slice(q, j)); } else if (k === '{') ll++; else if (k === '}') ll--; else if (k === ',' && p === 1 && !ll) { a.push(x.slice(q, j)); q = j + 1; } } if (a.length > n) continue; const b = a.concat(f === 'RATE' ? Array(4 - a.length).fill('0').concat('0') : []).join(','), r = [.5, 1.5, 4, -.3].reduceRight((z, g) => z ? `IFERROR(${f}(${b},${g}),${z})` : `${f}(${b},${g})`, ''), y = `IFERROR(${f}(${a.join(',')}),${r})`; x = x.slice(0, i) + y + x.slice(j); i += y.length; } } return x; }
   function modelo(sim, v, h) {
     const c = sim.uni, usados = new Map(), ocup = new Set(['listo_']);
     /* Excel no distingue mayúsculas en los nombres: si dos variables chocan, la segunda lleva número */
     const nom = k => { if (usados.has(k)) return usados.get(k); let n = k + '_', i = 2; while (ocup.has(n.toLowerCase())) n = k + '_' + i++ + '_'; ocup.add(n.toLowerCase()); usados.set(k, n); return n; };
+    /* un resultado en blanco debe dejar en blanco lo que depende de él: «+0» lo convierte en error en vez de compararlo como texto */
+    const numR = new Set(c.r.filter(r => typeof h.c[r.k] === 'number' || h.c[r.k] === '' && !r.t).map(r => r.k)), AR = new Set(['+', '-', '*', '/', '^']), CMP = new Set(['=', '<>', '<', '>', '<=', '>=']);
     const tabs = new Set(), cols = c.tab ? new Set(c.tab.col.map(q => q.k)) : new Set();
-    const fx = (x, fila) => { const t = FXE.tokens(x); let o = ''; for (let i = 0; i < t.length; i++) { const k = t[i]; if (!esId(k, t[i + 1])) { o += k; continue; } if (/^TAB_/.test(k)) tabs.add(k); if (t[i + 1] === ':' && t[i + 2]) { o += `@@${k}:${t[i + 2]}@@`; i += 2; continue; } o += fila && cols.has(k) ? fila(k) : nom(k); } return o; };
+    const fx = (x, fila) => { const t = FXE.tokens(x); let o = ''; for (let i = 0; i < t.length; i++) { const k = t[i]; if (!esId(k, t[i + 1])) { o += k; continue; } if (/^TAB_/.test(k)) tabs.add(k); if (t[i + 1] === ':' && t[i + 2]) { o += `@@${k}:${t[i + 2]}@@`; i += 2; continue; } o += fila && cols.has(k) ? fila(k) : numR.has(k) && !AR.has(t[i - 1]) && !AR.has(t[i + 1]) && !(/^"/.test(t[i + 2] || '') && CMP.has(t[i + 1])) && !(/^"/.test(t[i - 2] || '') && CMP.has(t[i - 1])) ? `(${nom(k)}+0)` : nom(k); } return tasas(o); };
     const D = [], pon = (a, b, x) => { (D[a] = D[a] || [])[b] = x; }, names = []; let col = 0; const ref = (a, b) => `Datos!$${COLU(a)}$${b}`, celda = {};
     const listas = {};
     for (const e of c.e) {

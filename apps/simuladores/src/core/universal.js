@@ -4,7 +4,7 @@ const formulaHTML = s => esc(String(s ?? '')).replace(/&#60;(\/?)(sub|sup)&#62;/
 const UNI = (() => {
   const LIB = {}, HECHOS = {}, num1 = x => typeof x === 'number' && isFinite(x);
   function libro(l) { if (!LIB[l]) { const J = JSON.parse(document.getElementById('d-' + l).textContent); Object.assign(FXE.tablas, J.T); LIB[l] = Object.fromEntries(J.c.map(c => [c.c, c])); } return LIB[l]; }
-  function calc(l, cod) { const c = libro(l)[cod]; if (c && !c.esc) { c.esc = escenaDe(l, cod); c.lib = l; } return c; }
+  function calc(l, cod) { const c = libro(l)[cod]; if (c && !c.esc) { const j = AJUSTE[l + ' ' + cod] || []; c.esc = j[0] || escenaDe(l, cod); c.lig = j[1]; c.lib = l; } return c; }
   const numericas = c => c.e.filter(e => !e.op && !e.ot), salidas = c => c.r.filter(r => !r.t && !r.h);
   function clave(c) { const r = c.r[c.p]; return r && !r.t && !r.h ? r : salidas(c).sort((a, b) => (a.p || 99) - (b.p || 99))[0]; }
   const E = { ok: 'Cumple', re: 'Revisar', no: 'No cumple' };
@@ -54,6 +54,8 @@ const UNI = (() => {
     return mejor ? mejor.x : null;
   }
 
+  /* escala vertical útil: si la curva se dispara cerca de un extremo, no deja plano todo lo demás */
+  function escala(ys, y) { const o = ys.filter(num1).sort((a, b) => a - b), n = o.length, q = p => o[Math.min(n - 1, Math.max(0, Math.round(p * (n - 1))))]; let a = o[0], b = o[n - 1]; const c = q(.12), d = q(.88), r = (d - c) || Math.abs(d) || 1; if (b - d > 3 * r) b = d + 1.2 * r; if (c - a > 3 * r) a = c - 1.2 * r; if (num1(y)) { a = Math.min(a, y); b = Math.max(b, y); } return [a, b]; }
   /* ---- vistas ---- */
   function vista(s, div, api) {
     const c = s.uni, D = ESCENARIO.monta(c, div, api), capa = document.createElement('div'); capa.className = 'analisis'; capa.hidden = true; capa.innerHTML = '<div class="mando"></div><div class="graf"></div>'; div.append(capa);
@@ -71,7 +73,7 @@ const UNI = (() => {
     function curva() {
       const e = en(est.x), kr = KR(), f = firma([e.k]); if (f !== sello || !dat || !(v[e.k] >= dat.a && v[e.k] <= dat.z)) { sello = f; const [a, z] = CALC.rango(e, v[e.k]), p = puntos(c, v, e, kr.k, 110, a, z), g = CALC.valores(c), pg = puntos(c, { ...g }, e, kr.k, 60, a, z), b = []; if (c.s.length) for (let i = 0; i < 60; i++) { const x = a + (z - a) * (i + .5) / 60; b.push(peor({ sem: CALC.corre(c, { ...v, [e.k]: e.i ? Math.round(x) : x }).sem })); } dat = { a, z, p, pg, b }; }
       const { w, h: H } = Z; Z.limpia(); const L = [{ ...dat.pg, c: 'rgba(168,176,184,.5)', g: 1.5, d: [5, 4], n: 'Valores guía' }, { ...dat.p, c: COL.a, g: 3, rel: 'rgba(53,195,243,.10)', n: 'Tus datos' }].filter(q => q.y.some(num1)); if (!L.length) return vacio('Este dato no mueve el resultado');
-      const ys = L.flatMap(q => q.y).filter(num1), y0 = Math.min(...ys), y1 = Math.max(...ys), am = (y1 - y0) || Math.abs(y1) || 1; esc0 = Z.graf(4, 4, w - 12, H - (dat.b.length ? 22 : 6), { t: w > 560 ? rot(kr) : '', xl: rot(e), s: L, ml: 64, rx: [dat.a, dat.z], ry: [y0 >= 0 && y0 < am * .8 ? 0 : y0 - am * .08, y1 + am * .12] });
+      const [y0, y1] = escala(L.flatMap(q => q.y).filter(num1), CALC.uno(c, v, kr.k)), am = (y1 - y0) || Math.abs(y1) || 1; esc0 = Z.graf(4, 4, w - 12, H - (dat.b.length ? 22 : 6), { t: w > 560 ? rot(kr) : '', xl: rot(e), s: L, ml: 64, rx: [dat.a, dat.z], ry: [y0 >= 0 && y0 < am * .8 ? 0 : y0 - am * .08, y1 + am * .12] });
       if (dat.b.length) { const q = esc0.W / dat.b.length; dat.b.forEach((b, i) => Z.R(esc0.X0 + i * q, H - 14, q + .6, 7, COLE[b])); }
       const x = v[e.k], y = CALC.uno(c, v, kr.k); if (num1(y)) { const px = esc0.fx(x), py = esc0.fy(y); Z.L([[px, esc0.Y0], [px, py]], COL.rev, 1.5, [4, 3]); Z.L([[esc0.X0, py], [px, py]], COL.rev, 1.5, [4, 3]); Z.C(px, py, 16, 'rgba(255,192,97,.25)'); Z.C(px, py, 8, '#000', COL.rev, 3); Z.T(F(y, kr.d) + ' ' + (kr.u || ''), px, py - 26, { z: 16, w: 600, al: 'center', c: '#fff', f: 'rgba(0,0,0,.75)', dentro: 1 }); Z.T(F0(x) + ' ' + (e.u || ''), px, esc0.Y0 - 12, { z: 13, w: 600, al: 'center', c: COL.rev, f: 'rgba(0,0,0,.75)', dentro: 1 }); }
     }
@@ -113,5 +115,5 @@ const UNI = (() => {
     const p = () => { const x = CALC.uno(s.uni, v, $('#g1').value); $('#g2').value = num1(x) ? +x.toPrecision(5) : ''; }; p(); $('#g1').onchange = p;
     D.onclose = () => { if (D.returnValue !== 'si') return; const y = parseFloat($('#g2').value), kr = $('#g1').value, ke = $('#g3').value; if (!isFinite(y)) return APP.toast('Escribe la meta como número'); const x = meta(s, v, kr, ke, y), e = s.uni.e.find(q => q.k === ke); if (x === null) return APP.toast('Ese dato solo no alcanza la meta. Prueba con otro.'); APP.marca(); APP.v = { ...v, [ke]: e.i ? x : +x.toPrecision(9) }; APP.campos(); APP.calcula(); APP.toast(`${ESCENARIO.corto(e.l, 40)}: ${ESCENARIO.fmt(x)}${e.u ? ' ' + e.u : ''}`); }; D.returnValue = ''; D.showModal();
   }
-  return { sim, calc, libro, cumple, meta, influye, clave, salidas, numericas, HECHOS };
+  return { escala, sim, calc, libro, cumple, meta, influye, clave, salidas, numericas, HECHOS };
 })();
