@@ -2,7 +2,7 @@
    Sin internet las plantillas van dentro del archivo; en el enlace se bajan una por una de la carpeta xl. */
 const XLT = (() => {
   let img = null; const memo = {};
-  const trae = async n => { const d = document.getElementById('xl-' + n); if (d) return JSON.parse(d.textContent); const r = await fetch('xl/' + n + '.json'); if (!r.ok) throw Error('sin plantilla ' + n); return r.json(); };
+  const trae = async n => { const d = document.getElementById('xl-' + n); if (d) return JSON.parse(d.textContent); const j = (window.XLG || {})[n], a = j === undefined ? n : 'g' + String(j).padStart(2, '0'), r = await fetch('xl/' + a + '.json'); if (!r.ok) throw Error('sin plantilla ' + n); const w = await r.json(); return j === undefined ? w : w[n]; };
   function valores(c, v, paq) {
     const o = {}, pon = (k, x) => { if (k in paq.c) o[k] = x; }; let n = 0;
     for (const e of c.e) { let x = v[e.k]; x = e.op ? x === '' || x == null ? '' : e.op[x - 1] ?? '' : x === '' || x == null ? '' : e.fe ? APP.iso(x) : String(x); if (c.mo === 'hoja') { pon('@' + e.k, x); pon('i_' + e.k, x); } else { const m = /^(rn|cn):(.+)$/.exec(e.k), g = /^(.+)_x:(\d+):(\d+)$/.exec(e.k); pon(JSON.stringify(m ? { [m[1]]: m[2] } : g ? { gx: `${g[1]}:${g[2]}:${g[3]}` } : e.rj !== undefined ? { gc: e.k } : { s: e.k }), x); } }

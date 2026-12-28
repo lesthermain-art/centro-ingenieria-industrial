@@ -1,5 +1,5 @@
 """Arma los simuladores en un solo HTML sin conexión. Uso: python3 tools/build.py"""
-import os
+import shutil, json, os
 AQ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 L = lambda p: open(os.path.join(AQ, p), encoding='utf-8').read()
 SIMS = ['nave', 'viga', 'armadura', 'sismo', 'tuberia', 'bombeo', 'linea', 'bodega', 'planta', 'inventario', 'plc', 'pid']
@@ -17,9 +17,10 @@ html = '''<!DOCTYPE html>
 </script></body></html>
 '''
 # sin internet: un solo archivo con las plantillas de Excel adentro; en el enlace: página y carpeta xl
-XL = sorted(os.listdir(AQ + '/datos/xl')); os.makedirs(AQ + '/dist/web/xl', exist_ok=True)
+XL = sorted(os.listdir(AQ + '/datos/xl')); shutil.rmtree(AQ + '/dist/web', ignore_errors=True); os.makedirs(AQ + '/dist/web/xl')
 plan = ''.join('<script type="application/json" id="xl-%s">%s</script>\n' % (n, L(p).replace('</', '<\\/')) for n, p in [(f[:-5], 'datos/xl/' + f) for f in XL] + [('imagenes', 'datos/xl_img.json')])
 i = html.rindex('<script>\n{ const h'); W = lambda p, t: open(AQ + '/dist/' + p, 'w', encoding='utf-8').write(t)
-W('SIMULADORES_INGENIERIA.html', html[:i] + plan + html[i:]); W('web/index.html', html); W('web/xl/imagenes.json', L('datos/xl_img.json'))
-for f in XL: W('web/xl/' + f, L('datos/xl/' + f))
-print(len(html) // 1024, 'KB en el enlace;', (len(html) + len(plan)) // 1024, 'KB sin internet;', len(XL), 'plantillas')
+G = [XL[a:a + 15] for a in range(0, len(XL), 15)]; ind = '<script>window.XLG=' + json.dumps({f[:-5]: j for j, g in enumerate(G) for f in g}, separators=(',', ':')) + '</script>\n'
+W('SIMULADORES_INGENIERIA.html', html[:i] + plan + html[i:]); W('web/index.html', html[:i] + ind + html[i:]); W('web/xl/imagenes.json', L('datos/xl_img.json'))
+for j, g in enumerate(G): W('web/xl/g%02d.json' % j, '{' + ','.join('"%s":%s' % (f[:-5], L('datos/xl/' + f)) for f in g) + '}')
+print(len(html) // 1024, 'KB en el enlace;', (len(html) + len(plan)) // 1024, 'KB sin internet;', len(XL), 'plantillas en', len(G), 'grupos')
