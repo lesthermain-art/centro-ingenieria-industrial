@@ -8,7 +8,7 @@ hay = [s for s in SIMS if os.path.exists(os.path.join(AQ, 'src/sims', s + '.js')
 html = '''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Simuladores de ingeniería</title>
-<meta name="claude:search" content="Simuladores interactivos de ingeniería: nave industrial en 3D, vigas, armaduras, sismo, tuberías, bombeo, línea de producción, bodega, distribución de planta, inventario, PLC y lazo PID. Se mueven los datos y el diseño responde al instante, con revisiones, informe PDF y Excel con fórmulas. Fondo negro con celeste y un menú en forma de reactor.">
+<meta name="claude:search" content="Mil cincuenta simuladores interactivos de ingeniería industrial: uno por cada calculadora de los libros (física, electricidad, bombeo, mantenimiento, producción, calidad, seguridad, logística, finanzas, proyectos) y doce sistemas completos como nave industrial en 3D, bodega, PLC y PID. Se arrastran los datos sobre el dibujo y todo responde al instante, con curvas, riesgo, informe PDF y Excel con fórmulas. Fondo negro con celeste y menú en forma de reactor.">
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>''' + L('datos/letras.css') + L('src/estilo.css') + '''</style></head>
 <body><div id="app"><p style="padding:24px">Abriendo los simuladores…</p></div><dialog id="dlg"></dialog>
