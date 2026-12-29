@@ -5,8 +5,8 @@ const g = vm.createContext({ console, structuredClone }); vm.runInContext(['func
 let sem = 12345; const az = () => (sem = (sem * 1103515245 + 12345) % 2147483648) / 2147483648;
 const igual = (a, b) => { const v = x => x === '' || x === null || x === undefined || x === '—' || x === false && 0; if (v(a) && v(b)) return true; if (typeof a === 'number' && typeof b === 'number') return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)); if (a && a.re !== undefined) return Math.abs(a.re - b.re) + Math.abs(a.im - b.im) < 1e-9; const q = s => String(s).replace(/["”]/g, '″'); return q(a) === q(b); };
 const EST = { ok: 'CUMPLE', warn: 'REVISAR', bad: 'NO CUMPLE', na: '' }; let casos = 0, vals = 0, dif = [], tot = 0, blancos = 0, estricto = 0, tir = 0;
-for (const f of fs.readdirSync(R + '/datos/calc').filter(f => /^l(0[2-9]|1\d|22)\.json$/.test(f) && (!SOLO || f.startsWith(SOLO)))) {
-  const lib = f.slice(0, 3), P = JSON.parse(fs.readFileSync(R + '/datos/calc/' + f)), O = JSON.parse(fs.readFileSync(path.join(D, lib + '.json'))), M = require(path.join(D, 'motores', (lib === 'l22' ? 'l12' : lib) + '.js')); Object.assign(FXE.tablas, P.T); if (O.tables && lib !== 'l03') Object.assign(M.TABLES, O.tables);
+for (const f of fs.readdirSync(R + '/datos/calc').filter(f => /^(l0[2-9]|l1\d|[a-z]2\d)\.json$/.test(f) && (!SOLO || f.startsWith(SOLO)))) {
+  const lib = f.slice(0, 3), P = JSON.parse(fs.readFileSync(R + '/datos/calc/' + f)), O = JSON.parse(fs.readFileSync(path.join(D, lib + '.json'))), M = require(path.join(D, 'motores', (lib[1] === '2' ? 'l12' : lib) + '.js')); Object.assign(FXE.tablas, P.T); if (O.tables && lib !== 'l03') Object.assign(M.TABLES, O.tables);
   for (const c of P.c) {
     const o = O.calcs.find(x => x.code === c.c && x.kind !== 'mx'); tot++; let malo = null; const id = (x, i) => x.o || x.k;
     const orig = lib === 'l02' ? (o.ins.map(i => i.id)) : lib === 'l03' ? o.ins.map(i => i.id) : o.inputs.map(i => i.v);

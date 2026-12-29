@@ -1,4 +1,5 @@
 /* Convierte las calculadoras de los libros a la estructura única de los simuladores. Uso: node tools/convierte.js <carpeta 3_DATOS_EJECUTABLES> <l22.html>
+   Una sola biblioteca (por ejemplo un libro nuevo): node tools/convierte.js <carpeta de trabajo> <página.html> <clave de 3 letras>
    Cada fórmula queda escrita una sola vez en sintaxis de Excel; tests/paridad.js la compara con el motor original. */
 const fs = require('fs'), path = require('path'), D = process.argv[2], SAL = path.join(__dirname, '../datos/calc');
 const lee = k => JSON.parse(fs.readFileSync(path.join(D, k + '.json'), 'utf8'));
@@ -107,11 +108,12 @@ function comun(lib, c, TAB) {
   for (const t of K.tablas) (sal[lib] = sal[lib] || { c: [], T: {} }).T['TAB_' + t] = TAB[t].rows; for (const i of c.inputs) if (i.seltab) (sal[lib] = sal[lib] || { c: [], T: {} }).T['TAB_' + i.seltab] = TAB[i.seltab].rows;
   cierra(lib, { c: c.code, n: lim(c.name), d: lim(c.para), b: lim(c.base), f: c.forms.map(x => lim(Array.isArray(x) ? x.join('. ') : x)), w: c.donde, sec: lim(c.sec), ar: lim(c.area_t), te: lim(c.tema_t), e, r, s });
 }
-for (const lib of ['l04', 'l05', 'l06', 'l07', 'l08', 'l09', 'l10', 'l11', 'l12', 'l14', 'l15', 'l16', 'l18', 'l19', 'l13', 'l17']) { const P = lee(lib); for (const c of P.calcs) { if (c.kind === 'mx') continue; try { comun(lib, c, P.tables || {}); } catch (e) { aviso(lib, c.code, e); } } }
-if (process.argv[3]) { const h = fs.readFileSync(process.argv[3], 'utf8'), i = h.indexOf('var DATA = ') < 0 ? h.indexOf('var DATA=') + 9 : h.indexOf('var DATA = ') + 11, P = JSON.parse(h.slice(i, h.indexOf('\n', i)).replace(/;\s*$/, '')); fs.writeFileSync(path.join(D, 'l22.json'), JSON.stringify(P)); for (const c of P.calcs) try { comun('l22', c, P.tables || {}); } catch (e) { aviso('l22', c.code, e); } }
+const UNA = process.argv[4] || '';
+if (!UNA) for (const lib of ['l04', 'l05', 'l06', 'l07', 'l08', 'l09', 'l10', 'l11', 'l12', 'l14', 'l15', 'l16', 'l18', 'l19', 'l13', 'l17']) { const P = lee(lib); for (const c of P.calcs) { if (c.kind === 'mx') continue; try { comun(lib, c, P.tables || {}); } catch (e) { aviso(lib, c.code, e); } } }
+if (process.argv[3]) { const h = fs.readFileSync(process.argv[3], 'utf8'), i = h.indexOf('var DATA = ') < 0 ? h.indexOf('var DATA=') + 9 : h.indexOf('var DATA = ') + 11, P = JSON.parse(h.slice(i, h.indexOf('\n', i)).replace(/;\s*$/, '')); fs.writeFileSync(path.join(D, (UNA || 'l22') + '.json'), JSON.stringify(P)); for (const c of P.calcs) try { comun(UNA || 'l22', c, P.tables || {}); } catch (e) { aviso(UNA || 'l22', c.code, e); } }
 
 /* ---------- Libro 3 ---------- */
-{ const P = lee('l03'), T = require(path.join(D, 'motores/l03.js')).TABLES;
+if (!UNA) { const P = lee('l03'), T = require(path.join(D, 'motores/l03.js')).TABLES;
   for (const c of P.calcs) try {
     const L = [...c.aux, ...c.outs], M = nombres([...c.ins.map(i => i.id), ...L.map(i => i.id)]), K = { v: k => { if (!(k in M)) throw Error('sin variable ' + k); return ['v', M[k]]; }, txt: new Set(L.filter(i => i.dec == null || i.txt).map(i => M[i.id])), tablas: new Set(), orden: [...c.ins, ...L].map(i => M[i.id]), T };
     const G3 = { 'EL-10': { nf: 0, I: 180, L: 120, c1: '2/0 AWG', c2: '4/0 AWG', h: 4500, ce: 1.15, inv: 14000 }, 'EL-17': { rho: 100, L: 2.44, d: 15.9, n: 3, s: 4.88 }, 'EL-29': { Voc: 51.2, Vmp: 43, b: -0.27, g: -0.34, Tmin: 8, Tc: 68, Vmx: 1000, Vlo: 200, Vhi: 850 } };
@@ -122,7 +124,7 @@ if (process.argv[3]) { const h = fs.readFileSync(process.argv[3], 'utf8'), i = h
 }
 
 /* ---------- Libro 2 ---------- */
-{ const P = lee('l02');
+if (!UNA) { const P = lee('l02');
   for (const c of P.calcs) if (c.code !== 'R-01') try { /* R-01 es el simulador de vigas */
     const L = [...(c.aux || []), ...c.outs], cols = c.table ? c.table.cols : [], ids = [...c.ins.map(i => i.id), ...L.map(i => i.id), ...cols.map(i => 't:' + i.key)], M = nombres(ids), tx = c.ins.filter(i => i.k !== 'num' && i.opts.some(o => typeof o[1] === 'string')).map(i => i.id);
     const K = { NT: P.NT, lbl: new Set(), v: k => { if (k.endsWith('@')) return ['v', M[k.slice(0, -1)] + '_txt']; if (!(k in M)) throw Error('sin variable ' + k); return ['v', M[k]]; }, txt: new Set([...tx, ...L.filter(i => i.dec == null).map(i => i.id)].map(k => M[k])), tablas: new Set(), orden: [] }, X = f => FXs(arb2(f, K), K);
