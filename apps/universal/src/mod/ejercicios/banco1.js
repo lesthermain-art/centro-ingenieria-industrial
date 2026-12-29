@@ -25,9 +25,9 @@
         P('Costo total de planilla', 'C_T = T + C_P', 'C_T = ' + F(T, 2) + ' + ' + F(C, 2), CT, 'Q', 2)] };
   } });
   add({ id: 'b01-isr', c: 'b01', tema: 'Impuestos (Guatemala)', t: 'ISR anual de un asalariado', dif: 2, gen: function (r) {
-    var S = r.n(9000, 30000, 500), RB = S * 14, EX = 2 * S, D = 51024, IG = S * 12 * 0.0483, RI = Math.max(RB - EX - D - IG, 0);
+    var S = r.n(9000, 30000, 500), RB = S * 14, EX = 2 * S, D = 54869.52, IG = S * 12 * 0.0483, RI = Math.max(RB - EX - D - IG, 0);
     var ISR = RI <= 300000 ? RI * 0.05 : 15000 + (RI - 300000) * 0.07;
-    return { enun: 'Un ingeniero de planta gana ' + Q(S) + ' mensuales y recibe aguinaldo y bono 14 de un salario cada uno. Calcule la renta imponible y el ISR anual del régimen de asalariados (Decreto 10-2012): renta bruta de 14 salarios, menos aguinaldo y bono 14 exentos, menos la deducción personal de Q 51,024 (Q 48,000 más Q 3,024 extraordinarios de 2026, Decreto 13-2026) y la cuota laboral del IGSS de 12 meses (4.83 %). Tarifa: 5 % hasta Q 300,000; Q 15,000 + 7 % del excedente.',
+    return { enun: 'Un ingeniero de planta gana ' + Q(S) + ' mensuales y recibe aguinaldo y bono 14 de un salario cada uno. Calcule la renta imponible y el ISR anual del régimen de asalariados (Decreto 10-2012): renta bruta de 14 salarios, menos aguinaldo y bono 14 exentos, menos la deducción personal de Q 54,869.52 (doce salarios mínimos no agrícolas con bonificación en 2027, Decreto 13-2026) y la cuota laboral del IGSS de 12 meses (4.83 %). Tarifa: 5 % hasta Q 300,000; Q 15,000 + 7 % del excedente.',
       datos: [['S', S, 'Q', 2], ['D_p', D, 'Q', 2], ['t_L', 4.83, '%']],
       vars: { S: ['Salario mensual', 'Q'], t_L: ['Tasa de la cuota laboral del IGSS', '%'], RB: ['Renta bruta anual (14 salarios)', 'Q'], RE: ['Rentas exentas: aguinaldo y bono 14', 'Q'], D_p: ['Deducción personal sin comprobación', 'Q'], IGSS_a: ['Cuota laboral IGSS de 12 meses', 'Q'], RI: ['Renta imponible', 'Q'], ISR: ['Impuesto sobre la renta anual', 'Q'] },
       res: [{ s: 'RI', v: RI, u: 'Q', d: 2 }, { s: 'ISR', v: ISR, u: 'Q', d: 2 }],
