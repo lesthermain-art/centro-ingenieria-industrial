@@ -1,7 +1,7 @@
 /* ---------- áreas y temas: cada calculadora va al área de lo que resuelve, no a la del libro de donde sale.
    TEMAS = área -> [tema, reglas]. Una regla es «página códigos»: los códigos aceptan * al final; sin códigos entra la página completa.
    Una calculadora pertenece a la primera regla más específica (código exacto, luego prefijo, luego página). pruebas/temas.js comprueba que ninguna quede fuera. */
-D.areas = [['fis','Física y ciencias base'],['ene','Energía, electricidad y bombeo'],['pla','Plantas, máquinas y mantenimiento'],['pro','Producción y procesos'],['cal','Calidad, estadística y datos'],['seg','Seguridad, higiene y ambiente'],['log','Logística y comercio exterior'],['fin','Finanzas, proyectos y liderazgo']];
+D.areas = [['fis','Física y ciencias base'],['ene','Energía, electricidad y bombeo'],['pla','Plantas, máquinas y mantenimiento'],['pro','Producción y procesos'],['cal','Calidad, estadística y datos'],['seg','Seguridad, higiene y ambiente'],['log','Logística y comercio exterior'],['fin','Finanzas, gestión y ventas']];
 const TEMAS = {
  fis:[['Matemáticas, errores y mediciones', 'l02 Z-*'],
   ['Mecánica: movimiento, fuerzas y energía', 'l02 B-*;titan B-*'],
@@ -105,7 +105,14 @@ const TEMAS = {
   ['Estrategia, OKR y prioridades', 'l24 ES-* OK-* PR-*'],
   ['Gestión del cambio', 'l24 CA-*'],
   ['Emprendimiento: modelo, mercado y financiamiento', 'l24 EM-* GT-*'],
-  ['Innovación, patentes y ética', 'l24 IN-* PI-* ET-*']]
+  ['Innovación, patentes y ética', 'l24 IN-* PI-* ET-*'],
+  ['Mercado industrial, segmentos y competencia', 'l27 MI-* SM-*'],
+  ['Precio, valor para el cliente y descuentos', 'l27 VC-* PX-*'],
+  ['Ofertas, licitaciones y contratos de servicio', 'l27 OF-* PS-*'],
+  ['Canales, ferias y campañas digitales', 'l27 CV-* CM-*'],
+  ['Venta técnica, cotización y crédito a clientes', 'l27 VT-* KR-*'],
+  ['Pronóstico, territorios, metas y comisiones', 'l27 PV-* FV-*'],
+  ['Rentabilidad de clientes y tablero comercial', 'l27 KA-* TB-*']]
 };
 /* cada libro, en el área de su materia; el 1 y la ruta abarcan toda la carrera y tienen apartado propio («gen») */
 Object.entries({b01:'gen', b10:'seg', b14:'cal', titan3:'seg', b20:'seg', b23:'seg', ruta:'gen'}).forEach(([k, a]) => { const l = D.libros.find(x => x.id === k); if (l) l.a = a; });

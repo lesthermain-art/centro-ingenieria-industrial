@@ -123,4 +123,18 @@ ajuste h7 g6|juste ISO
 rugosidad del torneado|ugosidad
 cuantas piezas salen de una lamina|lámina
 que material elegir para una pieza liviana|aterial
-hacer biogas con estiercol|iodigestor|iogás`.split('\n').map(l => { const [q, ...r] = l.split('|'); return [q, r[0] === '-' ? null : new RegExp(r.join('|'))]; });
+hacer biogas con estiercol|iodigestor|iogás
+cuanto pagaria el cliente por mi producto|pagaría
+conviene participar en una licitacion|fertar|icitación
+que precio poner en una licitacion|icitación|oferta
+cuantos vendedores necesito|endedores
+como calculo las comisiones de mis vendedores|omisi
+hacer una cotizacion con iva|otización
+cuanto credito darle a un cliente|rédito
+descuento por pronto pago conviene|ronto pago
+un cliente dejo de comprarme|yendo|cliente
+que pasa si subo los precios|precio
+vale la pena ir a una feria|eria
+vender directo o por distribuidor|istribuidor
+por que bajo mi venta|venta
+cuanto cuesta atender a un cliente|servir`.split('\n').map(l => { const [q, ...r] = l.split('|'); return [q, r[0] === '-' ? null : new RegExp(r.join('|'))]; });

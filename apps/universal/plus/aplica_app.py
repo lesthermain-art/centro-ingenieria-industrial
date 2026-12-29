@@ -20,4 +20,7 @@ if 'c.igual' not in s.split('/*PLUS<*/')[0]:
     s = s.replace(a, "<span>${H((c.igual ? 'Igual a ' + c.igual.code + ' de ' + PAG[c.igual.k][1] + ' · ' : '') + (extra || c.para || PAG[c.k][1]))}</span></span>${flecha}</a>`;")
     a = "&& !(x.c.k === 'titan' && ya.has(nz(x.c.name))))"; assert s.count(a) == 1
     s = s.replace(a, "&& !(x.c.k === 'titan' && ya.has(nz(x.c.name))) && !(x.c.igual && hay.has(x.c.igual)))").replace("ya = new Set(c.filter(x => x.c.k !== 'titan')", "hay = new Set(c.filter(x => x.s >= piso).map(x => x.c)), ya = new Set(c.filter(x => x.c.k !== 'titan')")
+# nombre del área de finanzas, igual en la app y en sus datos
+s = s.replace('Finanzas, costos y proyectos', 'Finanzas, gestión y ventas').replace('Finanzas, proyectos y liderazgo', 'Finanzas, gestión y ventas')
+q = W + '/datos.js'; d = open(q, encoding='utf8').read(); open(q, 'w', encoding='utf8').write(d.replace('Finanzas, costos y proyectos', 'Finanzas, gestión y ventas'))
 open(p, 'w', encoding='utf8').write(s); print('listo', len(s))
