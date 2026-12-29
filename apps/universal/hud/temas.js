@@ -1,7 +1,7 @@
 /* ---------- áreas y temas: cada calculadora va al área de lo que resuelve, no a la del libro de donde sale.
    TEMAS = área -> [tema, reglas]. Una regla es «página códigos»: los códigos aceptan * al final; sin códigos entra la página completa.
    Una calculadora pertenece a la primera regla más específica (código exacto, luego prefijo, luego página). pruebas/temas.js comprueba que ninguna quede fuera. */
-D.areas = [['fis','Física y ciencias base'],['ene','Energía, electricidad y bombeo'],['pla','Plantas, máquinas y mantenimiento'],['pro','Producción y procesos'],['cal','Calidad, estadística y datos'],['seg','Seguridad, higiene y ambiente'],['log','Logística y comercio exterior'],['fin','Finanzas, costos y proyectos']];
+D.areas = [['fis','Física y ciencias base'],['ene','Energía, electricidad y bombeo'],['pla','Plantas, máquinas y mantenimiento'],['pro','Producción y procesos'],['cal','Calidad, estadística y datos'],['seg','Seguridad, higiene y ambiente'],['log','Logística y comercio exterior'],['fin','Finanzas, proyectos y liderazgo']];
 const TEMAS = {
  fis:[['Matemáticas, errores y mediciones', 'l02 Z-*'],
   ['Mecánica: movimiento, fuerzas y energía', 'l02 B-*;titan B-*'],
@@ -43,9 +43,17 @@ const TEMAS = {
   ['Industria 4.0: redes, datos, MES y gemelo digital', 'l21 MD-* SN-* RD-* PR-* ES-*'],
   ['Redes neuronales, visión e IA generativa', 'l21 NN-* GN-*'],
   ['Ciberseguridad industrial', 'l21 CS-* RC-*'],
+  ['Diseño de producto, QFD y costo objetivo', 'n22 DP-*'],
+  ['Dibujo, materiales y tolerancias', 'n22 CD-* TG-*'],
+  ['Diseño para manufactura y ensamble', 'n22 DF-*'],
+  ['CNC y código G', 'n22 CN-*'],
+  ['Impresión 3D y validación del producto', 'n22 AM-* VL-*'],
   ['Lean Manufacturing', 'l09'],
   ['Pronósticos de la demanda', 'l17 PN-*;l01 II.7.1;l11 PR-*;l14 R-03 R-04 R-05'],
   ['Planeación, programación y control', 'l17;l01 II.7.4 II.7.5 II.7.6;l11 MR-*'],
+  ['Decisión con varios criterios, AHP y eficiencia', 'l25 MC-* AH-* RI-* JU-* GR-* DA-* MO-*'],
+  ['Ingeniería de sistemas y dinámica de sistemas', 'l25 SE-* DS-*'],
+  ['Metaheurísticas y superficie de respuesta', 'l25 MH-* RS-*'],
   ['Investigación de operaciones, colas y simulación', 'l13;l01 II.12.1 II.12.2 II.12.3 II.12.6 II.12.7 II.12.8 II.12.9'],
   ['Mecanizado y procesos de fabricación', 'l16 MQ-*;l01 II.9.1 II.9.2 II.9.3 II.9.4 II.9.5;l02 J-* M-04;titan J-* M-04'],
   ['Plásticos, textiles y empaque', 'l01 V.16.11 V.16.12;l02 X-*;titan X-*'],
@@ -91,7 +99,13 @@ const TEMAS = {
   ['Valor del dinero, créditos y tipo de cambio', 'l12 A-* B-* H-*;l01 I.3.7 I.3.8 I.6.2'],
   ['Evaluación de inversiones y riesgo', 'l12 C-* E-* F-*;l09 L-34;l01 I.6.1 I.6.3 I.6.4 I.6.5 II.12.5;titan I-06'],
   ['Cronograma, valor ganado y contratos', 'l15 SP-* ES-* CR-* EV-* RI-* CO-* AG-*;l12 G-*;l01 II.12.4'],
-  ['Cuantificación y presupuesto de obra', 'l15 CU-* PU-* PR-*']]
+  ['Cuantificación y presupuesto de obra', 'l15 CU-* PU-* PR-*'],
+  ['Liderazgo, motivación y equipos', 'l24 LI-* MO-* CO-* EQ-*'],
+  ['Clima laboral, rotación y desempeño', 'l24 PE-*'],
+  ['Estrategia, OKR y prioridades', 'l24 ES-* OK-* PR-*'],
+  ['Gestión del cambio', 'l24 CA-*'],
+  ['Emprendimiento: modelo, mercado y financiamiento', 'l24 EM-* GT-*'],
+  ['Innovación, patentes y ética', 'l24 IN-* PI-* ET-*']]
 };
 /* cada libro, en el área de su materia; el 1 y la ruta abarcan toda la carrera y tienen apartado propio («gen») */
 Object.entries({b01:'gen', b10:'seg', b14:'cal', titan3:'seg', b20:'seg', b23:'seg', ruta:'gen'}).forEach(([k, a]) => { const l = D.libros.find(x => x.id === k); if (l) l.a = a; });

@@ -1,9 +1,9 @@
 /* node tools/extrae.js <APP_UNIVERSAL>: pasa a datos/ las 116 calculadoras del Libro 1 (hojas con fórmulas) y las 63 de matrices (Libros 13, 15 y 17), con sus motores y plantillas de Excel. */
-const fs = require('fs'), A = process.argv[2], D = __dirname + '/../datos/', guion = f => [...fs.readFileSync(`${A}/calc/${f}.html`, 'utf8').matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const fs = require('fs'), SOLO = process.argv[3], A = process.argv[2], D = __dirname + '/../datos/', guion = f => [...fs.readFileSync(`${A}/calc/${f}.html`, 'utf8').matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const pl = s => String(s ?? '').replace(/\s+/g, ' ').trim(), nv = x => x === null || x === undefined || x === '' ? '' : x, U = u => /^[—–-]$/.test(pl(u)) ? '' : pl(u), tex = {}; fs.mkdirSync(D + 'xl', { recursive: true });
 
 /* ---- Libro 1 ---- */
-{ const S = guion('l01_ingenieria_industrial'), [M, Z] = new Function(S[4] + ';return [META,DATA]')(), G = require('./guia_l01.js'), out = [];
+if (!SOLO) { const S = guion('l01_ingenieria_industrial'), [M, Z] = new Function(S[4] + ';return [META,DATA]')(), G = require('./guia_l01.js'), out = [];
   fs.writeFileSync(D + 'hf.js', S[1]); fs.writeFileSync(D + 'hf_ext.js', S[3]);
   for (const c of M) {
     const e = [], g = [], fe = s => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? Math.round(Date.UTC(+m[1], m[2] - 1, +m[3]) / 864e5) + 25569 : ''; };
@@ -20,10 +20,11 @@ const pl = s => String(s ?? '').replace(/\s+/g, ' ').trim(), nv = x => x === nul
 const fuera = /^(renderMat|mxLoadEx|mxInputs|mxUpdate|mxKpi|mxChart|mxChartTips|mxUnzip|mxState)$/;
 /* quita funciones que dibujan la página: se corta desde «function nombre(» hasta la siguiente declaración de primer nivel */
 function limpia(t) { const l = t.split('\n'), o = []; let q = false; for (const x of l) { const m = /^function (\w+)/.exec(x); if (m) q = fuera.test(m[1]); else if (/^(var|KER|\/\*)/.test(x)) q = false; if (!q) o.push(x); } return o.join('\n'); }
+/* con un libro como segundo argumento solo se extrae ese; el Libro 25 usa el motor del 17 ampliado, que se renueva en nucleos.js */
 let motor = '/* Núcleos de las calculadoras de matrices, tal como están en la app universal (tools/extrae.js) */\nconst NUC = {};\n';
-for (const [l, f] of [['l13', 'l13_inv_operaciones'], ['l15', 'l15_proyectos'], ['l17', 'l17_planeacion']]) {
-  const t = guion(f)[2], i = t.search(/var DATA\s*=/), DA = new Function(t.slice(i).split('\n')[0] + ';return DATA')(), C = DA.calcs.filter(c => c.kind === 'mx');
-  if (l !== 'l15') motor += `NUC.${l} = (() => {\n${limpia(t.slice(0, i))}\nreturn { KER, mxNum${l === 'l17' ? ', mxGen' : ''} };\n})();\n`;
+for (const [l, f] of [['l13', 'l13_inv_operaciones'], ['l15', 'l15_proyectos'], ['l17', 'l17_planeacion'], ['l25', 'l25_decisiones']]) { if (SOLO && l !== SOLO) continue;
+  const t = guion(f).find(x => /var DATA\s*=/.test(x)), i = t.search(/var DATA\s*=/), DA = new Function(t.slice(i).split('\n')[0] + ';return DATA')(), C = DA.calcs.filter(c => c.kind === 'mx');
+  if (l === 'l25') { const nu = `NUC.l17 = (() => {\n${limpia(t.slice(0, i))}\nreturn { KER, mxNum, mxGen };\n})();\n`; if (SOLO) motor = fs.readFileSync(D + 'nucleos.js', 'utf8'); motor = motor.slice(0, motor.indexOf('NUC.l17 = ')) + nu; } else if (l !== 'l15') motor += `NUC.${l} = (() => {\n${limpia(t.slice(0, i))}\nreturn { KER, mxNum${l === 'l17' ? ', mxGen' : ''} };\n})();\n`;
   const out = C.map(c => { const e = [], g = [], r = [], s = [], X = c.ex; let gr = 'Datos';
     for (const L of c.lay) {
       if (L.k === 'in') { const q = { k: L.v, l: pl(L.l), u: U(L.u), n: pl(L.n) }; if (L.opts) { q.op = L.opts; q.v = Math.max(0, L.opts.indexOf(X[L.v])) + 1; } else { q.v = nv(X[L.v]); q.a = L.mn; q.z = L.mx; if (L.int) q.i = 1; } if (L.req === false) q.q = 1; e.push(q); }
@@ -37,10 +38,10 @@ for (const [l, f] of [['l13', 'l13_inv_operaciones'], ['l15', 'l15_proyectos'], 
       if (L.k === 'chk') s.push({ k: L.key, l: pl(L.l), c: pl(L.c), a: pl(L.a) });
     }
     return { mo: 'mx', c: c.code, n: pl(c.name), d: pl(c.para), b: pl(c.base), f: c.forms.map(x => pl(x[0])), w: c.forms.map(x => pl(x[1])), e, r, p: Math.max(0, r.findIndex(x => x.p)), s, g, tb: c.lay.filter(L => L.k === 'tab').map(L => ({ k: L.key, t: pl(L.t), n: pl(L.note), e: pl(L.corner), h: L.cols.map(pl), d: L.d, tx: L.txt })), lay: c.lay.filter(L => /^(in|grid)$/.test(L.k)).map(({ notes, g, n, t, l: _, extra, ...L }) => ({ ...L, l: _, ...(extra ? { extra: extra.map(({ n, g, ...x }) => x) } : {}) })), caso: c.caso || null, ce: c.cells, z: c.xlz }; });
-  fs.writeFileSync(D + `calc/${l === 'l17' ? l : l + 'x'}.json`, JSON.stringify({ T: {}, c: out })); console.log(l, out.length);
+  fs.writeFileSync(D + `calc/${/l17|l25/.test(l) ? l : l + 'x'}.json`, JSON.stringify({ T: {}, c: out })); console.log(l, out.length);
 }
 fs.writeFileSync(D + 'nucleos.js', motor);
 
 /* ---- plantillas de Excel: solo de estas calculadoras ---- */
-for (const l of ['l01', 'l13', 'l15', 'l17']) { const w = {}; new Function('window', fs.readFileSync(`${A}/xl/${l}.js`, 'utf8'))(w); const O = w.CIU_XLD[l]; for (const c of JSON.parse(fs.readFileSync(D + `calc/${/l01|l17/.test(l) ? l : l + 'x'}.json`)).c) { const p = O[c.c]; if (!p) { console.log('sin plantilla', l, c.c); continue; } fs.writeFileSync(D + `xl/${l}-${c.c}.json`, JSON.stringify(p)); } }
+for (const l of ['l01', 'l13', 'l15', 'l17', 'l25']) { if (SOLO && l !== SOLO) continue; const w = {}; new Function('window', fs.readFileSync(`${A}/xl/${l}.js`, 'utf8'))(w); const O = w.CIU_XLD[l]; for (const c of JSON.parse(fs.readFileSync(D + `calc/${/l01|l17|l25/.test(l) ? l : l + 'x'}.json`)).c) { const p = O[c.c]; if (!p) { console.log('sin plantilla', l, c.c); continue; } fs.writeFileSync(D + `xl/${l}-${c.c}.json`, JSON.stringify(p)); } }
 for (const f of ['excel_superior.js', 'excel_vivo.js', 'motor_hoja.js']) fs.copyFileSync(`${A}/${f}`, D + f);

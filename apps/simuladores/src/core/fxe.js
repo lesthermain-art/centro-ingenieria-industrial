@@ -21,7 +21,7 @@ const FXE = (() => {
     MOD: (a, b) => m2(a, b, (x, y) => E.MOD(nu(x), nu(y))), INT: u1(E.INT), ROUND: (a, n = 0) => m1(a, x => E.ROUND(nu(x), nu(n))),
     RATE: (n, p, v, f, t, g) => { try { const r = E.RATE(n, p, v, f, t, g); if (r > -.99) return r; } catch (e) { } return raiz(r => (v || 0) * (1 + r) ** n + p * (1 + r * (t || 0)) * (Math.abs(r) < 1e-12 ? n : ((1 + r) ** n - 1) / r) + (f || 0)); },
     IRR: (a, g) => { const q = nums([a]); if (!(q.some(x => x > 0) && q.some(x => x < 0))) return no(); try { const r = E.IRR(q, g); if (r > -.99) return r; } catch (e) { } return raiz(r => q.reduce((s, x, i) => s + x / (1 + r) ** i, 0)); },
-    ISNUMBER: x => m1(x, y => typeof y === 'number'), LEFT: (s, n = 1) => st(s).slice(0, n), LEN: s => st(s).length, NA: no, FIXED: (x, d = 2) => E.FIXED(nu(x), nu(d)),
+    ISNUMBER: x => m1(x, y => typeof y === 'number'), LEFT: (s, n = 1) => st(s).slice(0, n), LEN: s => st(s).length, NA: no, FIXED: (x, d = 2, s) => E.FIXED(nu(x), nu(d), s),
     COMPLEX: (a, b) => C(nu(a), nu(b)), IMSUM: (...a) => a.map(cx).reduce((s, z) => C(s.re + z.re, s.im + z.im), C(0, 0)), IMPRODUCT: (...a) => a.map(cx).reduce((s, z) => C(s.re * z.re - s.im * z.im, s.re * z.im + s.im * z.re), C(1, 0)), IMDIV: (a, b) => { a = cx(a); b = cx(b); const d = b.re * b.re + b.im * b.im; return d ? C((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d) : no(); }, IMCONJUGATE: a => { a = cx(a); return C(a.re, -a.im); }, IMABS: a => { a = cx(a); return Math.hypot(a.re, a.im); }, IMARGUMENT: a => { a = cx(a); return Math.atan2(a.im, a.re); }, IMREAL: a => cx(a).re, IMAGINARY: a => cx(a).im
   });
   /* tasa por bisección cuando Newton no llega: busca el cambio de signo más cercano a cero */

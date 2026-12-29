@@ -27,6 +27,9 @@ G[b] = [[b] + t for t in toc]; M['toc'] = [r for x in D['libros'] for r in G.get
 # página del libro donde está la teoría de cada calculadora: «Cap. 13 · §13.2» es el segundo apartado del capítulo 13
 ini = next(j for j, t in enumerate(toc) if t[1].lower().startswith(('contenido', 'índice general'))) + 1; cap = []
 for l, t, p in toc[ini:]:
+    # con partes sin número en el primer nivel (Libro 25), los capítulos están un nivel más abajo
+    if C.get('nivel_cap') and l < 1 and re.match('apéndice', t, re.I): break
+    l -= C.get('nivel_cap', 0)
     if l == 0 and not re.match(r'(parte|apéndice|referencias|glosario)\b', t, re.I): cap.append([p, []])
     elif l == 1 and cap: cap[-1][1].append(p)
 s = lee(C['html']); i = s.index('var DATA = ') + 11; A = json.JSONDecoder().raw_decode(s[i:])[0]; teo, fal = {}, []
@@ -39,8 +42,8 @@ for c in A['calcs']:
     teo[c['code']] = [b, p]
     if not any(abs(q - p) <= 3 for q in en): fal.append(c['code'] + '?')
 for c in A['calcs']:
-    if not any(x['l'].startswith(C['claves'].get(c['code'], '\0')) for x in c['calc'] if x.get('res')): raise SystemExit('clave ' + c['code'])
+    if not any(x['l'].startswith(C['claves'].get(c['code'], '\0')) for x in (c['calc'] if 'calc' in c else [y for y in c['lay'] if y['k'] == 'out']) if x.get('res') or 'calc' not in c): raise SystemExit('clave ' + c['code'])
 f = AQ + '/claves.js'; F = re.sub(r"\n  %s:\{.*" % C['k'], '', lee(f)); j = F.rindex('\n}; if (typeof'); F = F[:j].rstrip(',') + ',\n  ' + C['k'] + ':{' + ', '.join(f"'{x}':'{y}'" for x, y in C['claves'].items()) + '}' + F[j:]; pon(f, F)
-cfg = {k: C[k] for k in ('k', 'archivo', 'claves')} | {'nombre': C['corto'], 'area': C['a'], 'datos': C['html'], 'excel': C['excel'], 'antes': 'titan', 'teo': teo, 'sup_id': os.path.basename(C['html'])[:-5]}
+cfg = {k: C[k] for k in ('k', 'archivo', 'claves')} | {'nombre': C['corto'], 'area': C['a'], 'datos': C['html'], 'excel': C['excel'], 'antes': 'titan', 'teo': teo, 'titulo': C['t'], 'base_motor': '/home/user/l17.html', 'sup_id': os.path.basename(C['html'])[:-5]}
 t = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf8'); json.dump(cfg, t); t.close()
 print(b, len(d), 'páginas', len(toc), 'índice; capítulos', len(cap), '; teoría por revisar', fal); sys.exit(subprocess.run([sys.executable, AQ + '/agrega_pagina.py', W, t.name]).returncode)

@@ -32,7 +32,7 @@ dolor de espalda por cargar cajas|evantamiento|Peso máx
 cuantos extintores necesito en 600 m2|xtintor
 trabajo en un tanque cerrado|onfinado
 cuanto ruido aguanta un trabajador|uido
-ropa y calor en fundicion|érmico|calor
+ropa y calor en fundicion|érmico|calor|undid
 cada cuanto engraso un motor|grasa
 apriete de pernos m16|erno|tornillada
 faja del motor se rompe|andas
@@ -96,4 +96,31 @@ vender cafe a europa|deforestaci
 que hago con la basura de la fabrica|vertedero|residuo
 hidrogeno verde cuanto cuesta|idrógeno
 huella de carbono de un producto|uella de carbono
+como elegir entre varios proveedores|roveedor|lternativa|AHP|SMART
+comparar dos maquinas con varios criterios|AHP|SMART|aditivo
+que sucursal es mas eficiente|DEA|ficiencia
+mi competidor baja el precio que hago|Nash
+efecto latigo en la cadena|scilación
+encontrar la mejor temperatura y tiempo del proceso|espuesta|xperimento|áxima
+mis empleados estan desmotivados|otiva
+cuantos supervisores necesito|ramo de control
+se me van los empleados|otación|eemplaza
+cuanto dinero necesito para abrir un negocio|apital de arranque|caja
+cuanto cuesta registrar una patente|roteger una invención|igencia
+que regimen fiscal me conviene|égimen fiscal
+cuanto cuesta una reunion|reunión
+la gente no quiere cambiar resistencia al cambio|cambio|ADKAR
+cuanto vale mi empresa|aloración
+como priorizo proyectos|RICE
+encuesta de clima laboral|clima
+programa de codigo g para torno|torno|rograma
+que broca uso para roscar m8|oscado|broca
+cuanto cobrar por una pieza cnc|otizaci|maquinad
+cuanto cuesta imprimir en 3d|3D
+casa de la calidad|QFD
+doblar una lamina|dobl
+ajuste h7 g6|juste ISO
+rugosidad del torneado|ugosidad
+cuantas piezas salen de una lamina|lámina
+que material elegir para una pieza liviana|aterial
 hacer biogas con estiercol|iodigestor|iogás`.split('\n').map(l => { const [q, ...r] = l.split('|'); return [q, r[0] === '-' ? null : new RegExp(r.join('|'))]; });

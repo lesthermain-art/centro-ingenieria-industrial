@@ -26,7 +26,7 @@ var F = {
   DEGREES: function(r){ return r*180/Math.PI; },
   PI: function(){ return Math.PI; },
   ATAN2: function(x,y){ return Math.atan2(y,x); },
-  FIXED: function(x,n){ n=(n===undefined)?2:n; var neg=x<0; var t=F.ROUND(Math.abs(x),n).toFixed(n); var p=t.split('.'); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,','); return (neg?'-':'')+p.join('.'); },
+  FIXED: function(x,n,nc){ n=(n===undefined)?2:n; var neg=x<0; var t=F.ROUND(Math.abs(x),n).toFixed(n); var p=t.split('.'); if(!nc) p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,','); return (neg?'-':'')+p.join('.'); },
   ISNUMBER: function(x){ return typeof x==='number'; },
   SUBSTITUTE: function(t,a,b){ return String(t).split(String(a)).join(String(b)); },
 };

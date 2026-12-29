@@ -1600,6 +1600,14 @@ var XLI = (function(){
       if (op === '<>') return !c3;
       return false; };
   }
+  function lgam(z){ var c = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; var x = 0.99999999999980993; for (var i = 0; i < 8; i++) x += c[i] / (z + i + 1); var t = z + 7.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); }
+  function betaCF(x, a, b){ var T = 1e-300, c = 1, d = 1 - (a + b) * x / (a + 1); if (Math.abs(d) < T) d = T; d = 1 / d; var h = d;
+    for (var m = 1; m <= 500; m++){ var q = m * (b - m) * x / ((a + 2*m - 1) * (a + 2*m)); d = 1 + q * d; if (Math.abs(d) < T) d = T; c = 1 + q / c; if (Math.abs(c) < T) c = T; d = 1 / d; h *= d * c;
+      q = -(a + m) * (a + b + m) * x / ((a + 2*m) * (a + 2*m + 1)); d = 1 + q * d; if (Math.abs(d) < T) d = T; c = 1 + q / c; if (Math.abs(c) < T) c = T; d = 1 / d; var e = d * c; h *= e; if (Math.abs(e - 1) < 1e-15) break; } return h; }
+  function betaI(x, a, b){ if (x <= 0) return 0; if (x >= 1) return 1; var k = Math.exp(lgam(a + b) - lgam(a) - lgam(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? k * betaCF(x, a, b) / a : 1 - k * betaCF(1 - x, b, a) / b; }
   var FN = {
     IF: function(B, a){ var c = toB(B.scal(a[0])); if (isE(c)) return c; if (c) return a.length > 1 ? B.ev(a[1]) : true; return a.length > 2 ? B.ev(a[2]) : false; },
     IFERROR: function(B, a){ var v = B.scal(a[0]); return isE(v) ? B.scal(a[1]) : v; },
@@ -1679,6 +1687,8 @@ var XLI = (function(){
       return best < 0 ? E('#N/A') : best + 1; },
     SMALL: function(B, a){ var L = flat(B, [a[0]]), k = N1(B, a[1]); var e = firstErr(L); if (e) return e; L.sort(function(x, y){ return x - y; }); k = Math.ceil(k); return k < 1 || k > L.length ? E('#NUM!') : L[k-1]; },
     LARGE: function(B, a){ var L = flat(B, [a[0]]), k = N1(B, a[1]); var e = firstErr(L); if (e) return e; L.sort(function(x, y){ return y - x; }); k = Math.ceil(k); return k < 1 || k > L.length ? E('#NUM!') : L[k-1]; },
+    FDIST: function(B, a){ var x = N1(B, a[0]), d1 = N1(B, a[1]), d2 = N1(B, a[2]); if (isE(x)) return x; if (isE(d1)) return d1; if (isE(d2)) return d2;
+      d1 = Math.floor(d1); d2 = Math.floor(d2); if (x < 0 || d1 < 1 || d2 < 1) return E('#NUM!'); return betaI(d2 / (d2 + d1 * x), d2 / 2, d1 / 2); },
     TRUE: function(){ return true; }, FALSE: function(){ return false; }
   };
   function fmt(v){ return isE(v) ? v.err : v; }
@@ -1782,6 +1792,10 @@ function mxGen(c){
   K.heads = function(I){ feed(I); var o = {};
     for (var g in M.grids){ var G = M.grids[g]; if (!G.chead) continue; o[g] = [];
       for (var j=0;j<G.nc;j++) o[g].push(String(v(cell(XLI.cname(G.c + j) + (G.r - 1))))); }
+    return o; };
+  K.rheads = function(I){ feed(I); var o = {};
+    for (var g in M.grids){ var G = M.grids[g]; if (!G.rhead) continue; o[g] = [];
+      for (var i=0;i<G.nr;i++) o[g].push(String(v(cell('B' + (G.r + i))))); }
     return o; };
   return K;
 }

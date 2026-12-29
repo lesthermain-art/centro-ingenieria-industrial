@@ -39,14 +39,14 @@ function extraer(win, meta){
     const s = v => v === null || v === undefined || v === '' ? '' : String(v);
     cm.lay.forEach(L => {
       if (L.k === 'in') inf.datos.push([L.l, '', s(st.s[L.v]) || SIN, L.u && L.u !== '—' ? L.u : '']);
-      else if (L.k === 'grid') { const nr = L.nrow ? (I.s[L.nrow] || 0) : L.nr, nc = L.ncol ? (I.s[L.ncol] || 0) : L.nc, G = st.g[L.id] || [], X = st.gx[L.id] || [], CN = st.cn[L.id] || [], RN = st.rn[L.id] || [], ex = L.extra || [], filas = [];
+      else if (L.k === 'grid') { const tn = L.tri ? (I.s[L.tri] || 0) : 0, nr = L.tri ? tn * (tn - 1) / 2 : L.nrow ? (I.s[L.nrow] || 0) : L.nr, nc = L.ncol1 ? (I.s[L.ncol1] || 0) + 1 : L.ncol ? (I.s[L.ncol] || 0) : L.nc, G = st.g[L.id] || [], X = st.gx[L.id] || [], CN = st.cn[L.id] || [], RN = st.rn[L.id] || [], ex = L.extra || [], filas = [];
         const cab = j => { const e = D.getElementById('ch_' + L.id + '_' + j); return s(CN[j]) || (e && e.textContent.trim()) || (L.cl || [])[j] || String(j + 1); };
         const fil = i => { const e = D.getElementById('rh_' + L.id + '_' + i); return s(RN[i]) || (e && e.textContent.trim()) || (L.rl || [])[i] || String(i + 1); };
         for (let i = 0; i < nr; i++) { const f = [plano(fil(i))]; for (let j = 0; j < nc; j++) f.push(s((G[i] || [])[j]) || SIN); ex.forEach((e, q) => f.push(s((X[q] || [])[i]) || SIN)); filas.push(f); }
         const cols = [plano(L.rname || '')]; for (let j = 0; j < nc; j++) cols.push(plano(cab(j))); ex.forEach(e => cols.push(plano(e.l)));
         if (filas.length) inf.tablas.push({titulo:plano(L.t), columnas:cols, filas, entrada:true}); }
       else if (R && L.k === 'out') { const v = R.outs[L.key]; if (v !== '' && v != null) inf.resultados.push([L.l + (L.main ? ' ★' : ''), '', L.txt ? String(v) : W.mxFmt(v, L.d), L.u && L.u !== '—' ? L.u : '', deHtml(L.fx || '')]); }
-      else if (R && L.k === 'tab') { const T = R.tabs[L.key]; if (T) inf.tablas.push({titulo:plano(L.t), columnas:[plano(L.corner || '')].concat((T.cols || L.cols).map(plano)), filas:T.data.map((f, i) => [plano(T.rows[i])].concat(f.map(v => typeof v === 'number' && !L.txt ? W.mxFmt(v, L.d) : s(v))))}); }
+      else if (R && L.k === 'tab') { const T = R.tabs[L.key]; if (T) { const co = T.cols || L.cols, ve = co.map((x, j) => !!x || T.data.some(f => f[j] !== '' && f[j] != null)); inf.tablas.push({titulo:plano(L.t), columnas:[plano(L.corner || '')].concat(co.filter((x, j) => ve[j]).map(plano)), filas:T.data.map((f, i) => [plano(T.rows[i])].concat(f.map((v, j) => typeof v === 'number' && !L.txt ? W.mxFmt(v, Array.isArray(L.d) ? L.d[j] : L.d) : s(v)).filter((x, j) => ve[j])))}); } }
       else if (R && L.k === 'chk') { const t = String(R.checks[L.key] || ''); if (t) inf.verificacion.push([L.l, estadoDe(t) || 'alerta', t + (L.c ? ' · ' + L.c : '')]); }
     });
     formulas(cm); pasosDe(); return inf;

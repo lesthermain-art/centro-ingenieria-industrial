@@ -101,7 +101,9 @@ function cierra(lib, x) { (sal[lib] = sal[lib] || { c: [], T: {} }).c.push(x); }
 
 /* ---------- Libros 4 a 19 y 22 ---------- */
 function comun(lib, c, TAB) {
-  const M = nombres([...c.inputs.map(i => i.v), ...c.calc.map(i => i.v)]), K = { v: k => { if (!(k in M)) throw Error('sin variable ' + k); return ['v', M[k]]; }, txt: new Set(c.calc.filter(i => i.txt).map(i => M[i.v])), tablas: new Set(), orden: [...c.inputs, ...c.calc].map(i => M[i.v]) };
+  /* los textos libres (nombres opcionales) no cambian el cálculo: entran con su nombre por omisión */
+  const LIB = Object.fromEntries(c.inputs.filter(i => i.text).map(i => [i.v, i.def])); c = { ...c, inputs: c.inputs.filter(i => !i.text) };
+  const M = nombres([...c.inputs.map(i => i.v), ...c.calc.map(i => i.v)]), K = { v: k => { if (k in LIB) return ['s', LIB[k]]; if (!(k in M)) throw Error('sin variable ' + k); return ['v', M[k]]; }, txt: new Set(c.calc.filter(i => i.txt).map(i => M[i.v])), tablas: new Set(), orden: [...c.inputs, ...c.calc].map(i => M[i.v]) };
   const e = c.inputs.map(i => { const o = { k: M[i.v], l: lim(i.l), s: sim(i.sym, i.v), u: i.u === '—' ? '' : lim(i.u), n: lim(i.n), v: i.g }; if (M[i.v] !== i.v) o.o = i.v; if (i.min !== undefined) o.a = i.min; if (i.max !== undefined) o.z = i.max; if (i.int) o.i = 1; if (i.grp) o.g = lim(i.grp); if (i.sel) { o.op = i.sel; o.v = i.sel.indexOf(i.g) + 1 || 1; } if (i.seltab) { const f = TAB[i.seltab].rows.map(r => r[0]); o.ot = i.seltab; o.v = f.indexOf(i.g) + 1 || 1; } if (i.units && i.units[0][1] !== 1) { o.fu = i.units[0][1]; } if (i.opt) { o.q = 1; if (i.dflt) o.df = i.dflt; if (o.v === undefined || o.v === '' || o.v === null) o.v = i.dflt || 0; } if (!i.sel && !i.seltab && typeof o.v !== 'number') throw Error('sin guía ' + i.v); return o; });
   const r = c.calc.map(i => { const o = { k: M[i.v], l: lim(i.l), s: sim(i.sym, i.v), u: i.u === '—' ? '' : lim(i.u), m: lim(i.f), x: FXs(parsea(i.js), K), d: i.d }; if (M[i.v] !== i.v) o.o = i.v; if (i.txt) o.t = 1; if (i.res) o.p = 1 + (i.o ?? 0); return o; });
   const s = c.checks.map(i => ({ l: lim(i.l), c: lim(i.c), a: lim(i.a), x: FXs(parsea(i.js), K) }));

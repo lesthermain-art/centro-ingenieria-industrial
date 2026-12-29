@@ -19,7 +19,8 @@ N9 = ('ISO 9001:2026','Publicada en septiembre de 2026. Reemplaza a ISO 9001:201
 N14 = ('ISO 14001:2026','Publicada en abril de 2026. Reemplaza a ISO 14001:2015.','Transición de tres años, hasta la primavera de 2029.')
 N45 = ('ISO 45001','Sigue vigente la edición de 2018 con su enmienda 1:2024.','La revisión se espera para mediados de 2027, con una transición de tres años.')
 EUD = ('Reglamento UE de productos libres de deforestación (EUDR)','Incluye el café y el cacao que se venden en la Unión Europea.','Rige desde el 30 de diciembre de 2026 para operadores grandes y medianos, y desde el 30 de junio de 2027 para micro y pequeños. Pide geolocalización de la parcela.')
-NOR = {1:[N9,N14,N45],8:[N9,N14,N45],9:[N9,N14],10:[N45,N9,N14],11:[N9,EUD],15:[N9],19:[EUD]}
+R164 = ('Acuerdo Gubernativo 164-2021, residuos y desechos sólidos comunes','La Corte de Constitucionalidad lo declaró inconstitucional en agosto de 2025.','Ya no rige y no sirve como base legal. El Libro 20 explica qué aplicar a los residuos.')
+NOR = {1:[N9,N14,N45,R164],8:[N9,N14,N45],9:[N9,N14],10:[N45,N9,N14],11:[N9,EUD],15:[N9],19:[EUD]}
 SAL = [('No agrícola','142.11','4 322.46','135.53','4 122.25'),('Agrícola','132.12','4 018.67','126.36','3 843.44'),('Exportadora y maquila','118.83','3 614.31','112.25','3 414.37')]
 CSS = """@page{size:612pt 792pt;margin:0}*{box-sizing:border-box}body{margin:0;font:10.2pt/1.5 Caladea,serif;color:#1a1a1a}
 .p{width:612pt;height:791pt;padding:44pt 54pt 0;position:relative;overflow:hidden;break-after:page}.p:last-child{break-after:auto}
@@ -28,6 +29,7 @@ h1{font:800 21pt/1.15 Inter;margin:5pt 0 8pt;padding-bottom:9pt;border-bottom:2p
 table{width:100%;border-collapse:collapse;font:8.3pt/1.4 Inter}th{background:#111;color:#e7c66a;text-align:left;padding:5pt 6pt;font-weight:700}td{padding:4.6pt 6pt;border-bottom:.5pt solid #ddd;vertical-align:top}tr:nth-child(even) td{background:#fbf6ea}.n{text-align:right;white-space:nowrap}
 .f{position:absolute;left:54pt;right:54pt;bottom:26pt;display:flex;justify-content:space-between;align-items:center;font:700 6.4pt Inter;color:#444;white-space:nowrap}.f b{background:#d9ae4a;padding:3pt 8pt;font-size:8pt;color:#111}
 .s{font:7.6pt/1.5 Inter;color:#555;word-break:break-word}"""
+COMPACTO = '.p{padding-top:32pt}td{padding:3.4pt 6pt}h2{margin:11pt 0 5pt}' # compacto: el libro 1 lleva una norma más
 def tabla(cab, filas, num=()):
     c = lambda i: ' class="n"' if i in num else ''
     return '<table><tr>' + ''.join(f'<th{c(i)}>{x}</th>' for i, x in enumerate(cab)) + '</tr>' + ''.join('<tr>' + ''.join(f'<td{c(i)}>{x}</td>' for i, x in enumerate(f)) + '</tr>' for f in filas) + '</table>'
@@ -40,14 +42,14 @@ def html(b, n0):
         if b in EJ: s.append('<h2>Ejemplos del libro con valores de 2027</h2><p>Los ejemplos resueltos conservan los datos de 2026 para que cada paso siga cuadrando. Con los mismos datos y el salario mínimo de 2027, los resultados son estos:</p>' + tabla(['Ejemplo','2026','2027'], EJ[b], (1,2)))
     if b in NOR:
         s.append('<h2>Normas que cambiaron</h2><p>Donde el libro cita la edición anterior, tome en cuenta lo siguiente:</p>' + tabla(['Norma','Situación a diciembre de 2026','Plazo'], NOR[b]))
-        fu.append('Normas: ISO (iso.org), LRQA y DNV, avisos de publicación de 2026.' if EUD not in NOR[b] else 'Normas: LRQA y DNV, avisos de publicación de 2026; Comisión Europea, Access2Markets, calendario del EUDR.')
+        fu.append('Normas: ISO (iso.org), LRQA y DNV, avisos de publicación de 2026.' + (' Residuos: Corte de Constitucionalidad, sentencia de agosto de 2025.' if b == 1 else '') if EUD not in NOR[b] else 'Normas: LRQA y DNV, avisos de publicación de 2026; Comisión Europea, Access2Markets, calendario del EUDR.')
     f2 = '<h2>Fuentes</h2><div class="s">' + ''.join(f'<p>{x}</p>' for x in fu) + '</div>'
     pags = [s] if len(s) < 4 else [s[:3], s[3:]]
     if len(s) == 3 and len(EJ.get(b, [])) > 3: pags = [s[:2], s[2:]]
     pags[-1] = pags[-1] + [f2]; o = ''
     for i, x in enumerate(pags):
         o += f'<div class="p"><div class="r"><span>ANEXO</span><span>Actualización 2027</span></div>' + ('<div class="k">ANEXO</div><h1>Actualización 2027</h1><p>Este anexo reúne lo que cambió después del cierre del libro.</p>' if i == 0 else '') + ''.join(x) + f'<div class="f"><span>GUÍA DEFINITIVA DEL INGENIERO INDUSTRIAL | Libro {b} · {TIT[b]} | Desarrollado por el Ing. Industrial Lesther Carrera</span><b>{n0+i+1}</b></div></div>'
-    return f'<!doctype html><html lang="es"><meta charset="utf-8"><title>Actualización 2027</title><style>{CSS}</style>{o}', len(pags)
+    return f'<!doctype html><html lang="es"><meta charset="utf-8"><title>Actualización 2027</title><style>{CSS}{COMPACTO if b == 1 else str()}</style>{o}', len(pags)
 J = []
 for b in TIT:
     d = pymupdf.open(f'{IN}/{b:02d}.pdf'); h, k = html(b, len(d)); f = f'{OUT}/a{b:02d}'; open(f + '.html', 'w', encoding='utf8').write(h); J.append(f)
