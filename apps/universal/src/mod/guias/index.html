@@ -114,7 +114,7 @@ function inicio(){
   if (Q.value.trim()) return buscar();
   var ls = G.filter(function(g){ return !area || g.a === area; });
   V.innerHTML = '<div class="libros">' + ls.map(function(g){
-    return '<button class="lb" type="button" data-l="' + g.id + '"><span class="cv" style="' + cv(g.id) + '">' + esc(g.num) + '</span><span><span class="n">Libro ' + esc(g.num) + ' · ' + nF(g) + ' fórmulas</span><b>' + esc(g.t) + '</b><small>' + esc(g.s) + '</small></span></button>';
+    return '<button class="lb" type="button" data-l="' + g.id + '"><span class="cv" style="' + cv(g.id) + '" aria-hidden="true"></span><span><span class="n">Libro ' + esc(g.num) + ' · ' + nF(g) + ' fórmulas</span><b>' + esc(g.t) + '</b><small>' + esc(g.s) + '</small></span></button>';
   }).join('') + '</div>';
 }
 function libro(id, foco){

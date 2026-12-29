@@ -21,8 +21,10 @@ let lista = Promise.resolve(); const espera = t => new Promise(r => setTimeout(r
 /* varias vueltas: hay campos que aparecen al escribir otros (tamaño de una tabla, unidad, método) */
 async function poner(v, soloVacios) { poniendo++; try { const hecho = new Set(); for (let n = 0; n < 6; n++) { let h = 0; for (const k of Object.keys(campos())) { const e = campos()[k]; if (!e || hecho.has(k) || !(k in v)) continue; hecho.add(k); if (String(val(e)) === String(v[k]) || (soloVacios && String(val(e)) !== '')) continue; pon1(e, v[k]); h++; } if (!h && n) break; await espera(90); } } finally { poniendo--; } }
 /* ---- los últimos datos se recuerdan en este dispositivo ---- */
-const llave = () => 'ciu:v:' + PAG + ':' + location.hash.replace(/^#\/?/, ''); let ini = {}, tG = 0;
-const guarda = () => { if (PROPIA || poniendo) return; const k = llave(); clearTimeout(tG); tG = setTimeout(() => { if (k !== llave() || poniendo) return; const o = leer(), d = {}; let n = 0; for (const q in o) if (o[q] !== ini[q]) { d[q] = o[q]; n++; } try { if (n) localStorage.setItem(k, JSON.stringify(d)); else localStorage.removeItem(k); } catch (e) { limpiaViejos(); } }, 500); };
+const llave = () => 'ciu:v:' + PAG + ':' + location.hash.replace(/^#\/?/, ''); let ini = {}, tG = 0, yaG = null;
+const guarda = () => { if (PROPIA || poniendo) return; const k = llave(); clearTimeout(tG); yaG = () => { clearTimeout(tG); yaG = null; if (k !== llave() || poniendo) return; const o = leer(), d = {}; let n = 0; for (const q in o) if (o[q] !== ini[q]) { d[q] = o[q]; n++; } try { if (n) localStorage.setItem(k, JSON.stringify(d)); else localStorage.removeItem(k); } catch (e) { limpiaViejos(); } }; tG = setTimeout(() => yaG && yaG(), 500); };
+/* al cerrar o cambiar de aplicación se guarda sin esperar */
+const antes = () => { if (yaG) yaG(); }; addEventListener('pagehide', antes); D.addEventListener('visibilitychange', () => { if (D.hidden) antes(); });
 const limpiaViejos = () => { try { const L = Object.keys(localStorage).filter(k => k.startsWith('ciu:v:')); L.slice(0, Math.ceil(L.length / 2)).forEach(k => localStorage.removeItem(k)); } catch (e) {} };
 const vacia = async () => { try { localStorage.removeItem(llave()); } catch (e) {} const c = {}, o = leer(); for (const k in o) c[k] = ini[k] === undefined ? '' : ini[k]; await poner(c); };
 async function entra() { if (PROPIA) return; await espera(60); ini = leer(); let d = null; try { d = JSON.parse(localStorage.getItem(llave()) || 'null'); } catch (e) {} D.querySelectorAll('.ciu-rec').forEach(e => e.remove()); if (!d) return; await poner(d);
@@ -41,4 +43,18 @@ addEventListener('message', async e => { const m = e.data; if (e.source !== wind
     else if (m.op === 'vars') { await espera(120); await lista; const v = {}; for (const k in m.vals) v['in_' + k] = m.vals[k]; await poner(v, m.soloVacios); guarda(); r({ok:1}); } }
   catch (x) { r({error:String(x)}); } });
 if (window.parent !== window) window.parent.postMessage({ciu:'ficha-r', listo:1, h:location.hash}, '*');
+})();
+
+/* nombre accesible: los campos sin etiqueta toman el texto de su renglón (o fila y columna si están en una tabla) */
+(() => {
+  const tx = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
+  const nombre = c => {
+    const td = c.closest('td,th'), tr = td && td.parentElement;
+    if (tr) { const tb = tr.closest('table'), h = tb && tb.querySelector('tr'), i = [...tr.children].indexOf(td), f = tr.children[0] === td ? tr.rowIndex + '' : tx(tr.children[0]) || (tr.children[0].querySelector('input') || {}).value || tr.rowIndex + '', col = h && h !== tr && h.children.length === tr.children.length ? tx(h.children[i]) : ''; return [col, 'fila ' + f].filter(Boolean).join(', '); }
+    for (let p = c.parentElement, n = 0; p && n < 4; p = p.parentElement, n++) { const l = p.querySelector('label,.lab,.lb,.l,.nm,b'); if (l && !l.contains(c) && tx(l)) return tx(l); }
+    return c.placeholder || '';
+  };
+  const pasa = () => document.querySelectorAll('input:not([type=hidden]):not([aria-label]),select:not([aria-label]),textarea:not([aria-label])').forEach(c => { if ((c.labels && c.labels.length) || c.title || c.hasAttribute('aria-labelledby')) return; const t = (c.id === 'q' || c.type === 'search' ? c.placeholder : nombre(c)) || c.placeholder; if (t) c.setAttribute('aria-label', t.slice(0, 120)); });
+  let w = 0; const luego = () => { if (!w) w = setTimeout(() => { w = 0; pasa(); }, 250); };
+  pasa(); new MutationObserver(luego).observe(document.body, {childList: true, subtree: true});
 })();
