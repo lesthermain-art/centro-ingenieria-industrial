@@ -1,0 +1,85 @@
+{
+ "k": "l22",
+ "archivo": "l22_industria.html",
+ "nombre": "Industria 2026",
+ "area": "pro",
+ "datos": "/home/user/n/out/calcs.json",
+ "meta": "/home/user/n/out/meta.json",
+ "excel": "/home/user/n/out/CALCULADORAS_INDUSTRIA_2026_FINAL",
+ "antes": "titan",
+ "sup_id": "CALCULADORAS_INDUSTRIA_2026_FINAL",
+ "teo": {
+  "PS-01": [
+   "b10",
+   150
+  ],
+  "PS-02": [
+   "b10",
+   150
+  ],
+  "PS-03": [
+   "b10",
+   150
+  ],
+  "PS-04": [
+   "b10",
+   150
+  ],
+  "PS-05": [
+   "b10",
+   150
+  ],
+  "ML-01": [
+   "b14",
+   145
+  ],
+  "ML-02": [
+   "b14",
+   144
+  ],
+  "ML-03": [
+   "b14",
+   145
+  ],
+  "ML-04": [
+   "b14",
+   150
+  ],
+  "ML-05": [
+   "b14",
+   145
+  ],
+  "ML-06": [
+   "b14",
+   149
+  ]
+ },
+ "claves": {
+  "RB-01": "Valor presente neto",
+  "RB-02": "Distancia mínima de separación",
+  "IA-01": "Ahorro neto anual",
+  "IA-02": "Ahorro anual",
+  "IA-03": "Beneficio neto anual",
+  "GD-01": "Valor presente neto",
+  "VD-01": "Beneficio neto anual",
+  "EN-01": "Ahorro del mes",
+  "EN-02": "Valor presente neto",
+  "CB-01": "Diferencia contra la ruta",
+  "CB-02": "Costo por tonelada exportada",
+  "CB-03": "Costo por tonelada evitada",
+  "SC-01": "Unidades faltantes",
+  "SC-02": "Ahorro anual",
+  "TL-01": "Costo anual de la rotación",
+  "PS-01": "Razón esfuerzo",
+  "PS-02": "Cuadrante",
+  "PS-03": "Nivel de riesgo final",
+  "PS-04": "Índice ponderado",
+  "PS-05": "Costo anual del estrés",
+  "ML-01": "Probabilidad de falla",
+  "ML-02": "Eventos por variable",
+  "ML-03": "Pregunta que separa",
+  "ML-04": "Índice de estabilidad",
+  "ML-05": "Mejora promedio",
+  "ML-06": "Grupo más cercano"
+ }
+}
