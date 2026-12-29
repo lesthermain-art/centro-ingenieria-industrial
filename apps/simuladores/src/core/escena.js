@@ -7,7 +7,7 @@ class Escena {
     const s = this.s = new T.Scene(); s.background = new T.Color(0x000000); s.fog = new T.Fog(0x000000, 120, 420);
     this.cam = new T.PerspectiveCamera(42, 1, .1, 1200); s.add(new T.HemisphereLight(0xcfefff, 0x101418, 1.05)); this.ambiente();
     const l = this.sol = new T.DirectionalLight(0xffffff, 2.2); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -.0006; s.add(l, l.target);
-    const piso = this.piso = new T.Mesh(new T.PlaneGeometry(900, 900), new T.MeshStandardMaterial({ color: 0x05080a, roughness: .62, metalness: .25, envMapIntensity: .35 })); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; piso.position.y = -.02; s.add(piso);
+    const piso = this.piso = new T.Mesh(new T.PlaneGeometry(900, 900), new T.MeshLambertMaterial({ color: 0x070c0f })); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; piso.position.y = -.02; s.add(piso);
     this.malla = new T.GridHelper(300, 60, 0x12262e, 0x12262e); this.malla.position.y = -.01; s.add(this.malla);
     this.pz = new T.Group(); s.add(this.pz); this.o = new T.Vector3(); this.az = .75; this.el = .35; this.di = 40; this.ray = new T.Raycaster();
     const c = g.domElement, pt = new Map(); let mv = 0, d0 = 0, c0;
