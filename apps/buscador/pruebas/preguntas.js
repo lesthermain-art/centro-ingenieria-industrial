@@ -72,4 +72,28 @@ receta de cocina de pollo|receta
 partido de futbol|-
 rodamineto vida util|odamiento
 depresiacion de vehiculo|epreciaci
-inbentario de seguridad|eguridad`.split('\n').map(l => { const [q, ...r] = l.split('|'); return [q, r[0] === '-' ? null : new RegExp(r.join('|'))]; });
+inbentario de seguridad|eguridad
+estres en el trabajo|esfuerzo|psicosocial|estrés
+predecir falla de una maquina|falla|predictivo
+hacer un hazop|HAZOP
+que sil necesito|SIL
+cuanto le queda a la tuberia por corrosion|corrosión
+polvo de harina puede explotar|polvo|explosiv
+punto critico de control|crític
+inspeccion de salud en mi planta de alimentos|buenas prácticas
+pasteurizar leche|asteuriz|térmico|etalidad
+cuanto cloro le echo al agua|cloro
+enfriar comida cocida|nfriamiento
+producto con mani alergeno|lérgeno
+me hackearon la planta|ciber|seguridad de una zona|incidente
+cuanto dura la bateria del sensor|atería
+contraseña segura|contraseña
+pasar mi fabrica a industria 4.0|madurez|4\\.0
+respaldo de datos de la planta|espaldo
+costo de usar chatgpt en la empresa|asistente|IA
+certificarme en iso 14001|14001|ambiental
+vender cafe a europa|deforestaci
+que hago con la basura de la fabrica|vertedero|residuo
+hidrogeno verde cuanto cuesta|idrógeno
+huella de carbono de un producto|uella de carbono
+hacer biogas con estiercol|iodigestor|iogás`.split('\n').map(l => { const [q, ...r] = l.split('|'); return [q, r[0] === '-' ? null : new RegExp(r.join('|'))]; });

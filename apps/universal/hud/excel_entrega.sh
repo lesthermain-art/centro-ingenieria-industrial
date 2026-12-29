@@ -14,6 +14,9 @@ import sys,glob,os,openpyxl
 T=sys.argv[1]; m=0; n=0
 for f in sorted(glob.glob(T+'/ejo/*.xlsx')):
     wb=openpyxl.load_workbook(f,data_only=True); n+=1; a=openpyxl.load_workbook(T+'/ej/'+os.path.basename(f),data_only=True)
+    if 'Calculadora' in wb.sheetnames:
+        for r in wb['Calculadora'].iter_rows(min_col=2, max_col=9):
+            if r[0].value == 'Estado de los datos' and isinstance(r[7].value, (int, float)) and r[7].value > 0: m += 1; print(os.path.basename(f), 'datos sin llegar:', r[7].value)
     for ws in wb:
         ocul={k for k,d in ws.column_dimensions.items() if d.hidden}
         for r in ws.iter_rows():

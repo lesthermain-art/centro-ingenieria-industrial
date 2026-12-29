@@ -39,13 +39,28 @@ else: D['teo'] = teo
 pon(f, t[:i] + J(D) + cola); pon(m, u[:mi] + J(M) + u[mj:])
 # Excel
 O, IM = {}, {}; L = {os.path.basename(x).split('_')[0]: x for x in glob.glob(C['excel'] + '/**/*.xlsx', recursive=True) if not os.path.basename(x).startswith('00_')}; ME = json.load(open(C['meta'], encoding='utf8')) if C.get('meta') else {}
+def reduce(d):
+    # fotos pesadas: misma imagen a 900 px como máximo, para que el Excel que arma la app pese poco
+    if len(d) < 110000: return d
+    import io; from PIL import Image
+    g = Image.open(io.BytesIO(d)); f = g.format; g.thumbnail((900, 900), Image.LANCZOS); o = io.BytesIO()
+    if f == 'JPEG': g.convert('RGB').save(o, 'JPEG', quality=80, optimize=True)
+    else: g.save(o, f, optimize=True)
+    return o.getvalue() if o.tell() < len(d) else d
 def celdas(c, partes):
     if c['code'] in ME: return {v: r for v, r in ME[c['code']]['inputs'].items()}
-    raise SystemExit('falta meta de ' + c['code'])
+    # sin meta.json: las filas se ubican por el rótulo de la columna B, en orden
+    import openpyxl
+    ws = openpyxl.load_workbook(L[c['code']]).worksheets[0]; R, u = {}, 0
+    for i in c['inputs']:
+        q = [r for r in range(u + 1, ws.max_row + 1) if str(ws.cell(r, 2).value or '').strip() == i['l'].strip() and str(ws.cell(r, 9).value or '')[:1] == '=']
+        if not q: raise SystemExit(f"{c['code']}: no está la fila de «{i['l']}»")
+        R[i['v']] = u = q[0]
+    return R
 for c in DATA['calcs']:
     z = zipfile.ZipFile(L[c['code']]); pa = {n: z.read(n).decode('utf8') for n in z.namelist() if n.endswith(('.xml', '.rels', '.vml'))}; im = {}
     for n in z.namelist():
-        if '/media/' in n: d = z.read(n); h = hashlib.sha1(d).hexdigest()[:12]; im[n] = h; IM[h] = base64.b64encode(d).decode()
+        if '/media/' in n: d = reduce(z.read(n)); h = hashlib.sha1(d).hexdigest()[:12]; im[n] = h; IM[h] = base64.b64encode(d).decode()
     q = subprocess.run(['node', AQUI + '/industria2026/limpia.js', c['code']], input=J(pa), capture_output=True, text=True, check=True).stdout
     co = zlib.compressobj(9, zlib.DEFLATED, -15); zz = co.compress(q.encode()) + co.flush(); cel = {}; R = celdas(c, pa)
     for it in c['inputs']:

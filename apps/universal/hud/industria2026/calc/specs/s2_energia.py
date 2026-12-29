@@ -142,7 +142,7 @@ CALCS.append(C('CB-03', 'CAR', 'Costo por tonelada de CO₂ evitada y precio int
   I('r', 'Tasa de descuento', '%/año', '', 12, min=0, max=100, sym='r'),
   I('kW', 'Electricidad evitada al año', 'kWh/año', 'Escriba un valor negativo si la medida consume más electricidad.', 60000, min=-1000000000, sym='E_e', grp='B · Energía evitada'),
   I('te', 'Tarifa de electricidad', 'Q/kWh', '', 1.35, min=0, sym='c_e'),
-  I('Fe', 'Factor de emisión de la red eléctrica', 'kg CO₂e/kWh', 'Use el factor oficial más reciente de su país; el valor guía es solo un ejemplo.', 0.35, min=0, max=2, sym='F_e'),
+  I('Fe', 'Factor de emisión de la red eléctrica', 'kg CO₂e/kWh', 'Guatemala 2024: 0.2945 (MEM, Balance Energético 2024). Use el del año que reporta.', 0.2945, min=0, max=2, sym='F_e'),
   I('Qc', 'Combustible evitado al año', 'gal/año', 'Escriba 0 si no aplica.', 2500, min=0, units=[('gal/año', 1), ('L/año', 0.264172)], sym='Q_c'),
   I('tc', 'Precio del combustible', 'Q/gal', '', 27, min=0, sym='c_c'),
   I('Fc', 'Factor de emisión del combustible', 'kg CO₂e/gal', 'Diésel: 10.2 kg CO₂ por galón.', 10.2, min=0, sym='F_c'),

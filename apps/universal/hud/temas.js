@@ -16,6 +16,7 @@ const TEMAS = {
   ['Transformadores, motores y electrónica de potencia', 'l03 EL-21 EL-22 EL-23 EL-24 EL-25;l01 V.16.17;l02 E-06 E-08 U-01 U-02 U-03 U-04 U-05;titan E-06 E-08'],
   ['Respaldo eléctrico y energía solar', 'l03 EL-26 EL-27 EL-28 EL-29;l04 E-04 SV-01;l02 G-01 G-02 L-06;titan G-01 G-02 L-06'],
   ['Gestión de la energía y baterías', 'l22 EN-*;l14 K-06'],
+  ['Hidrógeno verde', 'l20 HV-*'],
   ['Iluminación', 'l03 EL-30 EL-31;l04 I-01 I-02;l02 P-06 P-10 P-11;titan P-06'],
   ['Pozos: estudio, perforación y pruebas', 'l05 P-* H-* D-* E-* G-* B-* Q-* F-01 F-02 F-03'],
   ['Hidráulica, tuberías y bombas', 'l05 T-* M-* L-*;l06 H-*;l04 A-03;l01 V.16.16;l02 F-*;titan F-*'],
@@ -29,6 +30,7 @@ const TEMAS = {
   ['Distribución en planta y espacios', 'l04 D-* W-* A-02 G-04;l01 II.11.6'],
   ['Estructuras y cimentaciones', 'l04 S-* C-*;l02 S-*;titan S-*'],
   ['Naves: techos, pisos y drenaje', 'l04 P-* R-* SV-02;l02 P-07 P-08 P-09 P-13'],
+  ['Edificios sostenibles (LEED)', 'l20 LE-*'],
   ['Ventilación, clima y agua de la planta', 'l04 V-* A-*;l02 P-12 V-*;titan V-*'],
   ['Máquinas, transmisiones y uniones', 'l07 T-* J-*;l02 S-03 Y-* W-* M-01 M-05;titan S-03 M-01 M-05'],
   ['Gestión, confiabilidad y costos del mantenimiento', 'l07 G-* C-* M-*;l22 IA-01;l03 EL-34;l01 II.11.4;titan I-07'],
@@ -38,6 +40,9 @@ const TEMAS = {
   ['Balanceo, capacidad y aprendizaje', 'l16 BL-* CA-* AM-02 AM-03;l01 II.10.4 II.10.5 II.10.6 II.10.8 II.11.3;l04 D-03;l09 L-08 L-13 L-14 L-18;l11 MR-04;titan I-03'],
   ['OEE e indicadores de producción', 'l01 II.11.5;l07 G-02;l09 L-09 L-10 L-11 L-12;l14 K-*;titan I-01'],
   ['Robots, IA y planta digital', 'l22 RB-* IA-* GD-* VD-*'],
+  ['Industria 4.0: redes, datos, MES y gemelo digital', 'l21 MD-* SN-* RD-* PR-* ES-*'],
+  ['Redes neuronales, visión e IA generativa', 'l21 NN-* GN-*'],
+  ['Ciberseguridad industrial', 'l21 CS-* RC-*'],
   ['Lean Manufacturing', 'l09'],
   ['Pronósticos de la demanda', 'l17 PN-*;l01 II.7.1;l11 PR-*;l14 R-03 R-04 R-05'],
   ['Planeación, programación y control', 'l17;l01 II.7.4 II.7.5 II.7.6;l11 MR-*'],
@@ -62,6 +67,12 @@ const TEMAS = {
   ['Estrés térmico y agentes químicos', 'l10 T-* Q-*;l04 V-05;l16 ER-07;l02 H-02;titan H-02'],
   ['Ergonomía y carga física', 'l10 ER-*;l04 G-01 G-02;l01 III.13.5;l16 ER-*;titan H-03'],
   ['Riesgo psicosocial y carga mental', 'l22 PS-*'],
+  ['Gestión ambiental ISO 14001 y agua', 'l20 GA-* AG-*'],
+  ['Huella de carbono y finanzas del clima', 'l20 HC-* FS-*'],
+  ['Ciclo de vida, economía circular y retorno', 'l20 CV-* EC-* LI-*'],
+  ['Seguridad de procesos: HAZOP, LOPA y SIL', 'l23 GP-* HZ-* SL-*'],
+  ['Integridad de equipos y áreas explosivas', 'l23 RB-* AT-*'],
+  ['Inocuidad: BPM, HACCP y cadena de frío', 'l23 HC-* TE-* HI-*'],
   ['Ambiente, aguas residuales y carbono', 'l22 CB-*;l01 V.15.1 V.16.10;l04 A-05;l09 L-36;l11 TR-08;titan I-10']],
  log:[['Inventarios', 'l11 IN-*;l01 II.7.2 II.7.3 II.7.7 II.12.18;l07 G-05;l09 L-02 L-23;titan I-04;l13 IN-*'],
   ['Almacenes y centros de distribución', 'l11 AL-*;l04 W-01 W-02 W-03;l01 V.16.20;l02 L-01 L-05;titan L-01 L-05'],
@@ -69,6 +80,7 @@ const TEMAS = {
   ['Transporte y distribución', 'l11 TR-*;l04 L-02;l01 IV.14.1 IV.14.2 V.16.19;l02 L-03 L-04;titan L-03 L-04'],
   ['Compras, proveedores e indicadores', 'l11 KP-*;l22 SC-*;l01 IV.14.3'],
   ['Incoterms, aduanas y regímenes', 'l19 IC-* AD-* RE-*;l11 CE-*'],
+  ['Café y cacao sin deforestación (EUDR)', 'l20 DF-*'],
   ['Transporte internacional', 'l19 MT-* AT-*'],
   ['Pagos, seguros y costo de importar', 'l19 PG-* CP-*']],
  fin:[['Costeo y control de costos', 'l18 C-* M-* F-* O-* P-* J-* A-* E-*;l01 I.3.2 I.3.3 I.3.9 I.3.11 V.16.5'],
@@ -82,7 +94,7 @@ const TEMAS = {
   ['Cuantificación y presupuesto de obra', 'l15 CU-* PU-* PR-*']]
 };
 /* cada libro, en el área de su materia; el 1 y la ruta abarcan toda la carrera y tienen apartado propio («gen») */
-Object.entries({b01:'gen', b10:'seg', b14:'cal', titan3:'seg', ruta:'gen'}).forEach(([k, a]) => { const l = D.libros.find(x => x.id === k); if (l) l.a = a; });
+Object.entries({b01:'gen', b10:'seg', b14:'cal', titan3:'seg', b20:'seg', b23:'seg', ruta:'gen'}).forEach(([k, a]) => { const l = D.libros.find(x => x.id === k); if (l) l.a = a; });
 const temaDe = (() => {
  const exacto = {}, prefijo = {}, pagina = {};
  Object.keys(TEMAS).forEach(a => TEMAS[a].forEach(([t, reglas], j) => reglas.split(';').forEach(r => { const [p, ...cs] = r.trim().split(/\s+/), v = {a, t, j};
@@ -90,4 +102,4 @@ const temaDe = (() => {
  return (p, c) => exacto[p + '|' + c] || prefijo[p + '|' + c.replace(/[^-]*$/, '')] || pagina[p];
 })();
 /* el icono de cada grupo por libro sigue el área del libro */
-Object.entries({l01:'gen', titan:'gen', l10:'seg', l14:'cal'}).forEach(([k, a]) => { if (D.paginas[k]) D.paginas[k][2] = a; });
+Object.entries({l01:'gen', titan:'gen', l10:'seg', l14:'cal', l20:'seg', l23:'seg'}).forEach(([k, a]) => { if (D.paginas[k]) D.paginas[k][2] = a; });
