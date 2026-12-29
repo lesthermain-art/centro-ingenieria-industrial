@@ -3,7 +3,7 @@ const SIMS = [], SIM = s => SIMS.push(s);
 const $ = (s, r = document) => r.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const ICO = { fav: '<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5-4.9-2.7L7.1 19l1-5.5L4 9.7 9.6 9z"/>', atras: '<path d="M15 5l-7 7 7 7"/>', pdf: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/>', xls: '<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>', des: '<path d="M9 7H4V2M4.5 7a9 9 0 1 1-1.4 6"/>', gua: '<path d="M6 3h12v18l-6-5-6 5z"/>', rei: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>' };
 const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
-const AREAS = ['Estructuras', 'Fluidos', 'Producción', 'Control'];
+const AREAS = ['Estructuras', 'Fluidos y energía', 'Producción', 'Logística', 'Personas y seguridad', 'Gestión', 'Control y robots'];
 const APP = {
   s: null, v: null, h: null, vis: null, hist: [], dis: [], dl: null, db: null, col: null,
   valores(s) { return Object.fromEntries(s.campos.filter(c => c.k).map(c => [c.k, c.v])); },
