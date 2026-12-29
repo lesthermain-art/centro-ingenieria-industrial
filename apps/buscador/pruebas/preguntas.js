@@ -137,4 +137,19 @@ que pasa si subo los precios|precio
 vale la pena ir a una feria|eria
 vender directo o por distribuidor|istribuidor
 por que bajo mi venta|venta
-cuanto cuesta atender a un cliente|servir`.split('\n').map(l => { const [q, ...r] = l.split('|'); return [q, r[0] === '-' ? null : new RegExp(r.join('|'))]; });
+cuanto cuesta atender a un cliente|servir
+que combustible es mas barato para la caldera|ombustible
+cuanto me cuesta el vapor|vapor
+de que tamaño necesito la caldera|aldera
+mi caldera gasta mucho combustible eficiencia|aldera|ficiencia|chimenea
+cada cuanto purgar la caldera|urga
+diametro de tuberia de vapor|tubería de vapor
+que espesor de aislamiento le pongo a la tuberia|spesor
+cuanto pierdo por fugas de aire comprimido|ugas
+de que tamaño el tanque de aire|anque de aire
+que compresor me conviene comprar|ompresor
+carga termica de un cuarto frio|uarto frío
+cuanto tarda en congelarse un producto|ongela
+fabricar hielo cuanto cuesta|ielo
+torre de enfriamiento agua de reposicion|torre
+fuga de amoniaco en el cuarto de maquinas|efrigerante`.split('\n').map(l => { const [q, ...r] = l.split('|'); return [q, r[0] === '-' ? null : new RegExp(r.join('|'))]; });

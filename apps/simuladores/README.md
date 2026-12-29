@@ -1,6 +1,6 @@
 # Simuladores de ingeniería
 
-1,352 simuladores: 24 sistemas completos (`src/sims/`) y 1,328 convertidos de las calculadoras de la app universal con un solo motor (`src/core/universal.js`).
+1,464 simuladores: 24 sistemas completos (`src/sims/`) y 1,440 convertidos de las calculadoras de la app universal con un solo motor (`src/core/universal.js`).
 
 - Armar: `python3 tools/build.py` → `dist/SIMULADORES_INGENIERIA.html` (sin internet, todo adentro) y `dist/web/` (enlace de Claude: página y carpeta `xl/` con las plantillas de Excel que se bajan al pedirlas).
 - Datos: `datos/calc/*.json` salen de la app universal con `tools/convierte.js` (859 de campos) y `tools/extrae.js` (116 del Libro 1 y 63 de matrices); `tools/indice.js` arma el menú y `tools/guia_l01.js` tiene los ejemplos de las tablas del Libro 1.
