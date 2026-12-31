@@ -9,7 +9,7 @@ function lecturas(t){
   let v=[''];const w=t.split(' ');
   w.forEach((x,i)=>{
     x=SIN_AP[x]||NUMS[x]||x;let o=[x],m;const sig=w.slice(i+1).find(y=>!/^(not|never|always|ever|just|already)$/.test(y))||'';
-    if(x==="can't")o=['cannot'];else if(x==="won't")o=['will not'];else if(x==="let's")o=['let us'];
+    if(x==="'s")o=['is','has'];else if(x==="can't")o=['cannot'];else if(x==="won't")o=['will not'];else if(x==="let's")o=['let us'];
     else if(m=x.match(/^(.+)n't$/))o=[m[1]+' not'];
     else if(m=x.match(/^(.*)'(m|re|ve|ll)$/))o=[(m[1]+' '+{m:'am',re:'are',ve:'have',ll:'will'}[m[2]]).trim()];
     else if(m=x.match(/^(.*)'d$/))o=PARTIC.has(sig)?[m[1]+' would',m[1]+' had']:[(m[1]+' would').trim()];

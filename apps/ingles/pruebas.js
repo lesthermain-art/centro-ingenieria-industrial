@@ -2,7 +2,7 @@
 const {chromium,devices}=require('playwright'),fs=require('fs'),path=require('path');
 const F=path.resolve(process.argv[2]),OUT=process.argv[3]||'/tmp';let mal=0;const no=(...a)=>{mal++;console.log('FALLA',...a)};
 const src=n=>fs.readFileSync(__dirname+'/src/'+n,'utf8');
-const M=new Function(['base.js','nivel1.js','nivel2.js','nivel3.js','nivel4.js','glosario.js','dudas.js','motor.js','anchos.js','pdf.js'].map(src).join('\n')+';return{LEC,LID,GLOS,DUDAS,TIEMPOS,DIFS,NIVELES,lecturas,acepta,ordenes,construir,SUJ,VERB,TENSE,permite,bloques,guiaPDF,TLEC}')();
+const M=new Function(['base.js','nivel1.js','nivel2.js','nivel3.js','nivel4.js','glosario.js','dudas.js','nivelacion.js','motor.js','anchos.js','pdf.js'].map(src).join('\n')+';return{LEC,LID,GLOS,DUDAS,TIEMPOS,DIFS,NIVELES,lecturas,acepta,ordenes,construir,SUJ,VERB,TENSE,permite,bloques,guiaPDF,TLEC,EXN,BANDAS,calificaNivel}')();
 /* contenido */
 const CON=[[/\bdo not\b/gi,"don't"],[/\bdoes not\b/gi,"doesn’t"],[/\bdid not\b/gi,"didn't"],[/\bcannot\b/gi,"can't"],[/\bwill not\b/gi,"won't"],[/\bis not\b/gi,"isn't"],[/\bare not\b/gi,"aren't"],[/\b(I|you|he|she|it|we|they) will\b/gi,"$1'll"],[/\bI am\b/g,"I'm"],[/\b(he|she|it) is\b/gi,"$1's"],[/\b(we|they|you) are\b/gi,"$1're"],[/\b(I|we|they|you) have (?=\w+(ed|en|ne|ought|ad|ound)\b)/gi,"$1've "],[/\b(I|he|she|we|they|you) would\b/gi,"$1'd"]];
 let nE=0,sinG=new Set();
@@ -26,6 +26,15 @@ const segundo=(S,V,C,t,f)=>{const x=P3.has(S),I=S==='I',am=I?'am':x?'is':'are',w
   if(be&&t==='presente')return j(am,C);if(be&&t==='pasado')return j(wa,C);
   return{presente:()=>d(x?'does':'do',V.b,x?V.s:V.b),pasado:()=>d('did',V.b,V.p),continuo:()=>j(am,V.g+' '+C),pascont:()=>j(wa,V.g+' '+C),will:()=>j('will',V.b+' '+C),going:()=>j(am,'going to '+V.b+' '+C),perfecto:()=>j(x?'has':'have',V.pp+' '+C),used:()=>d('did','use to '+V.b,'used to '+V.b),haveto:()=>d(x?'does':'do','have to '+V.b,(x?'has':'have')+' to '+V.b)}[t]?.()??j(t,V.b+' '+C)};
 M.SUJ.forEach((S,s)=>M.VERB.forEach((V,v)=>V.c.forEach((c,ci)=>M.TENSE.forEach(([t])=>['af','ne','pr'].forEach(f=>{if(!M.permite(v,t))return;nC++;const o=M.construir({s,v,c:ci,t,f,w:0}),e=segundo(S[0],V,c[0],t,f);if(o.en!==e)no('constructor',o.en,'|',e);if(/undefined|  /.test(o.es+o.n+o.r+o.en))no('texto',o.en,o.es);if(!M.acepta(o.en,[o.en]))no('motor',o.en)})))));
+/* examen de nivel */
+{const vis=new Set();M.EXN.forEach((q,v)=>{if(q.length!==40)no('variante',v+1,q.length);M.BANDAS.forEach(b=>['g','w','L','E'].forEach((k,i)=>q.filter(e=>e.b===b&&e.k===k).length===[4,2,2,2][i]||no('reparto',v+1,b,k)));
+  q.forEach(e=>{const u=e.k+e.p+(e.t||'');if(vis.has(u))no('repetida',u);vis.add(u);if(e.op&&new Set(e.op.map(o=>o.toLowerCase())).size!==e.op.length)no('opciones',e.id);if(e.l&&/^[a-z]+$/.test(e.l)&&!M.LID[e.l])no('tema',e.id,e.l);
+    if(e.ok)e.ok.forEach(a=>{[a,a.toUpperCase()].forEach(x=>M.acepta(x,e.ok)||no(e.id,a));CON.forEach(([r,c])=>{const x=a.replace(r,c);if(x!==a&&!M.acepta(x,e.ok))no(e.id,x)});if(/: /.test(e.p)&&M.acepta(e.p.split(': ').pop(),e.ok))no(e.id,'sin transformar')})});
+  /* perfiles simulados: domina hasta cierto nivel */
+  ['','A1','A2','B1','B2'].forEach((n,k)=>{const r={};q.forEach(e=>r[e.id]=M.BANDAS.indexOf(e.b)<k?1:0);if(M.calificaNivel(q,r).niv!==n)no('califica',v+1,n)});
+  const sinE={};q.filter(e=>e.k!=='E').forEach(e=>sinE[e.id]=e.b!=='B2'?1:0);const z=M.calificaNivel(q,sinE);if(z.niv!=='B1'||z.h[2]!==null)no('sin escucha');
+  const hueco={};q.forEach(e=>hueco[e.id]=e.b==='A2'?0:1);if(M.calificaNivel(q,hueco).niv!=='A1')no('hueco en A2')});
+  /* responder al azar no debe dar nivel */let az=0;for(let i=0;i<4000;i++){const q=M.EXN[i%5],r={};q.forEach(e=>r[e.id]=e.op&&Math.random()<1/e.op.length?1:0);if(M.calificaNivel(q,r).niv)az++}console.log('Al azar obtiene A1 o más:',(az/40).toFixed(2),'%');if(az>40)no('azar')}
 const pdf=M.guiaPDF();fs.writeFileSync(OUT+'/guia.pdf',pdf);
 console.log(`Contenido: ${M.LEC.length} lecciones, ${nE} ejercicios, ${nC} oraciones del constructor, PDF ${Math.round(pdf.length/1024)} KB, fallas ${mal}`);
 /* interfaz */
@@ -52,11 +61,21 @@ for(const [nom,cx] of [['iPhone SE',devices['iPhone SE']],['iPhone 15',devices['
   if(seq.join(' ')!=='1:3 2:7 3:14 4:0')no(nom,'pasos de repaso',seq.join(' '));
   /* examen */
   for(const n of [1,2,3,4]){await p.evaluate(n=>location.hash='examen-'+n,n);await p.waitForTimeout(30);await p.click('[data-a=exam]');const L=await p.evaluate(()=>new Set(_p.S.q.map(e=>e.l)).size+'/'+new Set(_p.S.q.map(e=>e.id)).size);if(L!==M.LEC.filter(l=>l.n===n).length+'/20')no('examen reparto',L);for(let i=0;i<20;i++){await responde(i%(n+1)!==0);await p.click('#comp')}await p.waitForSelector('.fin');await rev('examen final')}
+  /* examen de nivel: las 5 variantes, con salida a medias */
+  await p.evaluate(()=>{window.di=0});await ve('nivel');const espera=['B1','A2','','B2','A1'];
+  for(let n=0;n<5;n++){await p.click('[data-a=nivelar]');if(await p.evaluate(()=>_p.N.v)!==n+1)no('variante');
+    for(let i=0;i<40;i++){if(n===0&&i===7){await p.click('[data-a=saleN]');await p.waitForTimeout(30);await rev('nivel a medias');await p.reload();await p.waitForTimeout(40);await p.click('[data-a=contN]');if(await p.evaluate(()=>_p.N.i)!==7)no('no continúa')}
+      const e=await p.evaluate(()=>{const o=_p.N.o[_p.N.i],e=_p.itemN(_p.N.v,o[0]);return{b:e.b,k:e.k,ok:e.ok,op:o[1]}});const bien=M.BANDAS.indexOf(e.b)<=M.BANDAS.indexOf(espera[n]);
+      if(n<2)await rev('nivel '+n+' '+i);if(e.k==='E'&&n===2){await p.click('[data-a=sinE]');await p.click('dialog button[value="1"]');break}
+      if(!bien&&i%2){await p.click('[data-a=nose]');continue}
+      if(e.op)await p.click('#on-'+(bien?e.op.indexOf(0):e.op.indexOf(1)));else await p.fill('#entN',bien?e.ok[0]:'zzz');await p.click('#sigN')}
+    await p.waitForSelector('.nv');const u=await p.evaluate(()=>_p.st.niv[_p.st.niv.length-1]);if(u.n!==espera[n])no('nivel',n+1,u.n,espera[n]);if(n===2&&u.h[2]!==null)no('escucha omitida');const dt=await p.$('details');if(dt)await p.click('summary');await rev('resultado nivel '+n)}
+  if(await p.evaluate(()=>_p.otraN())!==1)no('rotación');await p.reload();await p.waitForTimeout(40);if(!await p.$('details'))no('detalle tras recargar');await ve('inicio');if(!/Su nivel: A1/.test(await p.textContent('#app')))no('nivel en inicio');
   /* práctica, PDF, exportar, importar, borrar, salir del examen */
   await p.evaluate(()=>location.hash='practica');await p.waitForTimeout(30);for(const t of M.TENSE.slice(1))await p.click(`[data-pt="${t[0]}"]`);await p.click('[data-a=prac]');for(let i=0;i<10;i++){await responde(true);await p.click('#comp');if(!await p.evaluate(()=>_p.S.fb.ok))no('práctica');await p.click('[data-a=sig]')}
   await p.evaluate(()=>location.hash='inicio');await p.waitForTimeout(30);let [d]=await Promise.all([p.waitForEvent('download'),p.click('[data-a=pdf]')]);if(!fs.readFileSync(await d.path()).slice(0,5).equals(Buffer.from('%PDF-')))no('pdf');
   await p.evaluate(()=>location.hash='progreso');await p.waitForTimeout(30);[d]=await Promise.all([p.waitForEvent('download'),p.click('[data-a=exp]')]);const J=OUT+'/prog.json';await d.saveAs(J);const an=await p.evaluate(()=>Object.keys(_p.st.les).length);
-  await p.click('[data-a=bor]');await p.click('dialog button[value="1"]');await p.waitForTimeout(50);if(await p.evaluate(()=>Object.keys(_p.st.les).length))no('borrar');await p.setInputFiles('#arch',J);await p.click('dialog button[value="1"]');await p.waitForTimeout(80);if(await p.evaluate(()=>Object.keys(_p.st.les).length)!==an)no('importar');await p.reload();if(await p.evaluate(()=>Object.keys(_p.st.les).length)!==an)no('no persiste');
+  await p.click('[data-a=bor]');await p.click('dialog button[value="1"]');await p.waitForTimeout(50);if(await p.evaluate(()=>Object.keys(_p.st.les).length))no('borrar');await p.setInputFiles('#arch',J);await p.click('dialog button[value="1"]');await p.waitForTimeout(80);if(await p.evaluate(()=>Object.keys(_p.st.les).length)!==an||await p.evaluate(()=>_p.st.niv.length)!==5)no('importar');await p.reload();if(await p.evaluate(()=>Object.keys(_p.st.les).length)!==an)no('no persiste');
   await p.evaluate(()=>location.hash='examen-1');await p.waitForTimeout(30);await p.click('[data-a=exam]');await responde(true);await p.click('#comp');await p.evaluate(()=>location.hash='inicio');await p.waitForSelector('dialog[open]');await p.click('dialog button[value=""]');if(!await p.evaluate(()=>!!_p.S))no('cancelar salida');await p.click('[data-a=sale]');await p.click('dialog button[value="1"]');await p.waitForTimeout(60);if(await p.evaluate(()=>!!_p.S))no('salir');
   /* continuar lección a medias */
   await p.evaluate(()=>location.hash='leccion-tobe');await p.waitForTimeout(30);await p.click('[data-a=lec]');await responde(true);await p.click('#comp');await p.click('[data-a=sig]');await p.reload();if(!/ejercicio 2/.test(await p.textContent('[data-a=lec]')))no('continuar');await p.click('[data-a=lec]');if(await p.evaluate(()=>_p.S.i)!==1)no('continuar índice');await p.click('[data-a=sale]');

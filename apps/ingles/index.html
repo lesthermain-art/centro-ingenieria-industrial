@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Gramática esencial del inglés</title>
-<meta name="claude:search" content="App para aprender la gramática esencial del inglés, explicada en español, desde cero hasta nivel intermedio. Trae 39 lecciones con 390 ejercicios, constructor de oraciones, línea de tiempo de los tiempos verbales, buscador de dudas, repaso espaciado, exámenes por nivel y guía de bolsillo en PDF. Fondo negro con acento celeste y menú en forma de reactor.">
+<meta name="claude:search" content="App para aprender la gramática esencial del inglés, explicada en español, desde cero hasta nivel intermedio. Trae 39 lecciones con 390 ejercicios, constructor de oraciones, línea de tiempo de los tiempos verbales, buscador de dudas, repaso espaciado, exámenes por nivel, examen de cinco variantes que calcula el nivel de A1 a B2 y guía de bolsillo en PDF. Fondo negro con acento celeste y menú en forma de reactor.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="format-detection" content="telephone=no">
@@ -100,6 +100,15 @@ m-s,m-a,m-v,m-c{font-weight:600}m-s{color:var(--cl)}m-a{color:var(--c)}m-v{color
 .gru{border:0;margin:0 0 18px;padding:0}.gru legend{padding:0;color:var(--t2);margin-bottom:8px}.chs{display:flex;flex-wrap:wrap;gap:8px}
 .ch{min-height:44px;padding:8px 14px;border:1px solid var(--ln2);border-radius:3px;background:#000}.ch[aria-pressed=true]{background:#0b2530;border-color:var(--c);color:var(--cl);box-shadow:inset 0 0 0 1px var(--c);font-weight:600}.ch:disabled{color:#5a6d75;border-style:dashed;cursor:not-allowed}
 .sw{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.sw input{appearance:none;width:46px;height:26px;border-radius:13px;border:1.5px solid var(--ln2);position:relative;margin:0;flex:none;cursor:pointer}.sw input::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:var(--t2)}.sw input:checked{border-color:var(--c);background:#0b2530}.sw input:checked::after{left:23px;background:var(--c)}
+
+/* examen de nivel */
+.pas{border:1px solid var(--ln2);border-radius:3px;background:var(--p1);padding:16px;margin:0 0 18px;line-height:1.6}
+.esc{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;border:1px solid var(--c);border-radius:3px;padding:12px 18px;margin:0 0 20px;color:var(--cl);font-weight:600}.esc .ic{width:30px;height:30px}.esc small{display:block;font-size:14px;font-weight:400;color:var(--t2)}.esc:disabled{border-color:var(--ln2);color:var(--t2);cursor:default}
+.lk{min-height:44px;color:var(--cl);width:100%;text-align:center;margin-top:8px}.sec-n{color:var(--t2);font-size:14px;white-space:nowrap}
+.nv{text-align:center;padding:10px 0 22px}.nv svg{width:min(250px,70vw);display:block;margin:0 auto 12px}.nv h2{font-size:24px}.nv p{max-width:52ch;margin:8px auto 0}
+.bar{display:grid;grid-template-columns:92px 1fr 52px;gap:12px;align-items:center;padding:9px 0}.bar>b{font-weight:600}.bar>span:last-child{text-align:right;font-variant-numeric:tabular-nums}.bar .r{position:relative;height:12px;background:var(--p2);border-radius:2px}.bar .r i{position:absolute;inset:0 auto 0 0;background:var(--co);border-radius:2px}.bar .r.ok i{background:var(--c)}.bar .r.m::after{content:"";position:absolute;left:70%;top:-4px;bottom:-4px;width:2px;background:var(--cl)}
+details{border-top:1px solid var(--ln)}summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;color:var(--cl);list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;font-weight:400}details[open]>summary::after{content:"–"}
+.his li{display:grid;grid-template-columns:1fr auto auto;gap:16px;padding:11px 0;border-top:1px solid var(--ln)}.his b{min-width:34px;text-align:right;color:var(--cl)}
 
 /* línea de tiempo */
 .eje-t{display:grid;grid-template-columns:1fr 1fr 1fr;color:var(--t2);font-size:14px;margin:18px 0 6px}.eje-t span:nth-child(2){text-align:center;color:var(--cl)}.eje-t span:nth-child(3){text-align:right}
@@ -1128,6 +1137,234 @@ const DIFS={'presente+continuo':'Rutina frente a este momento. Con every day, pr
 'continuo+goingto':'Se parecen por am, is, are. I am working: ahora. I am going to work: después.',
 'presente+will':'El presente habla de lo habitual. Will mira hacia adelante.'};
 
+/* Examen de nivel: 5 variantes. En cada una, por nivel (A1, A2, B1, B2): 4 de elegir (g), 2 de escribir (w), 1 lectura con 2 preguntas (L) y 2 de escucha (E).
+   g|oración|correcta;malas|tema   w|instrucción|respuestas|tema   L|texto|pregunta|opciones|pregunta|opciones   E|lo que se oye|pregunta|opciones
+   La primera opción siempre es la correcta; la app las mezcla. Tema: id de una lección o un nombre. */
+const BANDAS=['A1','A2','B1','B2'];
+const EXN=[`
+#A1
+g|My brother ___ a teacher.|is;are;am;be|tobe
+g|___ you like coffee?|Do;Does;Are;Is|dodoes
+g|There ___ three books on the table.|are;is;have;has|thereis
+g|This is Ana. ___ house is very big.|Her;His;She;Hers|posesivos
+w|She ___ in an office every day. (work, presente)|works|presente
+w|Escriba en negativa: I have a car.|I do not have a car.;I have no car.;I have not got a car.|have
+L|My name is Carlos. I am from Peru, but I live in Guatemala with my wife and two children. I work in a hospital. I start work at seven in the morning and finish at three. In the afternoon, I play football with my children.|Where does Carlos live now?|In Guatemala;In Peru;In a hospital|What does he do in the afternoon?|He plays with his children;He starts work;He visits the hospital
+E|Hello. My name is Laura. I have one brother and two sisters.|How many sisters does Laura have?|Two;One;Three
+E|The bank opens at nine and closes at four.|What time does the bank close?|At four;At nine;At five
+#A2
+g|We ___ to the city last weekend.|went;go;goed;have gone|pasadoirr
+g|This bag is ___ than that one.|cheaper;more cheap;cheapest;cheap|comparativos
+g|How ___ milk do we need?|much;many;few;long|cantidad
+g|You look ill. You ___ see a doctor.|should;should to;ought;are|modales
+w|Look! The children ___ in the garden now. (play)|are playing|continuo
+w|Escriba en pregunta: She bought a new phone.|Did she buy a new phone?|did
+L|Dear guests, breakfast is from 6:30 to 10:00 in the restaurant on the first floor. The swimming pool is closed this week because we are cleaning it. You can use the pool at the Hotel Sol, across the street, for free. Please show them your room key.|Why can't guests swim at this hotel?|The pool is being cleaned;The pool is only for groups;The pool is too expensive|What do guests need at the Hotel Sol?|Their room key;Some money;A breakfast ticket
+E|I usually take the bus to work, but yesterday I went by car because it was raining.|How did the speaker go to work yesterday?|By car;By bus;On foot
+E|Don't buy bread. We have a lot at home. But we need eggs and some milk.|What does the speaker want?|Eggs and milk;Bread and milk;Bread and eggs
+#B1
+g|I ___ Ana since 2015.|have known;know;knew;am knowing|forsince
+g|If I ___ the answer, I would tell you.|knew;know;would know;have known|cond2
+g|The woman ___ car was stolen called the police.|whose;who;which;that|Relativo whose
+g|When we got to the station, the train ___, so we took a taxi.|had already left;has already left;already leaves;would already leave|Pasado perfecto
+w|This bridge ___ in 1990. (build, en pasiva)|was built|pasiva
+w|Thank you for ___ me yesterday. (help)|helping|gerinf
+L|When Marta lost her job at the bank, she was worried about money, but she had always wanted to bake. She started selling cakes to her neighbours at weekends. At first she made almost nothing. Then a customer posted a photo of one of her cakes online, and orders began to arrive from all over the city. Today she has three employees, although she still decorates every cake herself because, she says, that is the part she enjoys most.|What changed Marta's business?|A photo that a customer shared;A loan from the bank;A new employee|Why does Marta decorate the cakes herself?|She likes doing it;Her employees don't know how;It is cheaper
+E|I was going to call you last night, but my phone died and I couldn't find my charger until this morning.|Why didn't the speaker call last night?|The phone had no battery;The phone was stolen;The speaker forgot
+E|The meeting has been moved from Tuesday to Thursday, but it will still start at ten o'clock in the main office.|What is different about the meeting?|The day;The time;The place
+#B2
+g|If I had studied medicine, I ___ a doctor now.|would be;will be;had been;would have|Condicional mixto
+g|The lights are off and the car isn't here. They must ___ out.|have gone;had gone;going;gone|Deducción en pasado
+g|By this time next year, she ___ her degree.|will have finished;will finishing;has finished;would have finished|Futuro perfecto
+g|___ the heavy traffic, we arrived on time.|Despite;Although;However;Even though|Despite y although
+w|I'm sorry now that I spent so much. I wish I ___ so much money. (not spend)|had not spent|Wish con pasado perfecto
+w|Escriba en pasiva: They are repairing the road.|The road is being repaired.;The road is being repaired by them.|Pasiva avanzada
+L|Working from home was once seen as a privilege, but many companies now question whether it delivers what it promised. Studies often report that individual output remains stable, or even rises, when people avoid commuting. What tends to suffer is less visible: informal conversations through which new staff learn how things are really done. Some managers have responded by demanding a full return to the office. A more sensible approach, arguably, is to decide which tasks genuinely benefit from people being in the same room, and to stop treating presence as proof of effort.|According to the text, what is the main cost of remote work?|New employees learn less from informal contact;Individuals produce much less;Commuting becomes more expensive|What does the writer think of a full return to the office?|It is not the best solution;It is long overdue;It proves people work hard
+E|I wouldn't say the film was bad. It's just that, after everything I'd read about it, I was expecting something far more original.|What does the speaker think of the film?|It was disappointing;It was excellent;It was the worst film ever
+E|Had I known the shop closed early on Fridays, I wouldn't have driven all the way across town.|What happened?|The speaker arrived and the shop was closed;The speaker decided not to go;The speaker got there just in time
+`,`
+#A1
+g|They ___ from Mexico.|are;is;am;be|tobe
+g|She ___ TV in the morning.|doesn't watch;don't watch;not watch;isn't watch|dodoes
+g|I have ___ orange and two apples.|an;a;some;any|articulos
+g|That is Luis. I work with ___.|him;he;his;her|objeto
+w|My sister ___ two dogs. (have, presente)|has|have
+w|Escriba en pregunta: They live in the city.|Do they live in the city?|dodoes
+L|Hi Tom, I am at the supermarket. I have the bread and the fish, but there is no cheese here. Can you buy cheese at the small shop near your office? We eat at eight. Thank you! Emma|What does Emma need Tom to buy?|Cheese;Bread;Fish|Where is Emma?|At the supermarket;At the office;At home
+E|My birthday is in June, and my mother's birthday is in July.|When is the speaker's birthday?|In June;In July;In January
+E|The coffee is three dollars and the sandwich is five dollars.|How much is the sandwich?|Five dollars;Three dollars;Eight dollars
+#A2
+g|I ___ TV when you called me.|was watching;have watched;am watching;watch|pasadocont
+g|This is ___ hotel in the city.|the most expensive;the more expensive;most expensive;the expensivest|superlativos
+g|There isn't ___ water in the bottle.|any;some;many;no|cantidad
+g|If it rains tomorrow, we ___ at home.|will stay;would stay;stayed;staying|cond1
+w|I ___ my keys yesterday, but I found them today. (lose)|lost|pasadoirr
+w|Escriba en negativa: He went to the party.|He did not go to the party.|did
+L|Sara wanted to visit her grandmother on Saturday, but there were no buses because of the snow. She phoned her and they talked for an hour. On Sunday the weather was better, so her father drove her there. Her grandmother made soup, and they looked at old photos together.|Why didn't Sara go on Saturday?|There were no buses;She was ill;Her grandmother was away|How did she travel on Sunday?|By car;By bus;By train
+E|I'm going to visit my cousin in Canada next month. I have the ticket, but I don't have a visa yet.|What does the speaker still need?|A visa;A ticket;A cousin's address
+E|Turn left at the church, and the museum is on your right, opposite the park.|What is opposite the museum?|The park;The church;The station
+#B1
+g|She ___ in this company for ten years, and she still loves it.|has worked;works;worked;is working|forsince
+g|He told me that he ___ tired.|was;is being;be;has|Estilo indirecto
+g|I'm not used to ___ up so early.|getting;get;got;gets|Be used to + ing
+g|If you had asked me, I ___ you yesterday.|would have helped;would help;had helped;will help|Condicional 3
+w|If I ___ more time, I would learn to cook. (have)|had|cond2
+w|My parents ___ live in a village, but now they live in the city. (hábito o situación pasada, dos palabras)|used to|usedto
+L|Our town library almost closed last year. The council said that few people borrowed books any more and that the building was too expensive to heat. A group of students disagreed. Instead of only complaining, they asked visitors what they needed. Many answered that they wanted a quiet place to study and help with computers. The students offered to give free computer classes twice a week, and the number of visitors doubled in six months. The council has now promised to keep the library open for at least five more years.|Why did the council want to close the library?|It cost too much and was little used;The building was dangerous;The students wanted a new one|What did the students do first?|They found out what visitors needed;They bought new books;They painted the building
+E|The flight to Madrid has been delayed for two hours because of bad weather. Passengers should wait near gate twelve.|What should passengers do?|Wait near gate twelve;Go to another airport;Come back tomorrow
+E|I've been learning the piano for three years, but I've never played in front of other people.|What is true about the speaker?|The speaker has not performed in public;The speaker has just started learning;The speaker stopped playing three years ago
+#B2
+g|You ___ have bought milk. We already had plenty.|needn't;haven't to;don't need;mustn't|Needn't have
+g|I ___ for two hours when the bus finally came.|had been waiting;have been waiting;am waiting;was waited|Pasado perfecto continuo
+g|She speaks English as if she ___ a native speaker, but she isn't.|were;is being;be;will be|As if + pasado
+g|The new hospital is expected ___ next spring.|to be opened;being opened;to open it;opening|Pasiva avanzada
+w|He failed because he didn't study. If he ___, he would have passed. (study)|had studied|Condicional 3
+w|I hate this noise. I wish the neighbours ___ stop shouting. (deseo de que otro cambie, una palabra)|would|Wish con would
+L|It is tempting to believe that more information leads to better decisions. In practice, people who are given long lists of options frequently postpone choosing, or end up less satisfied with what they picked. One explanation is that every extra alternative adds another imagined outcome to regret. This does not mean that choice is harmful in itself. When people know what they value before they start looking, a wide range can be useful. The trouble begins when they expect the options themselves to tell them what they want.|What effect can too many options have?|People delay their decisions;People decide faster;People regret nothing|When is a wide range useful?|When people already know what matters to them;When the options are very similar;When someone else decides
+E|To be honest, I'd rather you hadn't mentioned the party to her. It was supposed to be a surprise.|Why is the speaker unhappy?|Someone revealed a secret;Nobody organised a party;The speaker wasn't invited
+E|The proposal has its merits, but unless they can bring the costs down, I can't see the board approving it.|What does the speaker think will happen?|It will probably be rejected as it is;It will certainly be approved;The board has already approved it
+`,`
+#A1
+g|___ is your name?|What;Who;Where;How|wh
+g|My parents ___ in a small house.|live;lives;living;is live|presente
+g|The keys are ___ the table.|on;at;of;to|inonat
+g|She can ___ very well.|swim;swims;to swim;swimming|can
+w|___ these your books? (be, presente)|Are|demostrativos
+w|Escriba en plural: This box is heavy.|These boxes are heavy.|plurales
+L|Anna's day: She gets up at six o'clock. She has breakfast with her sister. She goes to school by bus. After school, she studies in the library. She doesn't watch TV during the week, but on Saturday she watches films with her friends.|How does Anna go to school?|By bus;By car;On foot|When does she watch films?|On Saturday;Every day;After school
+E|My sister is a nurse and my father is a taxi driver.|What is the father's job?|Taxi driver;Nurse;Doctor
+E|It's cold today. Take your coat, please.|What is the weather like?|It is cold;It is hot;It is sunny
+#A2
+g|What ___ you do last Saturday?|did;do;were;have|did
+g|My new phone isn't as ___ my old one.|good as;better as;good than;well than|comparativos
+g|___ you ever eaten Japanese food?|Have;Did;Do;Are|perfecto
+g|I ___ to finish this report today. My boss needs it.|have;must;should;can|modales
+w|They ___ dinner when the phone rang. (have, acción en curso)|were having|pasadocont
+w|Escriba con going to: I will visit my aunt.|I am going to visit my aunt.|goingto
+L|For sale: a blue bicycle, two years old, in very good condition. I'm selling it because I have a new job in another city and I will drive to work. The price is 80 dollars, and it includes a lock and a small bag. Call me after six in the evening, because I can't answer the phone at work.|Why is the owner selling the bicycle?|Because of a new job in another city;Because the bicycle is broken;To buy a bigger bicycle|When should people call?|In the evening;In the morning;At lunchtime
+E|We wanted to eat at the Italian restaurant, but it was full, so we had pizza at home.|Where did they eat?|At home;At the restaurant;At a friend's house
+E|This jacket is nice, but it's too small. Do you have it in a bigger size?|What is the problem with the jacket?|The size;The colour;The price
+#B1
+g|I ___ that film twice. I don't want to see it again.|have seen;saw it;have saw;am seeing|perfecto
+g|These cars ___ in Germany.|are made;make;are making;made by|pasiva
+g|I don't mind ___ if there is no space on the bus.|walking;to walk;walk;walked|gerinf
+g|You won't pass the exam ___ you study.|unless;if;because;so|Unless
+w|How long ___ you been waiting? (ayudante, presente perfecto)|have|forsince
+w|She told me: "I am busy". Complete: She told me that she ___ busy. (be, pasado)|was|Estilo indirecto
+L|People often think that you need a gym to get fit, but research shows that small changes in daily life can make a real difference. Getting off the bus one stop earlier, using the stairs and standing up during phone calls all help. The key is to do these things every day rather than doing a lot of exercise once a month. Doctors also say that it is easier to keep a new habit if you connect it to something you already do, such as walking for ten minutes after lunch.|What is the main idea?|Small daily habits improve fitness;Gyms are the best place to exercise;Exercise once a month is enough|How can you keep a new habit more easily?|Join it to an existing routine;Pay for a gym;Do it only when you have time
+E|If I'd known you were coming, I would have cooked something special.|What does this mean?|The speaker did not know about the visit;The speaker cooked a special meal;The visitor did not come
+E|You can borrow my car this weekend as long as you bring it back before Sunday evening.|What is the condition?|Return the car before Sunday evening;Pay for the car;Drive it only on Sunday
+#B2
+g|He can't ___ the window. He was at school all day.|have broken;had broken;broke;be broken|Deducción en pasado
+g|If she weren't so shy, she ___ to him at the party last night.|would have spoken;will have spoken;had spoken;speaks|Condicional mixto
+g|The report ___ by the time the director arrives tomorrow.|will have been written;will be writing;has written;would be written|Futuro perfecto
+g|Not only ___ late, but he also forgot the documents.|did he arrive;he arrived;he did arrive;arrived he|Inversión
+w|I regret not calling her. I wish I ___ her. (call)|had called|Wish con pasado perfecto
+w|We ___ our house painted last month. (otra persona la pintó; verbo have)|had|Have something done
+L|Cities that plant trees along their streets usually advertise the benefits: cooler summers, cleaner air, happier residents. Fewer mention what happens afterwards. Young trees need regular watering for several years, and budgets seldom cover it, so a considerable share of them die before providing any shade. Announcing a million new trees makes headlines; keeping them alive does not. A city that planted half as many but looked after them properly would probably end up greener.|What problem does the writer describe?|Many trees die for lack of care;Trees make cities hotter;Residents dislike trees|What does the writer suggest?|Planting fewer trees and caring for them;Planting as many trees as possible;Spending more on advertising
+E|I was about to give up when, out of nowhere, someone returned my wallet with all the money still inside.|How did the story end?|The speaker got everything back;The speaker never found the wallet;The wallet was returned empty
+E|She's perfectly capable of doing the job. Whether she actually wants to is another matter.|What is the speaker unsure about?|Whether she is interested;Whether she is able;Whether the job exists
+`,`
+#A1
+g|___ he your brother?|Is;Are;Do;Does|tobe
+g|We ___ English on Mondays.|study;studies;studying;are study|presente
+g|There is ___ old man at the door.|an;a;two;any|articulos
+g|The children love ___ new school.|their;they;them;theirs|posesivos
+w|He ___ coffee every morning. (drink, presente)|drinks|presente
+w|Escriba en negativa: Ana can drive.|Ana cannot drive.;She cannot drive.|can
+L|Welcome to the City Museum. We are open from Tuesday to Sunday, from ten to six. We are closed on Monday. Tickets are four dollars. Children under ten do not pay. You cannot eat or drink in the museum, but there is a café next to the shop.|When is the museum closed?|On Monday;On Sunday;On Tuesday|Who can enter for free?|Children under ten;Students;Everyone on Sunday
+E|I don't like tea. I drink coffee in the morning and water with my lunch.|What does the speaker drink in the morning?|Coffee;Tea;Water
+E|Our classroom is on the second floor, next to the library.|Where is the classroom?|Next to the library;In the library;On the first floor
+#A2
+g|She ___ breakfast this morning, so she's hungry now.|didn't have;didn't had;doesn't have;hasn't|did
+g|Let's go by train. It's ___ than the bus.|faster;more fast;fastest;the faster|comparativos
+g|The phone is ringing. I ___ it!|will answer;am going to answering;answered;answers|will
+g|I went to the shop ___ some bread.|to buy;for buy;buying;for to buy|gerinf
+w|We ___ at home yesterday evening. (be)|were|waswere
+w|Escriba en pregunta: He is going to sell his car.|Is he going to sell his car?|goingto
+L|Last summer I worked in a small café near the beach. I didn't earn much money, but I met people from many countries and practised my English every day. The mornings were quiet, but from twelve to three we were always busy. My favourite customer was an old man who came every day and told me stories about the sea.|What did the writer like about the job?|Meeting people and speaking English;The good salary;The free food|When was the café busy?|In the middle of the day;Early in the morning;At night
+E|The doctor is not here on Wednesday. She can see you on Thursday at three thirty.|When can the doctor see the patient?|On Thursday;On Wednesday;On Tuesday
+E|I like living in the country because it's quiet, but the nearest cinema is an hour away.|What is the problem with living in the country?|The cinema is far;It is noisy;It is expensive
+#B1
+g|I ___ my wallet! I can't find it anywhere.|have lost;lose;had lose;am losing|perfecto
+g|She asked me where I ___.|lived;do live;did I live;do I live|Estilo indirecto
+g|It was ___ cold that we went back home.|so;such;too;very|So y such
+g|While he ___ dinner, the lights went out.|was cooking;cooked it;is cooking;has cooked|pasadocont
+w|English ___ in many countries. (speak, pasiva en presente)|is spoken|pasiva
+w|What would you do if you ___ a lot of money? (win)|won|cond2
+L|My grandfather never learned to read properly. He left school at nine to help on the farm, and for most of his life he hid the problem. He used to say he had forgotten his glasses whenever someone gave him a form. When he was seventy, he finally told my mother the truth. She didn't laugh; she sat with him every evening for a year. The first letter he ever wrote was to thank her, and she still keeps it in her desk.|Why did he say he had forgotten his glasses?|To hide that he couldn't read;Because he often lost them;Because the forms were too long|Who taught him to read?|The writer's mother;A school teacher;The writer
+E|I'd love to join you for dinner, but I have to finish a report that my boss needs first thing tomorrow.|What is the speaker doing?|Refusing an invitation;Making a reservation;Asking the boss for help
+E|The price includes the hotel and breakfast, but you'll have to pay for the flights yourself.|What is not included?|The flights;The breakfast;The hotel
+#B2
+g|I'd rather you ___ smoke in here.|didn't;don't to;not;won't|Would rather
+g|He was made ___ for the damage.|to pay;pay;paying;paid|Pasiva avanzada
+g|You ___ told me earlier! Now it's too late.|should have;must have to;would have to;had better|Should have
+g|She isn't answering. She may ___ asleep already.|have fallen;had fallen;fell;falling|Deducción en pasado
+w|By 2030, they ___ in this house for twenty years. (live, futuro perfecto)|will have lived;will have been living|Futuro perfecto
+w|If I hadn't missed the flight, I ___ in Rome now. (be, resultado actual)|would be;could be;might be|Condicional mixto
+L|When a product fails, companies commonly ask customers what went wrong. The answers, though sincere, can be misleading. People tend to give reasons that sound logical, rather than admit that they simply never got round to using what they had bought. Watching how someone behaves at home for an afternoon may therefore reveal more than a hundred completed questionnaires. The method is slow and hard to scale, which is precisely why so few competitors bother with it.|Why can customers' answers be misleading?|They give reasons that merely sound sensible;They lie to get their money back;They do not remember the product|What is the advantage of observation, despite being slow?|It shows real behaviour that rivals miss;It is cheaper than questionnaires;It reaches more customers
+E|It's not so much the salary that bothers me as the fact that nobody ever asks for our opinion.|What bothers the speaker most?|Not being listened to;Being badly paid;Having too much work
+E|They were supposed to have finished the road by March, yet here we are in June, still driving through the mud.|What does the speaker say about the road?|It is behind schedule;It was finished in March;It will open in June
+`,`
+#A1
+g|I ___ hungry. Let's eat!|am;is;are;have|tobe
+g|___ your sister work here?|Does;Do;Is;Has|dodoes
+g|___ apples are good, but those are bad.|These;This;That;A|demostrativos
+g|We have English class ___ Monday.|on;in;at;to|inonat
+w|There ___ a bank near my house. (be, presente)|is|thereis
+w|Cambie «Ana and Luis» por un pronombre: I know Ana and Luis.|I know them.|objeto
+L|This is my friend Pedro. He is twenty years old and he is a student. He has a small red car. He doesn't work in the week, but on Saturday and Sunday he works in his uncle's restaurant. He likes music and he plays the guitar.|When does Pedro work?|At the weekend;Every day;On Monday|What does Pedro have?|A red car;A restaurant;A red guitar
+E|Excuse me, where is the bathroom? It's behind you, near the stairs.|Where is the bathroom?|Near the stairs;In front of the door;On the second floor
+E|I get up at seven, but on Sunday I get up at ten.|What time does the speaker get up on Sunday?|At ten;At seven;At nine
+#A2
+g|My sister ___ me a book for my birthday last year.|gave;gived;gives;given|pasadoirr
+g|He is the ___ student in the class.|best;better;good;most good|superlativos
+g|___ people were at the party?|How many;How much;How;Who|wh
+g|You ___ wear a uniform. It isn't necessary.|don't have to;mustn't;have to;shouldn't to|modales
+w|We ___ never been to London. (ayudante del presente perfecto)|have|perfecto
+w|Escriba en negativa: They were at school.|They were not at school.|waswere
+L|Hi Ben, thanks for your message. I'm sorry, but I can't come to the football match on Friday because I'm going to help my brother move to his new flat. Are you free on Sunday? We could watch the game on TV at my house. My mum is making pizza! Tell me before Saturday. Jack|Why can't Jack go to the match?|He is going to help his brother;He doesn't like football;He is ill|What does Jack suggest for Sunday?|Watching a game at his house;Going to the stadium;Making pizza at Ben's house
+E|I left my umbrella on the train this morning, and now it's raining!|Where is the umbrella?|On the train;At home;At the office
+E|If you're cold, close the window. The heating isn't working today.|What should the person do?|Close the window;Turn on the heating;Open the window
+#B1
+g|The house ___ was built in 1900 is now a museum.|which;who;where;what|relativos
+g|I ___ to the dentist yesterday.|went;have gone;have been;go|perfvspas
+g|She said she ___ call me the next day.|would;will to;can;is|Estilo indirecto
+g|He isn't here. He ___ be at work, because his car is gone.|must;should to;can to;has|Deducción en presente
+w|If she ___ earlier, she wouldn't have missed the bus. (leave)|had left|Condicional 3
+w|He stopped ___ two years ago, and now he feels better. (smoke)|smoking|gerinf
+L|Last month our office tried an experiment: no emails on Wednesdays. If you needed something, you had to call or walk to the other person's desk. On the first Wednesday everybody complained. By the third, however, most people said they were finishing their work earlier. Two colleagues who had written to each other for years finally met. Not everyone was happy, because the sales team lost some messages from customers. The boss has decided to continue, but only for messages inside the company.|What was the result of the experiment for most people?|They finished their work earlier;They worked longer hours;They wrote more emails|What will change now?|Emails to customers will be allowed;The experiment will stop;Everyone will work from home
+E|I used to hate vegetables when I was a child, but now I eat them almost every day.|What is true now?|The speaker often eats vegetables;The speaker hates vegetables;The speaker never cooks
+E|The shop said they'd send the sofa on Monday, but it's Thursday and I'm still sitting on the floor.|What is the problem?|The sofa has not arrived;The sofa is broken;The shop sent two sofas
+#B2
+g|She denied ___ the money.|having taken;to have taken;to take;have taken|Gerundio perfecto
+g|___ hard he tried, he couldn't open the door.|However;Whatever;Although;Despite|However + adjetivo o adverbio
+g|I look forward to ___ from you soon.|hearing;hear;be heard;heard|Preposición to + ing
+g|If he had taken the job, he ___ in Paris today.|would be living;will be living;had lived;lives|Condicional mixto
+w|It was a mistake to sell the car. We ___ it. (should, not sell)|should not have sold;ought not to have sold|Should have
+w|My phone ___ right now, so I can't use it. (repair, pasiva en curso)|is being repaired|Pasiva avanzada
+L|Languages disappear at a surprising rate, and the usual reaction is to record the last speakers before it is too late. Recordings are valuable to researchers, but a language kept only in an archive is closer to a museum piece than to a living thing. Communities that have managed to reverse the decline did something less dramatic: they made sure that children heard the language at breakfast, in shops and in jokes. Grammar books helped, yet they were never the decisive factor.|What does the writer think of recordings?|They are useful but do not keep a language alive;They are a waste of time;They are the best way to save a language|What made the difference in successful communities?|Everyday use with children;Better grammar books;More researchers
+E|I'm not against the idea as such. I just think we're rushing into it without having thought through the consequences.|What does the speaker recommend?|Taking more time to consider it;Rejecting the idea completely;Starting immediately
+E|Hardly had we sat down to eat when the fire alarm went off, and that was the end of our dinner.|What happened?|The dinner was interrupted almost at once;They finished dinner before the alarm;They never found the restaurant
+`].map((t,v)=>{const q=[];let b='',n=0;t.trim().split('\n').forEach(z=>{if(z[0]==='#'){b=z.slice(1);n=0;return}const p=z.split('|'),id=()=>`${v+1}${b}.${n++}`,k=p[0];
+  if(k==='g')q.push({id:id(),b,k,p:p[1],op:p[2].split(';'),l:p[3]});
+  else if(k==='w')q.push({id:id(),b,k,p:p[1],ok:p[2].split(';'),l:p[3]});
+  else if(k==='L')for(let i=2;i<6;i+=2)q.push({id:id(),b,k,t:p[1],p:p[i],op:p[i+1].split(';')});
+  else q.push({id:id(),b,k:'E',t:p[1],p:p[2],op:p[3].split(';')})});return q});
+const HABS=[['Gramática','gw'],['Lectura','L'],['Escucha','E']];
+const DESC={'':['Antes de A1','Está empezando. El nivel 1 de la app es el punto de partida.'],
+A1:['A1, principiante','Entiende y usa frases muy sencillas sobre usted, su familia y su rutina, si le hablan despacio.'],
+A2:['A2, básico','Se comunica en situaciones cotidianas y cuenta de forma simple lo que hizo, lo que hace y sus planes.'],
+B1:['B1, intermedio','Entiende las ideas principales de temas conocidos, narra experiencias y explica sus opiniones con frases conectadas.'],
+B2:['B2, intermedio alto','Entiende las ideas principales de textos complejos y distingue matices y opiniones que no se dicen de forma directa.']};
+/* r: {id:1|0}; un nivel se alcanza con 70 % propio y al menos 60 % en cada nivel anterior */
+function calificaNivel(q,r){
+  const pc=f=>{const x=q.filter(e=>f(e)&&e.id in r);return x.length?Math.round(100*x.filter(e=>r[e.id]).length/x.length):null};
+  const b=BANDAS.map(n=>pc(e=>e.b===n)||0);let i=-1;
+  b.forEach((p,j)=>{if(p>=70&&b.slice(0,j).every(x=>x>=60))i=j});
+  return{niv:i<0?'':BANDAS[i],b,h:HABS.map(h=>pc(e=>h[1].includes(e.k)))};
+}
+
 /* Motor de gramática: comparar respuestas y construir oraciones */
 const PARTIC=new Set('been had done gone come seen eaten drunk bought made read written spoken slept taken given got gotten known thought said told found left paid met worked lived studied called opened needed wanted played helped finished visited sold'.split(' '));
 const NUMS={1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten'};
@@ -1139,7 +1376,7 @@ function lecturas(t){
   let v=[''];const w=t.split(' ');
   w.forEach((x,i)=>{
     x=SIN_AP[x]||NUMS[x]||x;let o=[x],m;const sig=w.slice(i+1).find(y=>!/^(not|never|always|ever|just|already)$/.test(y))||'';
-    if(x==="can't")o=['cannot'];else if(x==="won't")o=['will not'];else if(x==="let's")o=['let us'];
+    if(x==="'s")o=['is','has'];else if(x==="can't")o=['cannot'];else if(x==="won't")o=['will not'];else if(x==="let's")o=['let us'];
     else if(m=x.match(/^(.+)n't$/))o=[m[1]+' not'];
     else if(m=x.match(/^(.*)'(m|re|ve|ll)$/))o=[(m[1]+' '+{m:'am',re:'are',ve:'have',ll:'will'}[m[2]]).trim()];
     else if(m=x.match(/^(.*)'d$/))o=PARTIC.has(sig)?[m[1]+' would',m[1]+' had']:[(m[1]+' would').trim()];
@@ -1325,11 +1562,12 @@ let avT;const aviso=(h,ms=3200)=>{av.innerHTML=h;clearTimeout(avT);avT=setTimeou
 
 /* ---- estado ---- */
 const CL='gramatica-ingles:v1',CLS='gramatica-ingles:sesion',PASOS=[1,3,7,14];
-const vacio=()=>({v:1,reset:0,les:{},rev:{},ex:{},cfg:{}});
+const vacio=()=>({v:1,reset:0,les:{},rev:{},ex:{},niv:[],cfg:{}});
 const valido=s=>{if(!s||typeof s!=='object'||s.v!==1)return null;const o=vacio();o.reset=+s.reset||0;
   for(const k in s.les||{})if(LID[k]&&isFinite(s.les[k].b))o.les[k]={b:Math.max(0,Math.min(100,+s.les[k].b)),t:+s.les[k].t||0};
   for(const k in s.rev||{}){const r=s.rev[k];if(EJ[k]&&r&&isFinite(r.s)&&isFinite(r.d))o.rev[k]={s:+r.s,d:+r.d,t:+r.t||0}}
   for(const k in s.ex||{})if(NIVELES[k-1]&&isFinite(s.ex[k].b))o.ex[k]={b:+s.ex[k].b,u:+s.ex[k].u||0,t:+s.ex[k].t||0};
+  if(Array.isArray(s.niv))o.niv=s.niv.filter(x=>x&&isFinite(x.t)&&EXN[x.v-1]&&(x.n===''||BANDAS.includes(x.n))&&Array.isArray(x.b)&&x.b.length===4&&Array.isArray(x.h)&&x.h.length===3).map(x=>({t:+x.t,v:+x.v,n:x.n,b:x.b.map(Number),h:x.h.map(y=>y==null?null:+y),m:+x.m||0})).slice(-60);
   o.cfg={lento:!!(s.cfg&&s.cfg.lento)};return o};
 const EJ={};LEC.forEach(l=>l.x.forEach(e=>EJ[e.id]=e));
 const lee=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -1339,6 +1577,7 @@ const une=(a,b)=>{if(a.reset!==b.reset)return a.reset>b.reset?a:b;const o=vacio(
   for(const k of new Set([...Object.keys(a.les),...Object.keys(b.les)])){const p=a.les[k],q=b.les[k];o.les[k]=!p?q:!q?p:{b:Math.max(p.b,q.b),t:Math.max(p.t,q.t)}}
   for(const k of new Set([...Object.keys(a.rev),...Object.keys(b.rev)])){const p=a.rev[k],q=b.rev[k];o.rev[k]=!p?q:!q?p:p.t>=q.t?p:q}
   for(const k of new Set([...Object.keys(a.ex),...Object.keys(b.ex)])){const p=a.ex[k],q=b.ex[k];o.ex[k]=!p?q:!q?p:{b:Math.max(p.b,q.b),u:p.t>=q.t?p.u:q.u,t:Math.max(p.t,q.t)}}
+  o.niv=[...new Map([...(a.niv||[]),...(b.niv||[])].map(x=>[x.t,x])).values()].sort((x,y)=>x.t-y.t).slice(-60);
   return o};
 let nube=null,nuT,nuOcupada=false,nuOtra=false;
 const guarda=()=>{hayDisco=pon(CL,st);if(nube){clearTimeout(nuT);nuT=setTimeout(sube,900)}};
@@ -1351,7 +1590,7 @@ async function conecta(){
   try{const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;
     const doc=db.doc('data/users/'+id+'/progreso');const s=await doc.get();if(s.metadata&&s.metadata.fromCache&&!s.exists)return;
     const r=s.exists?valido(JSON.parse(JSON.stringify(s.data()))):null;const antes=JSON.stringify(st);if(r)st=une(st,r);nube=doc;
-    if(JSON.stringify(st)!==antes){hayDisco=pon(CL,st);if(!S)pinta(true)}
+    if(JSON.stringify(st)!==antes){hayDisco=pon(CL,st);if(!S&&!N)pinta(true)}
     if(!r||JSON.stringify(r)!==JSON.stringify(st))sube();
   }catch(e){}
 }
@@ -1368,12 +1607,12 @@ const sigue=()=>LEC.find(l=>!((notaL(l.id)??0)>=80))||null;
 /* ---- voz ---- */
 let voces=[];const SS=window.speechSynthesis,cargaV=()=>{try{voces=SS?SS.getVoices():[]}catch(e){voces=[]}};cargaV();if(SS&&SS.addEventListener)SS.addEventListener('voiceschanged',cargaV);
 const vozEn=()=>{const e=voces.filter(v=>/^en([-_]|$)/i.test(v.lang));return e.find(v=>/en[-_]US/i.test(v.lang)&&v.localService)||e.find(v=>/en[-_]US/i.test(v.lang))||e[0]};
-async function di(t,b){
+async function di(t,b,exa){
   t=t.replace(/’/g,"'");$$('.oir.on').forEach(x=>x.classList.remove('on'));const fin=()=>b&&b.classList.remove('on');if(b)b.classList.add('on');
   cargaV();const v=vozEn();
-  if(SS&&v){try{SS.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=st.cfg.lento?.65:.92;u.onend=u.onerror=fin;SS.speak(u);window._u=u;return}catch(e){}}
-  if(vozC){try{await vozC.speak(t,{language:'en',rate:st.cfg.lento?.7:1});fin();return}catch(e){fin();if(e&&/stop|interrupt|replaced/.test(e.code||''))return}}
-  fin();aviso('Este dispositivo no tiene voz en inglés, así que no hay audio. Todo lo demás funciona igual.',5000);
+  if(SS&&v){try{SS.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=st.cfg.lento&&!exa?.65:.92;u.onend=u.onerror=fin;SS.speak(u);window._u=u;return true}catch(e){}}
+  if(vozC){try{await vozC.speak(t,{language:'en',rate:st.cfg.lento&&!exa?.7:1});fin();return true}catch(e){fin();if(e&&/stop|interrupt|replaced/.test(e.code||''))return}}
+  fin();aviso('Este dispositivo no tiene voz en inglés, así que no hay audio. Todo lo demás funciona igual.',5000);return false;
 }
 
 /* ---- vistas ---- */
@@ -1398,6 +1637,7 @@ function vInicio(){
   <div class="reac">${NIVELES.map(x=>`<button class="niv" data-niv="${x.n}" aria-pressed="${x.n===nivelV}"><b>${x.t}</b>Nivel ${x.n}: ${dom(x.n)} de ${tot(x.n)}</button>`).join('')}${reactor()}
   <a class="nuc" href="#${s?'leccion-'+s.id:'examen-4'}"><b>${s?(em?'Continuar':'Empezar'):'Completo'}</b><span>${s?s.t.split(':')[0]:'Haga el examen final'}</span></a></div></div>
   <div class="der">${n?`<a class="hoy" href="#repaso" style="margin-bottom:22px">${ic('rep')}<span><b>Hoy toca repasar ${n} ${n===1?'ejercicio':'ejercicios'}</b><br><span class="sub peq">Son los que falló antes</span></span></a>`:''}
+  <a class="hoy" href="#nivel" style="margin-bottom:26px">${ic('ex')}<span><b>${ultN()?`Su nivel: ${ultN().n||'antes de A1'}`:'Examen de nivel'}</b><br><span class="sub peq">${leeN()?'Tiene un examen a medias':ultN()?'Ver el resultado o hacer otra variante':'Calcule su nivel, de A1 a B2'}</span></span></a>
   <h2>Nivel ${N.n}. ${N.t}</h2><p class="sub" style="margin:2px 0 12px">${N.d}.</p>
   <ul class="lis">${LEC.filter(l=>l.n===N.n).map((l,i)=>`<li><a href="#leccion-${l.id}"><span class="n">${i+1}</span><span class="tt">${H(l.t)}</span>${est(notaL(l.id))}</a></li>`).join('')}</ul>
   <a class="b w exm" href="#examen-${N.n}">${ic('ex')}Examen del nivel ${N.n}${st.ex[N.n]?`: mejor nota ${st.ex[N.n].b} %`:''}</a>
@@ -1481,6 +1721,7 @@ function vRepaso(){
 }
 function vProgreso(){
   app.innerHTML=cab('Mi progreso','#inicio')+`<div class="lec">${NIVELES.map(N=>{const L=LEC.filter(l=>l.n===N.n),d=L.filter(l=>notaL(l.id)>=80).length,e=st.ex[N.n];return `<div class="blo"><h2>Nivel ${N.n}. ${N.t}</h2><p class="sub">${d} de ${L.length} lecciones dominadas.</p><div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center"><span>Examen:</span>${e?est(e.b)+`<span class="sub peq">último intento ${e.u} %</span>`:'<span class="sub">sin hacer</span>'}</div></div>`}).join('')}
+  <div class="blo"><h2>Nivel de inglés</h2><p class="sub">${ultN()?`Último resultado: ${ultN().n||'antes de A1'}, ${fechaN(ultN().t)}.`:'Todavía no ha hecho el examen de nivel.'}</p><a class="b" href="#nivel">${ultN()?'Ver mi nivel':'Ir al examen de nivel'}</a></div>
   <div class="blo"><h2>Audio</h2><label class="sw"><input type="checkbox" id="cfg-lento" ${st.cfg.lento?'checked':''}>Voz lenta</label></div>
   <div class="blo"><h2>Guardar o pasar a otro dispositivo</h2><p class="sub">${nube?'El progreso se guarda en este dispositivo y también en su cuenta de Claude, así que lo verá igual en el teléfono y en la computadora.':hayDisco?'El progreso se guarda en este dispositivo. Exporte una copia para llevarlo a otro.':'Este navegador no permite guardar. Exporte una copia antes de cerrar.'}</p>
   <div class="fila"><button class="b" data-a="exp">Exportar</button><button class="b" data-a="imp">Importar</button><button class="b d" data-a="bor">Borrar todo</button></div><input type="file" id="arch" accept=".json,application/json" hidden></div></div>`;
@@ -1558,6 +1799,60 @@ function examen(n){
 function vExamen(n){const N=NIVELES[n-1];if(!N)return ir('inicio');nivelV=n;const e=st.ex[n];
   app.innerHTML=`<div class="lec">${cab(`Examen del nivel ${n}`,'#inicio')}<p class="para">Veinte ejercicios de las lecciones de «${N.t}», elegidos al azar. Las respuestas se muestran al final.</p><ul style="margin:20px 0;display:grid;gap:8px"><li><span class="est ok">Dominado</span> <span class="sub">desde 80 %</span></li><li><span class="est rev">Repasar</span> <span class="sub">de 60 a 79 %</span></li><li><span class="est mal">Volver a ver</span> <span class="sub">menos de 60 %</span></li></ul>${e?`<p class="sub" style="margin-bottom:16px">Mejor nota ${e.b} %, último intento ${e.u} %.</p>`:''}<button class="b p w" data-a="exam" data-n="${n}">Empezar el examen</button></div>`}
 
+/* ---- examen de nivel ---- */
+const CLN='gramatica-ingles:nivel',CLU='gramatica-ingles:nivel-ultimo',CADA=[['gw','Gramática'],['L','Lectura'],['E','Escucha']];let N=null;
+const ultN=()=>st.niv[st.niv.length-1]||null;
+const itemN=(v,id)=>EXN[v-1].find(q=>q.id===id);
+function leeN(){const g=lee(CLN);return g&&EXN[g.v-1]&&Array.isArray(g.o)&&g.o.length===40&&g.o.every(x=>itemN(g.v,x[0]))&&g.i>=0&&g.i<40&&g.r&&typeof g.r==='object'?g:null}
+/* la variante que nunca hizo, o la que hizo hace más tiempo */
+function otraN(){const u=v=>Math.max(0,...st.niv.filter(x=>x.v===v).map(x=>x.t));return EXN.map((_,i)=>i+1).sort((a,b)=>u(a)-u(b)||a-b)[0]}
+function nuevoN(){const v=otraN(),q=EXN[v-1],o=[];CADA.forEach(c=>BANDAS.forEach(b=>{let x=q.filter(e=>e.b===b&&c[0].includes(e.k));if(c[0]==='gw')x=mezcla(x);x.forEach(e=>o.push([e.id,e.op?mezcla(e.op.map((_,i)=>i)):null]))}));
+  N={v,o,i:0,r:{},m:0};entraN()}
+function entraN(){N.sel=null;N.txt='';N.oye=0;N.ini=Date.now();document.body.classList.add('sesion');pon(CLN,{v:N.v,o:N.o,i:N.i,r:N.r,m:N.m});dibN(true);window.scrollTo(0,0)}
+function dibN(nuevo){
+  const [id,op]=N.o[N.i],e=itemN(N.v,id),sec=CADA.findIndex(c=>c[0].includes(e.k)),dela=N.o.filter(x=>CADA[sec][0].includes(itemN(N.v,x[0]).k)),j=dela.findIndex(x=>x[0]===id);
+  const ini=CADA.map(c=>N.o.filter(x=>c[0].includes(itemN(N.v,x[0]).k)).length),hechos=CADA.map((c,s)=>s<sec?ini[s]:s===sec?j:0);
+  const enun={g:'Elija la opción correcta',w:/^Escriba|^Cambie/.test(e.p)?'Escriba la oración completa':'Escriba lo que falta',L:'Lea y responda',E:'Escuche y responda'}[e.k];
+  const k=e.p.indexOf(': '),pg=e.k==='w'&&/^(Escriba|Cambie)/.test(e.p)?`<p>${H(e.p.slice(0,k))}</p><p class="preg" style="margin-top:6px">${H(e.p.slice(k+2))}</p>`:`<p class="preg">${conP(e.p)}</p>`;
+  app.innerHTML=`<div class="ses"><header class="cab"><button class="vol" data-a="saleN" aria-label="Salir">${ic('x')}</button><div class="pro" role="img" aria-label="Pregunta ${N.i+1} de ${N.o.length}">${ini.map((n,s)=>`<i style="flex:${n};background:linear-gradient(90deg,var(--c) ${100*hechos[s]/n}%,var(--p2) 0)"></i>`).join('')}</div><span class="sec-n">${CADA[sec][1]} ${j+1}/${dela.length}</span></header>
+  <p class="enu">${enun}</p>${e.k==='L'?`<p class="pas" lang="en">${H(e.t)}</p>`:''}${e.k==='E'?`<button class="esc" id="esc" data-a="oyeN" ${N.oye>1?'disabled':''}>${ic('voz')}<span>${N.oye>1?'Ya lo escuchó dos veces':N.oye?'Escuchar otra vez':'Escuchar'}<small>${N.oye>1?'Responda con lo que entendió':`Puede oírlo ${N.oye?'una vez más':'dos veces'}`}</small></span></button>`:''}${pg}
+  <div class="res">${e.op?`<div class="op">${op.map((n,i)=>`<button id="on-${i}" data-on="${i}" lang="en" aria-pressed="${N.sel===i}">${H(e.op[n])}</button>`).join('')}</div>`:`<textarea class="ent" id="entN" rows="${/^(Escriba|Cambie)/.test(e.p)?2:1}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Escriba en inglés" aria-label="Su respuesta"></textarea>`}</div>
+  <div class="pie"><button class="b p w" id="sigN" data-a="sigN" ${N.sel!=null?'':'disabled'}>${N.i===N.o.length-1?'Ver mi nivel':'Siguiente'}</button><button class="lk" data-a="nose">No lo sé</button>${e.k==='E'?'<button class="lk" data-a="sinE" style="margin-top:0">No puedo oír: omitir la escucha</button>':''}</div></div>`;
+  if(nuevo){const t=$('#entN');if(t&&matchMedia('(hover:hover)').matches)t.focus()}
+}
+const conP=t=>t.split(/(\([^)]*\))/).map((q,i)=>i%2?`<span class="sub" style="font-weight:400">${H(q)}</span>`:H(q).replace('___','<span class="hue"><span class="sr">espacio</span>&nbsp;</span>')).join('');
+/* r[id] = [acierto, respuesta] ; sin respuesta queda '' */
+function sigueN(ns){
+  SS&&SS.cancel();const [id,op]=N.o[N.i],e=itemN(N.v,id);let x='',ok=false;
+  if(!ns){if(e.op){if(N.sel==null)return;x=e.op[op[N.sel]];ok=op[N.sel]===0}else{x=N.txt.trim();if(!x)return;ok=acepta(x,e.ok)||(/___/.test(e.p)&&acepta(x,e.ok.map(a=>llena(e,a))))}}
+  N.r[id]=[ok?1:0,x];N.m+=Math.min(600,(Date.now()-N.ini)/1000);if(N.i<N.o.length-1){N.i++;entraN()}else finN();
+}
+function finN(){
+  SS&&SS.cancel();const r={};for(const k in N.r)r[k]=N.r[k][0];const c=calificaNivel(EXN[N.v-1],r);
+  st.niv=[...st.niv,{t:Date.now(),v:N.v,n:c.niv,b:c.b,h:c.h,m:Math.max(1,Math.round(N.m/60))}].slice(-60);guarda();pon(CLU,{t:ultN().t,v:N.v,r:N.r});detN={t:ultN().t,v:N.v,r:N.r};pon(CLN,null);N=null;document.body.classList.remove('sesion');
+  if(location.hash==='#nivel')pinta();else ir('nivel');
+}
+let detN=lee(CLU);
+const fechaN=t=>new Date(t).toLocaleDateString('es-GT',{day:'numeric',month:'short',year:'numeric'});
+const temaN=l=>LID[l]?LID[l].t:l;
+function anillo(n){const k=BANDAS.indexOf(n);return `<svg viewBox="0 0 220 220" role="img" aria-label="Nivel ${n||'antes de A1'}">${BANDAS.map((b,i)=>{const a=-135+i*68;const p=(r,x)=>{const q=(x-90)*Math.PI/180;return (110+r*Math.cos(q)).toFixed(1)+' '+(110+r*Math.sin(q)).toFixed(1)};return `<path d="M${p(88,a)}A88 88 0 0 1 ${p(88,a+64)}" fill="none" stroke="${i<=k?'#35c3f3':'#26343a'}" stroke-width="15"/><text x="${p(65,a+32).split(' ')[0]}" y="${+p(65,a+32).split(' ')[1]+5}" text-anchor="middle" font-size="13" fill="${i<=k?'#a5e9ff':'#88a1ab'}">${b}</text>`}).join('')}<text x="110" y="${n?128:118}" text-anchor="middle" font-size="${n?48:22}" font-weight="600" fill="#f3f5f7">${n||'Antes'}</text>${n?'':'<text x="110" y="142" text-anchor="middle" font-size="22" font-weight="600" fill="#f3f5f7">de A1</text>'}</svg>`}
+const barra=(t,p,m)=>`<div class="bar"><b>${t}</b><span class="r ${m?'m':''} ${m&&p>=70?'ok':''}"><i style="width:${p||0}%"></i></span><span>${p==null?'–':p+' %'}</span></div>`;
+function vNivel(){
+  const u=ultN(),g=leeN(),hechas=new Set(st.niv.map(x=>x.v)).size;let z='';
+  if(u){const k=BANDAS.indexOf(u.n),sg=BANDAS[k+1],d=DESC[u.n],det=detN&&detN.t===u.t&&EXN[detN.v-1]?detN:null,mal=det?EXN[det.v-1].filter(e=>det.r[e.id]&&!det.r[e.id][0]):[];
+    const tm={};mal.filter(e=>e.l).forEach(e=>{const t=tm[e.l]=tm[e.l]||{l:e.l,b:BANDAS.indexOf(e.b),n:0};t.n++;t.b=Math.min(t.b,BANDAS.indexOf(e.b))});const T=Object.values(tm).sort((a,b)=>a.b-b.b||b.n-a.n).slice(0,6);
+    z=`<div class="nv">${anillo(u.n)}<h2>${d[0]}</h2><p>${d[1]}</p><p class="sub peq">Variante ${u.v}, ${fechaN(u.t)}, ${u.m} min</p></div>
+    <div class="blo"><h2>Resultado por nivel</h2>${BANDAS.map((b,i)=>barra(b,u.b[i],1)).join('')}<p class="sub peq" style="margin-top:8px">La línea marca el 70 % que se necesita. ${sg?(u.b[k+1]>=70?`Aprobó ${sg}, pero quedó bajo 60 % en un nivel anterior: refuerce esa base primero.`:`Para llegar a ${sg} le ${70-u.b[k+1]===1?'falta 1 punto':`faltan ${70-u.b[k+1]} puntos`}.`):'Alcanzó el nivel más alto que mide este examen.'}</p></div>
+    <div class="blo"><h2>Resultado por habilidad</h2>${HABS.map((h,i)=>barra(h[0],u.h[i])).join('')}${u.h[2]==null?'<p class="sub peq" style="margin-top:8px">Omitió la escucha, así que este resultado se basa solo en gramática y lectura.</p>':''}</div>
+    ${T.length?`<div class="blo"><h2>Qué estudiar primero</h2><ul class="lis">${T.map(t=>LID[t.l]?`<li><a href="#leccion-${t.l}"><span class="n">${BANDAS[t.b]}</span><span class="tt">${H(temaN(t.l))}</span><span class="sub peq">Lección</span></a></li>`:`<li style="display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;min-height:54px"><span class="n">${BANDAS[t.b]}</span><span>${H(t.l)}</span><span class="sub peq">Tema avanzado</span></li>`).join('')}</ul></div>`:''}
+    ${det?(mal.length?`<details><summary>Revisar mis ${mal.length} ${mal.length===1?'error':'errores'}</summary><ul class="fal">${mal.map(e=>`<li><p class="sub peq">${e.b}, ${HABS.find(h=>h[1].includes(e.k))[0].toLowerCase()}</p>${e.k==='E'?`<p class="sub">Se oyó: ${H(e.t)}</p>`:''}<p>${H(e.p.replace('___','____'))}</p><p class="tu">${det.r[e.id][1]?'Usted: '+H(det.r[e.id][1]):'Sin responder'}</p><p class="bi">Correcto: ${H(e.op?e.op[0]:e.ok[0])}</p></li>`).join('')}</ul></details>`:'<p class="sub">No tuvo errores en esta variante.</p>'):''}`}
+  const intro=u?'':`<p class="para">Cuarenta preguntas de gramática, lectura y escucha. Al terminar sabrá si está en A1, A2, B1 o B2.</p>`;
+  app.innerHTML=`<div class="lec">${cab(u?'Mi nivel de inglés':'Examen de nivel','#inicio')}${intro}${z}
+  <div class="blo" ${u?'':'style="border:0"'}>${u?`<h2>${g?'Examen a medias':'Medirse otra vez'}</h2>`:''}${g?`<p class="sub">Va en la pregunta ${g.i+1} de 40.</p><button class="b p w" data-a="contN">Continuar el examen</button><button class="lk" data-a="tiraN">Descartarlo</button>`:`<p class="sub">Hay cinco variantes con preguntas distintas. ${hechas?`Ha hecho ${hechas} de 5; ahora`:'Ahora'} le toca la ${otraN()}. ${hechas>=5?'Ya las hizo todas: le toca la que hizo hace más tiempo.':''}</p><button class="b p w" data-a="nivelar">${u?'Hacer otra variante':'Empezar el examen'}</button>`}
+  <ul class="not"><li>Toma unos 30 minutos. Puede salir y seguir después.</li><li>Si no sabe una respuesta, toque «No lo sé»: adivinar infla el resultado.</li><li>Use audífonos para la escucha. Si no puede oír, se omite.</li><li>Es una estimación basada en los niveles europeos (MCER). No mide hablar ni redactar, y no reemplaza un certificado oficial.</li></ul></div>
+  ${st.niv.length>1?`<div class="blo"><h2>Historial</h2><ul class="his">${[...st.niv].reverse().slice(0,12).map(x=>`<li><span>${fechaN(x.t)}</span><span class="sub">Variante ${x.v}</span><b>${x.n||'–'}</b></li>`).join('')}</ul></div>`:''}</div>`;
+}
+
 /* ---- archivos y diálogos ---- */
 const dlg=$('#dlg');
 function pide(t,p,si,cl){return new Promise(r=>{dlg.innerHTML=`<h2>${t}</h2><p>${p}</p><div class="fila"><button class="b ${cl||'p'}" value="1">${si}</button><button class="b" value="">Cancelar</button></div>`;dlg.returnValue='';dlg.onclick=e=>{const b=e.target.closest('button');if(b)dlg.close(b.value)};dlg.onclose=()=>r(!!dlg.returnValue);dlg.showModal()})}
@@ -1568,15 +1863,15 @@ async function hazPDF(){let b;try{b=new Blob([guiaPDF()],{type:'application/pdf'
 async function exporta(){const t=JSON.stringify(st),r=await baja('progreso_gramatica_ingles.json',new Blob([t],{type:'application/json'}));if(r==='si')return aviso('Progreso exportado.');if(r==='cancela')return;
   dlg.innerHTML=`<h2>Copie su progreso</h2><p>Esta vista no permite descargar. Copie el texto y guárdelo.</p><textarea readonly id="copia">${H(t)}</textarea><div class="fila"><button class="b p" value="c">Copiar</button><button class="b" value="">Cerrar</button></div>`;dlg.onclose=null;dlg.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.value==='c'){try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(x){$('#copia').select()}}else dlg.close()};dlg.showModal()}
 async function importa(f){try{const n=valido(JSON.parse(await f.text()));if(!n)throw 0;if(!await pide('Importar progreso','Se combinará con el que ya tiene: queda la mejor nota de cada lección.','Importar'))return;n.reset=st.reset;st=une(st,n);guarda();pinta();aviso('Progreso importado.')}catch(e){aviso('Ese archivo no es una copia de progreso de esta app. No se cambió nada.',5000)}}
-async function borra(){if(!await pide('Borrar todo el progreso','Se eliminan sus notas, exámenes y repasos. No se puede deshacer. Si quiere conservarlos, exporte una copia antes.','Borrar todo','d'))return;const c=st.cfg;st=vacio();st.cfg=c;st.reset=Date.now();pon(CLS,null);guarda();nivelV=0;pinta();aviso('Progreso borrado.')}
+async function borra(){if(!await pide('Borrar todo el progreso','Se eliminan sus notas, exámenes y repasos. No se puede deshacer. Si quiere conservarlos, exporte una copia antes.','Borrar todo','d'))return;const c=st.cfg;st=vacio();st.cfg=c;st.reset=Date.now();pon(CLS,null);pon(CLN,null);pon(CLU,null);detN=null;guarda();nivelV=0;pinta();aviso('Progreso borrado.')}
 
 /* ---- navegación ---- */
 const ir=h=>{location.hash=h};
 const NAV=[['inicio','Inicio','casa'],['constructor','Construir','cons'],['tiempos','Tiempos','tiempo'],['buscar','Dudas','lupa'],['repaso','Repaso','rep']];
 function insignia(){const h=(location.hash.slice(1)||'inicio').split('-')[0],n=toca().length,a=NAV.some(x=>x[0]===h)?h:'inicio';$('#nav').innerHTML=NAV.map(x=>`<a href="#${x[0]}" ${x[0]===a?'aria-current="page"':''}>${ic(x[2])}${x[1]}${x[0]==='repaso'&&n?`<b aria-label="${n} por repasar">${n}</b>`:''}</a>`).join('')}
 function pinta(mismo){
-  const h=location.hash.slice(1)||'inicio',[v,a]=[h.split('-')[0],h.split('-').slice(1).join('-')];if(S){S=null;document.body.classList.remove('sesion')}
-  const y=scrollY;({inicio:vInicio,leccion:()=>vLeccion(a),constructor:vCons,tiempos:vTiempos,buscar:vBuscar,repaso:vRepaso,progreso:vProgreso,verbos:vVerbos,practica:vPractica,examen:()=>vExamen(+a)}[v]||vInicio)();
+  const h=location.hash.slice(1)||'inicio',[v,a]=[h.split('-')[0],h.split('-').slice(1).join('-')];if(S||N){S=N=null;SS&&SS.cancel();document.body.classList.remove('sesion')}
+  const y=scrollY;({inicio:vInicio,leccion:()=>vLeccion(a),constructor:vCons,tiempos:vTiempos,buscar:vBuscar,repaso:vRepaso,progreso:vProgreso,verbos:vVerbos,practica:vPractica,examen:()=>vExamen(+a),nivel:vNivel}[v]||vInicio)();
   insignia();if(mismo)window.scrollTo(0,y);else{window.scrollTo(0,0);const t=$('h1');t&&arr&&t.focus({preventScroll:true})}arr=true;
 }
 let arr=false,hashS='';
@@ -1587,6 +1882,10 @@ const ACC={
   rep(){abre({k:'rep',q:mezcla(toca()).slice(0,20).map(k=>EJ[k])})},adel(){abre({k:'prac0',q:mezcla(pend()).slice(0,20).map(k=>EJ[k])})},
   prac(){abre({k:'prac',q:Array.from({length:10},(_,i)=>genera(i))})},exam(b){examen(+b.dataset.n)},fallos(){abre({k:'prac0',q:ult.falta.map(f=>ult.q[f.i])})},
   comp:comprueba,sig:()=>avanza(),
+  nivelar:nuevoN,contN(){N=leeN();N?entraN():pinta()},async tiraN(){if(await pide('Descartar el examen','Se pierden las respuestas de este intento.','Descartar','d')){pon(CLN,null);pinta()}},
+  sigN:()=>sigueN(),nose:()=>sigueN(true),saleN(){pinta();if(leeN())aviso('Guardado. Puede continuar cuando quiera.')},
+  async oyeN(b){const n=N,i=N.i;if(n.oye>1||b.dataset.oc)return;b.dataset.oc=1;const ok=await di(itemN(n.v,n.o[i][0]).t,null,true);if(N!==n||n.i!==i)return;if(ok)n.oye++;const y=scrollY;dibN();window.scrollTo(0,y);const e=$('#esc');e&&!e.disabled&&e.focus({preventScroll:true})},
+  async sinE(){const n=N;if(!await pide('Omitir la escucha','El nivel se calculará solo con gramática y lectura.','Omitir')||N!==n)return;for(let i=0;i<n.o.length;i++){const e=itemN(n.v,n.o[i][0]);if(e.k==='E')delete n.r[e.id]}finN()},
   async sale(){if(exam()&&S.i>0&&!await pide('Salir del examen','Este intento no se guardará.','Salir'))return;S=null;document.body.classList.remove('sesion');pinta()},
   pdf:hazPDF,exp:exporta,imp(){$('#arch').click()},bor:borra,borraq(){ultQ='';$('#q').value='';resB();$('#q').focus()}};
 document.addEventListener('click',e=>{
@@ -1594,6 +1893,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,.co');if(!b||b.disabled)return;const d=b.dataset;
   if(d.oir){di(d.oir,b.classList.contains('oir')?b:null);return}
   if(d.a){ACC[d.a](b);return}
+  if(d.on!=null&&N){N.sel=+d.on;$$('[data-on]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#sigN').disabled=false;return}
   if(d.niv){nivelV=+d.niv;redib(vInicio);$$('.niv')[nivelV-1].focus({preventScroll:true});return}
   if(d.k){K[d.k]=/^\d+$/.test(d.v)?+d.v:d.v;if(d.k==='v')K.c=0;redib(vCons);return}
   if(d.t2){T2=T2.includes(d.t2)?T2.filter(x=>x!==d.t2):[...T2,d.t2].slice(-2);redib(vTiempos);return}
@@ -1601,12 +1901,12 @@ document.addEventListener('click',e=>{
   if(d.sug){ultQ=d.sug;$('#q').value=ultQ;resB();return}
   if(S&&!S.fb){if(d.w){S.arm.push(+d.w);dib()}else if(d.q){S.arm.splice(+d.q,1);dib()}else if(d.op){S.sel=+d.op;dib()}}
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='ent'&&S){S.txt=t.value.replace(/\n/g,' ');$('#comp').disabled=!S.txt.trim()}else if(t.id==='q'){ultQ=t.value;resB()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='entN'&&N){N.txt=t.value.replace(/\n/g,' ');N.sel=N.txt.trim()?0:null;$('#sigN').disabled=N.sel==null}else if(t.id==='ent'&&S){S.txt=t.value.replace(/\n/g,' ');$('#comp').disabled=!S.txt.trim()}else if(t.id==='q'){ultQ=t.value;resB()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='cons-w'){K.w=t.checked;redib(vCons)}else if(t.id==='cfg-lento'){st.cfg.lento=t.checked;guarda()}else if(t.id==='arch'&&t.files[0]){importa(t.files[0]);t.value=''}});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||dlg.open)return;if(e.target.id==='ent'){e.preventDefault();if(S&&!S.fb)comprueba()}else if(e.target.id==='q')e.target.blur()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S)insignia()});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||dlg.open)return;if(e.target.id==='entN'){e.preventDefault();if(N)sigueN()}else if(e.target.id==='ent'){e.preventDefault();if(S&&!S.fb)comprueba()}else if(e.target.id==='q')e.target.blur()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S&&!N)insignia()});
 pinta();conecta();
-if(/[?&]prueba/.test(location.search))window._p={get S(){return S},get st(){return st},set st(v){st=v},comp,juzga,busca,genera,guarda,pinta,une,valido,DIA,EJ};
+if(/[?&]prueba/.test(location.search))window._p={get S(){return S},get N(){return N},itemN,leeN,otraN,get st(){return st},set st(v){st=v},comp,juzga,busca,genera,guarda,pinta,une,valido,DIA,EJ};
 }
 
 </script>
